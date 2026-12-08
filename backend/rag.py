@@ -121,16 +121,44 @@ def build_hybrid_sources(items: Sequence[dict]) -> list[dict]:
     ]
 
 
-def hybrid_search_with_permission(query: str, user_role: str) -> list[dict]:
-    """标准模式与评测共用的混合检索入口。
+def hybrid_retrieve_with_permission(
+    query: str,
+    user_role: str,
+    retrieval_mode: str = "hybrid",
+    rerank: bool = True,
+    include_candidates: bool = False,
+) -> dict:
+    """标准模式、评测与实验共用的检索入口，返回工具完整结构。
 
     返回最多 5 个候选，每项同时带命中 chunk（matched_text）和展开证据（text）。
     在函数内导入 agent_tools，避免它与本模块的重排函数形成顶层循环依赖。
     """
     from agent_tools import build_knowledge_search
 
-    search = build_knowledge_search(user_role, k=Config.AGENT_RETRIEVE_K)
-    return list(search(query).get("items") or [])
+    search = build_knowledge_search(
+        user_role,
+        k=Config.AGENT_RETRIEVE_K,
+        retrieval_mode=retrieval_mode,
+        rerank=rerank,
+        include_candidates=include_candidates,
+    )
+    return search(query)
+
+
+def hybrid_search_with_permission(
+    query: str,
+    user_role: str,
+    retrieval_mode: str = "hybrid",
+    rerank: bool = True,
+) -> list[dict]:
+    """保持既有调用契约的列表入口；默认仍为混合检索 + 重排。"""
+    result = hybrid_retrieve_with_permission(
+        query,
+        user_role,
+        retrieval_mode=retrieval_mode,
+        rerank=rerank,
+    )
+    return list(result.get("items") or [])
 
 
 def _join_prefix(*parts: str) -> str:

@@ -1,6 +1,7 @@
 """增强模式工具测试（设计文档 7.8）：权限固化、证据单元展开与去重、拒绝/空结果为数据。"""
 
 import pytest
+from langchain_core.documents import Document
 
 import agent_tools
 import chroma_store
@@ -193,3 +194,74 @@ def test_keyword_channel_respects_role_permissions(monkeypatch):
 
     employee = agent_tools.build_knowledge_search("employee")("净利润")
     assert employee["items"] == [], "employee 不应通过关键词通道拿到 finance 内容"
+
+
+def test_all_retrieval_modes_share_evidence_pipeline(monkeypatch):
+    """E0/E1 四种模式均走同一重排后证据展开，且按模式跳过无关通道。"""
+    doc_id = _seed_table()
+    row = {
+        "doc_id": doc_id,
+        "chunk_id": 0,
+        "filename": "finance.md",
+        "domain": "finance",
+        "start_line": 3,
+        "parent_type": "table",
+        "parent_start_line": 3,
+        "parent_end_line": 5,
+        "content": "| 项目 | 值 |\n|---|---|\n| 净利润 | 1688 |",
+    }
+    calls: list[str] = []
+
+    def fake_vector(*args, **kwargs):
+        calls.append("vector")
+        return [
+            Document(
+                page_content=row["content"],
+                metadata={
+                    "doc_id": doc_id,
+                    "chunk_id": 0,
+                    "filename": "finance.md",
+                    "domain": "finance",
+                    "start_line": 3,
+                    "parent_type": "table",
+                    "parent_start_line": 3,
+                    "parent_end_line": 5,
+                },
+            )
+        ]
+
+    def fake_keyword(*args, **kwargs):
+        calls.append("keyword")
+        return {"rows": [row], "mode": "match"}
+
+    def fake_bm25(*args, **kwargs):
+        calls.append("bm25")
+        return {"rows": [row], "mode": "match"}
+
+    monkeypatch.setattr(chroma_store, "similarity_search", fake_vector)
+    monkeypatch.setattr(keyword_index, "search", fake_keyword)
+    monkeypatch.setattr(keyword_index, "search_bm25_global", fake_bm25)
+
+    expected_calls = {
+        "vector": {"vector"},
+        "keyword": {"keyword"},
+        "bm25": {"bm25"},
+        "hybrid": {"vector", "keyword"},
+    }
+    for mode, expected in expected_calls.items():
+        calls.clear()
+        result = agent_tools.build_knowledge_search(
+            "admin",
+            retrieval_mode=mode,
+            include_candidates=True,
+        )("净利润")
+        assert set(calls) == expected
+        assert result["retrieval"]["retrieval_mode"] == mode
+        assert result["items"][0]["text"].endswith("| 净利润 | 1688 |")
+        assert len(result["candidates"]) == 1
+
+
+def test_retrieval_mode_rejects_unknown_value():
+    """未知模式显式报错，避免实验条件被静默当成 hybrid。"""
+    with pytest.raises(ValueError, match="未知检索模式"):
+        agent_tools.build_knowledge_search("admin", retrieval_mode="dense")

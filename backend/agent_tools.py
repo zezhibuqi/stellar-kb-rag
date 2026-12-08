@@ -23,6 +23,7 @@ logger = logging.getLogger("agent_tools")
 STATUS_OK = "ok"
 STATUS_DENIED = "denied"
 STATUS_EMPTY = "empty"
+RETRIEVAL_MODES = ("hybrid", "vector", "keyword", "bm25")
 
 
 def _candidate(
@@ -118,9 +119,18 @@ def build_knowledge_search(
     user_role: str,
     k: int = DEFAULT_TOP_K,
     candidates: int | None = None,
+    retrieval_mode: str = "hybrid",
+    rerank: bool = True,
+    include_candidates: bool = False,
 ):
-    """知识检索工具：权限过滤 → 重排 → 证据单元展开与去重。"""
+    """知识检索工具：权限过滤 → 通道召回 → 融合/重排 → 证据展开与去重。
+
+    retrieval_mode 仅供评测实验切换；默认 hybrid 与现行生产行为一致。
+    include_candidates=True 时额外返回重排前候选池，供 Recall@30 统计使用。
+    """
     limit = candidates if candidates is not None else Config.AGENT_SEARCH_CANDIDATES
+    if retrieval_mode not in RETRIEVAL_MODES:
+        raise ValueError(f"未知检索模式：{retrieval_mode}")
 
     def knowledge_search(query: str) -> dict:
         """增强模式的知识检索工具：双通道召回 → RRF 融合 → 重排 → 证据单元展开去重。
@@ -136,54 +146,75 @@ def build_knowledge_search(
         allowed_domains = get_allowed_domains(user_role)
 
         # 通道一：向量（语义）。与关键词通道共用同一套领域过滤。
-        vector_rows = [
-            _candidate(
-                (document.metadata or {}).get("doc_id"),
-                (document.metadata or {}).get("chunk_id"),
-                (document.metadata or {}).get("filename", ""),
-                (document.metadata or {}).get("domain", ""),
-                (document.metadata or {}).get("start_line"),
-                (document.metadata or {}).get("parent_type", ""),
-                (document.metadata or {}).get("parent_start_line"),
-                (document.metadata or {}).get("parent_end_line"),
-                document.page_content,
-            )
-            for document in chroma_store.similarity_search(
-                query, k=k, where={"domain": {"$in": allowed_domains}}
-            )
-        ]
+        vector_rows: list[dict] = []
+        if retrieval_mode in ("hybrid", "vector"):
+            vector_rows = [
+                _candidate(
+                    (document.metadata or {}).get("doc_id"),
+                    (document.metadata or {}).get("chunk_id"),
+                    (document.metadata or {}).get("filename", ""),
+                    (document.metadata or {}).get("domain", ""),
+                    (document.metadata or {}).get("start_line"),
+                    (document.metadata or {}).get("parent_type", ""),
+                    (document.metadata or {}).get("parent_start_line"),
+                    (document.metadata or {}).get("parent_end_line"),
+                    document.page_content,
+                )
+                for document in chroma_store.similarity_search(
+                    query, k=k, where={"domain": {"$in": allowed_domains}}
+                )
+            ]
 
         # 通道二：BM25 关键词（字面）。失败或索引未就绪时回退纯向量，并显式记录，
         # 避免"索引缺失"被误读成"检索没搜到"
-        keyword_status = "ok"
+        keyword_status = "disabled"
         keyword_mode = "none"
         keyword_rows: list[dict] = []
-        try:
-            keyword_result = keyword_index.search(
-                query, domains=allowed_domains, limit=Config.AGENT_KEYWORD_TOP_K
-            )
-            keyword_mode = keyword_result["mode"]
-            keyword_rows = [
-                _candidate(
-                    row["doc_id"],
-                    row["chunk_id"],
-                    row["filename"],
-                    row["domain"],
-                    row["start_line"],
-                    row["parent_type"],
-                    row["parent_start_line"],
-                    row["parent_end_line"],
-                    row["content"],
+        if retrieval_mode in ("hybrid", "keyword", "bm25"):
+            keyword_status = "ok"
+            try:
+                keyword_result = (
+                    keyword_index.search_bm25_global(
+                        query,
+                        domains=allowed_domains,
+                        limit=Config.AGENT_KEYWORD_TOP_K,
+                    )
+                    if retrieval_mode == "bm25"
+                    else keyword_index.search(
+                        query,
+                        domains=allowed_domains,
+                        limit=Config.AGENT_KEYWORD_TOP_K,
+                    )
                 )
-                for row in keyword_result["rows"]
-            ]
-        except Exception as exc:  # noqa: BLE001 - 关键词通道不得拖垮检索
-            keyword_status = "error"
-            logger.warning("关键词通道不可用，本次回退纯向量：%s", exc)
+                keyword_mode = keyword_result["mode"]
+                keyword_rows = [
+                    _candidate(
+                        row["doc_id"],
+                        row["chunk_id"],
+                        row["filename"],
+                        row["domain"],
+                        row["start_line"],
+                        row["parent_type"],
+                        row["parent_start_line"],
+                        row["parent_end_line"],
+                        row["content"],
+                    )
+                    for row in keyword_result["rows"]
+                ]
+            except Exception as exc:  # noqa: BLE001 - 关键词通道不得拖垮混合检索
+                keyword_status = "error"
+                logger.warning(
+                    "检索模式 %s 的关键词通道不可用：%s", retrieval_mode, exc
+                )
 
-        fused = rrf_fuse(
-            [vector_rows, keyword_rows], Config.AGENT_FUSION_TOP_N
-        )
+        channels = []
+        if retrieval_mode in ("hybrid", "vector"):
+            channels.append(vector_rows)
+        if retrieval_mode in ("hybrid", "keyword", "bm25"):
+            channels.append(keyword_rows)
+        fused = rrf_fuse(channels, Config.AGENT_FUSION_TOP_N)
+        candidate_snapshot = [dict(row) for row in fused] if include_candidates else []
+
         # 融合后的候选统一成带 metadata 的 Document，交给原有的重排与证据展开
         documents = [
             Document(
@@ -202,12 +233,24 @@ def build_knowledge_search(
             )
             for row in fused
         ]
-        ranked = rerank_top_n(documents, query, top_n=Config.AGENT_RERANK_TOP_N)
+        if rerank:
+            ranked = rerank_top_n(
+                documents, query, top_n=Config.AGENT_RERANK_TOP_N
+            )
+            if retrieval_mode in ("hybrid", "keyword"):
+                ordered = interleave_keyword_hits(ranked, keyword_rows)
+            else:
+                ordered = [_row_from_document(document) for document in ranked]
+        else:
+            ranked = []
+            ordered = documents
 
         # 重排后为关键词字面命中保留席位（见 interleave_keyword_hits 的说明）
         items: list[dict] = []
         seen: set = set()
-        for candidate in interleave_keyword_hits(ranked, keyword_rows):
+        for candidate in ordered:
+            if isinstance(candidate, Document):
+                candidate = _row_from_document(candidate)
             key = chroma_store.evidence_unit_key(
                 candidate.get("doc_id"),
                 candidate.get("parent_start_line"),
@@ -238,7 +281,10 @@ def build_knowledge_search(
         return {
             "status": STATUS_OK if items else STATUS_EMPTY,
             "items": items,
+            **({"candidates": candidate_snapshot} if include_candidates else {}),
             "retrieval": {
+                "retrieval_mode": retrieval_mode,
+                "rerank": rerank,
                 "keyword_status": keyword_status,
                 "keyword_mode": keyword_mode,
                 "vector_hits": len(vector_rows),

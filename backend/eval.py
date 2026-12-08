@@ -19,12 +19,25 @@ DEFAULT_DATA_VERSION = "项目设计文档 V2.2 / 项目开发文档 V2.0"
 class RAGPipelineForEval:
     """评测专用 RAG 管线：与标准模式共用混合检索，admin 覆盖全部领域。"""
 
-    def __init__(self):
-        """使用 admin 查询角色，等价于不做领域限制的全领域评测。"""
+    def __init__(self, retrieval_mode: str = "hybrid", rerank: bool = True):
+        """使用 admin 查询角色，等价于不做领域限制的全领域评测。
+
+        retrieval_mode / rerank 仅供对照实验；默认值保持现行混合检索管线。
+        """
+        self.retrieval_mode = retrieval_mode
+        self.rerank = rerank
 
     def retrieve(self, question: str) -> list[Document]:
-        """调用标准模式同一混合检索入口，并把证据单元转成评测所需 Document。"""
-        items = rag.hybrid_search_with_permission(question, "admin")
+        """调用标准模式同一检索入口，并把证据单元转成评测所需 Document。"""
+        if self.retrieval_mode == "hybrid" and self.rerank:
+            items = rag.hybrid_search_with_permission(question, "admin")
+        else:
+            items = rag.hybrid_search_with_permission(
+                question,
+                "admin",
+                retrieval_mode=self.retrieval_mode,
+                rerank=self.rerank,
+            )
         return [
             Document(
                 page_content=item.get("text", ""),
@@ -42,14 +55,17 @@ class RAGPipelineForEval:
         ]
 
 
-def evaluate(golden_set: list[dict], rag_pipeline) -> tuple[dict, dict]:
-    """计算总体与分领域的 Hit Rate / MRR。"""
+def evaluate_detailed(
+    golden_set: list[dict], rag_pipeline
+) -> tuple[dict, dict, list[dict]]:
+    """计算总体与分领域 Hit Rate / MRR，并返回逐题记录。"""
     total = len(golden_set)
     hit = 0
     mrr_sum = 0.0
     per_domain: dict[str, dict] = {}
+    records: list[dict] = []
 
-    for item in golden_set:
+    for index, item in enumerate(golden_set, start=1):
         results = rag_pipeline.retrieve(item["question"])
         rank = 0
         found = False
@@ -65,6 +81,27 @@ def evaluate(golden_set: list[dict], rag_pipeline) -> tuple[dict, dict]:
         if found:
             stats["hit"] += 1
             stats["mrr"] += 1 / rank
+        records.append(
+            {
+                "question_id": f"gs-{index:03d}",
+                "domain": domain,
+                "question": item["question"],
+                "answer_must_contain": item["answer_must_contain"],
+                "returned": [
+                    {
+                        "doc_id": document.metadata.get("doc_id"),
+                        "chunk_id": document.metadata.get("chunk_id"),
+                        "filename": document.metadata.get("filename"),
+                        "start_line": document.metadata.get("start_line"),
+                        "text": document.page_content,
+                    }
+                    for document in results
+                ],
+                "hit": found,
+                "first_relevant_rank": rank if found else None,
+                "reciprocal_rank": (1 / rank) if found else 0.0,
+            }
+        )
 
     overall = {"hit_rate": hit / total, "mrr": mrr_sum / total}
     domain_stats = {
@@ -75,6 +112,12 @@ def evaluate(golden_set: list[dict], rag_pipeline) -> tuple[dict, dict]:
         }
         for domain, stats in sorted(per_domain.items())
     }
+    return overall, domain_stats, records
+
+
+def evaluate(golden_set: list[dict], rag_pipeline) -> tuple[dict, dict]:
+    """计算总体与分领域的 Hit Rate / MRR（保留既有返回契约）。"""
+    overall, domain_stats, _ = evaluate_detailed(golden_set, rag_pipeline)
     return overall, domain_stats
 
 
@@ -84,6 +127,8 @@ def generate_report(
     golden_path: str,
     report_path: str,
     data_version: str = DEFAULT_DATA_VERSION,
+    retrieval_mode: str = "hybrid",
+    rerank: bool = True,
 ) -> None:
     """渲染 Markdown 评测报告：总体指标 + 分领域 + 未达标领域的改进计划。
 
@@ -95,6 +140,8 @@ def generate_report(
         "",
         f"- 评测日期：{date.today().isoformat()}",
         f"- 数据版本：{data_version}",
+        f"- 检索模式：{retrieval_mode}",
+        f"- 重排：{'开启' if rerank else '关闭'}",
         f"- Golden Set：{total_questions} 条（{golden_path}）",
         f"- 目标：Hit Rate ≥ {TARGET_HIT_RATE:.0%}，MRR ≥ {TARGET_MRR:.2f}",
         "",
@@ -171,12 +218,47 @@ def main() -> None:
         default=DEFAULT_DATA_VERSION,
         help="写入报告头部的数据版本标注（数据清洗、重灌或文档升版后请同步）",
     )
+    parser.add_argument(
+        "--retrieval-mode",
+        choices=("hybrid", "vector", "keyword", "bm25"),
+        default="hybrid",
+        help="检索通道（默认 hybrid，E1 实验可直接切换）",
+    )
+    parser.add_argument(
+        "--rerank",
+        choices=("on", "off"),
+        default="on",
+        help="是否调用 Reranker（默认 on）",
+    )
+    parser.add_argument(
+        "--out",
+        help="可选：逐题 JSONL 结果路径",
+    )
     args = parser.parse_args()
 
     golden = json.loads(Path(args.golden).read_text(encoding="utf-8"))
-    overall, domain_stats = evaluate(golden, RAGPipelineForEval())
+    rerank = args.rerank == "on"
+    overall, domain_stats, records = evaluate_detailed(
+        golden,
+        RAGPipelineForEval(
+            retrieval_mode=args.retrieval_mode,
+            rerank=rerank,
+        ),
+    )
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with out_path.open("w", encoding="utf-8") as handle:
+            for record in records:
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
     generate_report(
-        overall, domain_stats, args.golden, args.report, args.data_version
+        overall,
+        domain_stats,
+        args.golden,
+        args.report,
+        args.data_version,
+        retrieval_mode=args.retrieval_mode,
+        rerank=rerank,
     )
     print(
         json.dumps(

@@ -205,6 +205,38 @@ def search(
     }
 
 
+def search_bm25_global(
+    query: str, domains: list[str] | None = None, limit: int | None = None
+) -> dict:
+    """经典 BM25 实验基线：合成单条 OR 查询后按 FTS5 BM25 全局排序。
+
+    本函数只用于 E1 对照，不参与生产检索。它与项目关键词通道的差异是：
+    - 不对每个词单独配额，也不按词轮转；
+    - 不做短词/长片段派生词的 LIKE 兜底。
+
+    因此高频词可能淹没稀有词，三字以下查询在 trigram 索引上可能零命中；
+    这些都是该基线本身的性质，不应为了结果好看而修正。
+    """
+    limit = limit if limit is not None else Config.AGENT_KEYWORD_TOP_K
+    terms = list(dict.fromkeys(split_terms(query)))
+    match_query = build_match_query(terms)
+    if not match_query:
+        return {"rows": [], "mode": "none"}
+
+    params: list = [match_query]
+    where = _domain_clause(domains, params)
+    conn = get_connection()
+    rows = _rows(
+        conn.execute(
+            f"SELECT {', '.join(_COLUMNS)}, content FROM chunk_index "
+            f"WHERE chunk_index MATCH ?{where} "
+            "ORDER BY bm25(chunk_index), rowid LIMIT ?",
+            params + [limit],
+        )
+    )
+    return {"rows": rows, "mode": "match" if rows else "none"}
+
+
 def index_document(doc_id: int) -> int:
     """重建单个文档的关键词索引（幂等：先按 doc_id 清干净）。"""
     doc = get_document(doc_id)

@@ -75,6 +75,19 @@ def test_domain_filter_applies_to_both_paths():
     assert keyword_index.search("释义", domains=["finance"])["rows"] != []
 
 
+def test_classic_bm25_uses_single_or_query_and_domain_filter():
+    """E1 经典 BM25 基线：单条 OR、全局 bm25 排序，默认不做短词 LIKE 兜底。"""
+    doc_id = _seed(domain="finance")
+    result = keyword_index.search_bm25_global("回收量", domains=["finance"])
+    assert result["mode"] == "match"
+    assert result["rows"][0]["doc_id"] == doc_id
+    assert keyword_index.search_bm25_global(
+        "回收量", domains=["product"]
+    )["rows"] == []
+    # trigram 索引无法处理两字 MATCH；经典基线不调用项目关键词通道的 LIKE 兜底
+    assert keyword_index.search_bm25_global("释义")["rows"] == []
+
+
 def test_backfill_is_idempotent_and_marks_documents():
     """回填幂等：已入索引的文档不再重复处理；按标记判断而不是按内容。"""
     doc_id = _seed()
