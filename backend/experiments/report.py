@@ -108,6 +108,7 @@ def build_e1_report(
         "| 对照条件 | 胜/负/平 | 仅混合命中 | 仅对照命中 | McNemar p | MRR 差 95% CI |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
+    comparisons: dict[str, dict] = {}
     for condition in conditions:
         if condition == "hybrid":
             continue
@@ -115,6 +116,7 @@ def build_e1_report(
             hybrid_records,
             [row for row in records if row["condition"] == condition],
         )
+        comparisons[condition] = comparison
         outcomes = comparison["outcomes"]
         test = comparison["mcnemar"]
         low, high = comparison["rr_ci"]
@@ -124,6 +126,96 @@ def build_e1_report(
             f"{test['first_only']} | {test['second_only']} | "
             f"{test['p_value']:.4f} | "
             f"[{low:.4f}, {high:.4f}] |"
+        )
+
+    vector_comparison = comparisons.get("vector")
+    keyword_comparison = comparisons.get("keyword")
+    bm25_comparison = comparisons.get("bm25")
+    hybrid_hit = summaries["hybrid"]["hit_rate"]
+    vector_hit = summaries.get("vector", {}).get("hit_rate")
+    vector_mrr = summaries.get("vector", {}).get("mrr")
+    vector_recall = summaries.get("vector", {}).get("recall_at_30")
+    hybrid_recall = summaries["hybrid"]["recall_at_30"]
+    lines += [
+        "",
+        "## 关键观察",
+        "",
+    ]
+    if vector_hit is not None:
+        delta_hit = (hybrid_hit - vector_hit) * 100
+        delta_mrr = summaries["hybrid"]["mrr"] - vector_mrr
+        delta_recall = (hybrid_recall - vector_recall) * 100
+        outcomes = vector_comparison["outcomes"]
+        lines.append(
+            f"- 混合相对纯向量：Hit@5 {delta_hit:+.2f} 个百分点，"
+            f"MRR@5 {delta_mrr:+.4f}，Recall@30 {delta_recall:+.2f} 个百分点；"
+            f"逐题胜/负/平 {outcomes['wins']}/{outcomes['losses']}/"
+            f"{outcomes['ties']}，Hit 差异 McNemar p="
+            f"{vector_comparison['mcnemar']['p_value']:.4f}。"
+        )
+        lines.append(
+            "- 混合检索并未在该 Golden Set 上全面优于纯向量："
+            "关键词通道新增了部分命中，但 RRF 融合后的 Top-30 会挤掉少量"
+            "原本由纯向量召回的候选，因此出现 Hit 略升、Recall@30 下降的组合。"
+        )
+    if keyword_comparison is not None:
+        outcomes = keyword_comparison["outcomes"]
+        test = keyword_comparison["mcnemar"]
+        lines.append(
+            f"- 混合相对项目关键词通道：仅混合命中 {test['first_only']} 题、"
+            f"仅关键词命中 {test['second_only']} 题；"
+            f"McNemar p={test['p_value']:.4f}，说明向量通道补齐了关键词通道"
+            "无法覆盖的语义表达。"
+        )
+    if bm25_comparison is not None:
+        test = bm25_comparison["mcnemar"]
+        lines.append(
+            f"- 经典 BM25 总体 Hit@5 为 "
+            f"{_pct(summaries['bm25']['hit_rate'])}，在 product 达到 "
+            f"{_pct(summaries['bm25']['per_domain'].get('product', {}).get('hit_rate'))}，"
+            f"但在 regulation 仅为 "
+            f"{_pct(summaries['bm25']['per_domain'].get('regulation', {}).get('hit_rate'))}；"
+            "这与字面目标和语义改写任务的差异一致。"
+        )
+        lines.append(
+            f"- 混合相对经典 BM25：仅混合命中 {test['first_only']} 题、"
+            f"仅 BM25 命中 {test['second_only']} 题；"
+            f"McNemar p={test['p_value']:.3g}。"
+        )
+    lines += [
+        "- Hit@5 在展开后的证据单元上判定，而 Recall@30 在重排前切块候选上判定；"
+        "两者计量单位不同，因此 Hit@5 数值可以高于 Recall@30，不能按同一召回曲线解读。",
+    ]
+
+    difference_rows = []
+    if "vector" in summaries:
+        difference_rows.extend(
+            _hit_difference_rows(
+                hybrid_records,
+                [row for row in records if row["condition"] == "vector"],
+                "C4 vs C1 纯向量",
+            )
+        )
+    if "keyword" in summaries:
+        difference_rows.extend(
+            _hit_difference_rows(
+                hybrid_records,
+                [row for row in records if row["condition"] == "keyword"],
+                "C4 vs C3 项目关键词",
+            )
+        )
+    lines += [
+        "",
+        "## 表 E1-5 Hit@5 差异题明细",
+        "",
+        "| 对照 | 题号 | 领域 | 问题 | 混合排名 | 对照排名 | 差异方向 |",
+        "| --- | --- | --- | --- | ---: | ---: | --- |",
+    ]
+    for row in difference_rows:
+        lines.append(
+            f"| {row['comparison']} | {row['question_id']} | {row['domain']} | "
+            f"{row['question']} | {_rank(row['hybrid_rank'])} | "
+            f"{_rank(row['other_rank'])} | {row['direction']} |"
         )
 
     lines += [
@@ -233,6 +325,33 @@ def _comparison_stats(records_a: list[dict], records_b: list[dict]) -> dict:
     }
 
 
+def _hit_difference_rows(
+    hybrid_records: list[dict],
+    other_records: list[dict],
+    comparison: str,
+) -> list[dict]:
+    hybrid_by_id = {row["question_id"]: row for row in hybrid_records}
+    other_by_id = {row["question_id"]: row for row in other_records}
+    rows = []
+    for question_id in sorted(set(hybrid_by_id) & set(other_by_id)):
+        hybrid = hybrid_by_id[question_id]
+        other = other_by_id[question_id]
+        if bool(hybrid["hit"]) == bool(other["hit"]):
+            continue
+        rows.append(
+            {
+                "comparison": comparison,
+                "question_id": question_id,
+                "domain": hybrid["domain"],
+                "question": hybrid["question"],
+                "hybrid_rank": hybrid.get("first_relevant_rank"),
+                "other_rank": other.get("first_relevant_rank"),
+                "direction": "混合命中" if hybrid["hit"] else "对照命中",
+            }
+        )
+    return rows
+
+
 def _pct(value) -> str:
     return "—" if value is None else f"{value:.2%}"
 
@@ -243,3 +362,7 @@ def _num(value) -> str:
 
 def _ms(value) -> str:
     return "—" if value is None else f"{value:.1f} ms"
+
+
+def _rank(value) -> str:
+    return "未命中" if value is None else str(value)

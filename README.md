@@ -253,6 +253,17 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 
 # 多模型对比评测（订单正确率/路由准确率/检索对照/流式延迟；需知识库已灌库）
 .\.venv\Scripts\python.exe backend\eval_models.py --report docs\model_comparison_report.md
+
+# E0：现有 eval.py 基线 + 统一 harness 的 hybrid / vector-only 复现
+.\.venv\Scripts\python.exe backend\eval.py --golden docs\golden_set.json `
+  --report docs\experiments\e0\legacy_eval_report.md `
+  --out docs\experiments\e0\legacy_eval_results.jsonl `
+  --retrieval-mode hybrid --rerank on
+.\.venv\Scripts\python.exe backend\experiments\run_e0.py
+
+# E1：纯向量 / 经典 BM25 / 项目关键词 / 混合检索四通道对照
+.\.venv\Scripts\python.exe backend\experiments\run_e1.py `
+  --conditions vector,bm25,keyword,hybrid --rerank on
 ```
 
 当前评测结果（报告均在 `docs/` 下，各自标注评测日期）：
