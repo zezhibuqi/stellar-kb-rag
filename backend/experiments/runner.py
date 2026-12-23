@@ -208,8 +208,14 @@ def run_condition(
         seat_info = result.get("seat_info") or {}
         needles = item["answer_must_contain"]
         source_file = item.get("source_file")
+        gold_chunks = item.get("gold_chunks") or []
+        gold_chunk_ids = {
+            (chunk.get("doc_id"), chunk.get("chunk_id"))
+            for chunk in gold_chunks
+        }
 
         gold_rank = _rank_by_source_file(returned, source_file)
+        gold_chunk_rank = _rank_by_gold_chunk(returned, gold_chunk_ids)
         text_rank = first_relevant_rank(
             returned,
             needles,
@@ -226,6 +232,9 @@ def run_condition(
             prefer_matched_text=True,
         )
         candidate_gold_rank = _rank_by_source_file(candidates, source_file)
+        candidate_gold_chunk_rank = _rank_by_gold_chunk(
+            candidates, gold_chunk_ids
+        )
         retrieval = result.get("retrieval") or {}
         compact_candidates = [
             _compact_candidate(
@@ -233,6 +242,7 @@ def run_condition(
                 rank,
                 needles=needles,
                 source_file=source_file,
+                gold_chunk_ids=gold_chunk_ids,
             )
             for rank, candidate in enumerate(candidates, start=1)
         ]
@@ -243,11 +253,28 @@ def run_condition(
                     rank,
                     needles=needles,
                     source_file=source_file,
+                    gold_chunk_ids=gold_chunk_ids,
                 )
                 for rank, row in enumerate(rows_in_channel, start=1)
             ]
             for name, rows_in_channel in raw_channels.items()
         }
+        raw_channel_gold_chunks = {}
+        for name, rows_in_channel in raw_channels.items():
+            raw_rank = _rank_by_gold_chunk(rows_in_channel, gold_chunk_ids)
+            raw_channel_gold_chunks[name] = {
+                "rank": raw_rank,
+                "hit_all": raw_rank is not None,
+                "hit_top30": raw_rank is not None and raw_rank <= 30,
+            }
+        gold_chunk_raw_top30_hit = any(
+            value["hit_top30"]
+            for value in raw_channel_gold_chunks.values()
+        )
+        gold_chunk_raw_any_hit = any(
+            value["hit_all"]
+            for value in raw_channel_gold_chunks.values()
+        )
         candidate_counts = {
             **retrieval,
             "raw_vector": len(raw_channels.get("vector") or []),
@@ -289,6 +316,16 @@ def run_condition(
                 "gold_file_hit": gold_rank is not None,
                 "gold_file_rank": gold_rank,
                 "gold_file_rr": _reciprocal(gold_rank),
+                "gold_chunk_ids": [
+                    {
+                        "doc_id": chunk.get("doc_id"),
+                        "chunk_id": chunk.get("chunk_id"),
+                    }
+                    for chunk in gold_chunks
+                ],
+                "gold_chunk_hit": gold_chunk_rank is not None,
+                "gold_chunk_rank": gold_chunk_rank,
+                "gold_chunk_rr": _reciprocal(gold_chunk_rank),
                 "answer_text_hit": answer_text_hit,
                 "answer_text_rank": text_rank,
                 "answer_text_rr": _reciprocal(text_rank),
@@ -300,6 +337,13 @@ def run_condition(
                 "candidate_answer_rank": candidate_answer_rank,
                 "gold_file_in_fused_candidates": candidate_gold_rank is not None,
                 "candidate_gold_file_rank": candidate_gold_rank,
+                "gold_chunk_in_fused_candidates": (
+                    candidate_gold_chunk_rank is not None
+                ),
+                "candidate_gold_chunk_rank": candidate_gold_chunk_rank,
+                "gold_chunk_in_raw_channels": raw_channel_gold_chunks,
+                "gold_chunk_raw_top30_hit": gold_chunk_raw_top30_hit,
+                "gold_chunk_raw_any_hit": gold_chunk_raw_any_hit,
                 "dedup_keys": {
                     "fused": "rrf:(doc_id,start_line)",
                     "returned": "evidence_unit_key",
@@ -321,6 +365,7 @@ def run_condition(
         if progress_every and (index % progress_every == 0 or index == len(rows)):
             print(
                 f"[{experiment}] {condition}: {index}/{len(rows)} "
+                f"gold_chunk_hit={sum(1 for row in records if row.get('gold_chunk_hit'))} "
                 f"text_hit={sum(1 for row in records if row.get('answer_text_hit'))} "
                 f"matched_hit={sum(1 for row in records if row.get('answer_matched_hit'))} "
                 f"error={sum(1 for row in records if row['error'])}",
@@ -379,6 +424,7 @@ def _compact_candidate(
     *,
     needles: list[str],
     source_file: str | None,
+    gold_chunk_ids: set[tuple] | None = None,
 ) -> dict:
     """候选的审计快照：保留排序/通道/席位信息与命中布尔值，不重复存全文。"""
     matched_text = item.get("matched_text") or item.get("text") or ""
@@ -404,6 +450,11 @@ def _compact_candidate(
         "gold_file_match": bool(
             source_file and item.get("filename") == source_file
         ),
+        "gold_chunk_match": (
+            item.get("doc_id"),
+            item.get("chunk_id"),
+        )
+        in (gold_chunk_ids or set()),
         "matched_text_preview": matched_text[:200],
     }
 
@@ -413,6 +464,18 @@ def _rank_by_source_file(items: list[dict], source_file: str | None) -> int | No
         return None
     for rank, item in enumerate(items, start=1):
         if item.get("filename") == source_file:
+            return rank
+    return None
+
+
+def _rank_by_gold_chunk(
+    items: list[dict], gold_chunk_ids: set[tuple]
+) -> int | None:
+    if not gold_chunk_ids:
+        return None
+    for rank, item in enumerate(items, start=1):
+        key = (item.get("doc_id"), item.get("chunk_id"))
+        if key in gold_chunk_ids:
             return rank
     return None
 

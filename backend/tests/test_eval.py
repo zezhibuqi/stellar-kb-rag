@@ -145,3 +145,33 @@ def test_evaluate_detailed_returns_per_question_records():
     assert records[0]["question_id"] == "gs-001"
     assert records[0]["first_relevant_rank"] == 2
     assert records[0]["reciprocal_rank"] == 0.5
+
+
+def test_evaluate_supports_gold_chunk_scoring():
+    """qa_v2.1-clean 的主判据：返回证据的 (doc_id, chunk_id) 精确命中 gold_chunks。"""
+    golden = [
+        {
+            "id": "v2-test-01",
+            "domain": "finance",
+            "question": "q1",
+            "answer_must_contain": [],
+            "source_file": "a.md",
+            "gold_files": ["a.md"],
+            "gold_chunks": [{"doc_id": 44, "chunk_id": 1}],
+        }
+    ]
+    doc_bad = Document(
+        page_content="does not matter",
+        metadata={"doc_id": 44, "chunk_id": 0, "filename": "a.md"},
+    )
+    doc_gold = Document(
+        page_content="does not matter",
+        metadata={"doc_id": 44, "chunk_id": 1, "filename": "a.md"},
+    )
+    pipeline = FakePipeline({"q1": [doc_bad, doc_gold]})
+    overall, _, records = evaluate_detailed(
+        golden, pipeline, scoring="gold_chunk"
+    )
+    assert overall == {"hit_rate": 1.0, "mrr": 0.5}
+    assert records[0]["question_id"] == "v2-test-01"
+    assert records[0]["scoring"] == "gold_chunk"

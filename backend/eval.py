@@ -14,6 +14,12 @@ TARGET_MRR = 0.5
 # 报告头部的「数据版本」标注。这行无法从库里推导，写硬了就会谎报：数据清洗、重灌或
 # 设计/开发文档升版后，记得同步这个默认值，或在命令行用 --data-version 当场覆盖。
 DEFAULT_DATA_VERSION = "项目设计文档 V2.2 / 项目开发文档 V2.0"
+SCORING_MODES = ("answer_keyword", "gold_file", "gold_chunk")
+SCORING_LABELS = {
+    "answer_keyword": "答案关键词",
+    "gold_file": "Gold File",
+    "gold_chunk": "Gold Chunk",
+}
 
 
 class RAGPipelineForEval:
@@ -63,9 +69,13 @@ class RAGPipelineForEval:
 
 
 def evaluate_detailed(
-    golden_set: list[dict], rag_pipeline
+    golden_set: list[dict],
+    rag_pipeline,
+    scoring: str = "answer_keyword",
 ) -> tuple[dict, dict, list[dict]]:
     """计算总体与分领域 Hit Rate / MRR，并返回逐题记录。"""
+    if scoring not in SCORING_MODES:
+        raise ValueError(f"未知判分方式：{scoring}")
     total = len(golden_set)
     hit = 0
     mrr_sum = 0.0
@@ -77,7 +87,7 @@ def evaluate_detailed(
         rank = 0
         found = False
         for rank, doc in enumerate(results, 1):
-            if any(keyword in doc.page_content for keyword in item["answer_must_contain"]):
+            if _is_relevant(doc, item, scoring):
                 hit += 1
                 mrr_sum += 1 / rank
                 found = True
@@ -90,10 +100,13 @@ def evaluate_detailed(
             stats["mrr"] += 1 / rank
         records.append(
             {
-                "question_id": f"gs-{index:03d}",
+                "question_id": item.get("id") or f"gs-{index:03d}",
                 "domain": domain,
                 "question": item["question"],
+                "scoring": scoring,
                 "answer_must_contain": item["answer_must_contain"],
+                "gold_files": item.get("gold_files") or [],
+                "gold_chunks": item.get("gold_chunks") or [],
                 "returned": [
                     {
                         "doc_id": document.metadata.get("doc_id"),
@@ -122,9 +135,15 @@ def evaluate_detailed(
     return overall, domain_stats, records
 
 
-def evaluate(golden_set: list[dict], rag_pipeline) -> tuple[dict, dict]:
+def evaluate(
+    golden_set: list[dict],
+    rag_pipeline,
+    scoring: str = "answer_keyword",
+) -> tuple[dict, dict]:
     """计算总体与分领域的 Hit Rate / MRR（保留既有返回契约）。"""
-    overall, domain_stats, _ = evaluate_detailed(golden_set, rag_pipeline)
+    overall, domain_stats, _ = evaluate_detailed(
+        golden_set, rag_pipeline, scoring=scoring
+    )
     return overall, domain_stats
 
 
@@ -136,6 +155,7 @@ def generate_report(
     data_version: str = DEFAULT_DATA_VERSION,
     retrieval_mode: str = "hybrid",
     rerank: bool = True,
+    scoring: str = "answer_keyword",
 ) -> None:
     """渲染 Markdown 评测报告：总体指标 + 分领域 + 未达标领域的改进计划。
 
@@ -147,6 +167,7 @@ def generate_report(
         "",
         f"- 评测日期：{date.today().isoformat()}",
         f"- 数据版本：{data_version}",
+        f"- 判分口径：{SCORING_LABELS.get(scoring, scoring)}",
         f"- 检索模式：{retrieval_mode}",
         f"- 重排：{'开启' if rerank else '关闭'}",
         f"- Golden Set：{total_questions} 条（{golden_path}）",
@@ -157,11 +178,13 @@ def generate_report(
         "| 指标 | 数值 | 目标 | 是否达标 |",
         "| --- | --- | --- | --- |",
         (
-            f"| Hit Rate | {overall['hit_rate']:.2%} | ≥ {TARGET_HIT_RATE:.0%} | "
+            f"| {SCORING_LABELS.get(scoring, scoring)} Hit Rate | "
+            f"{overall['hit_rate']:.2%} | ≥ {TARGET_HIT_RATE:.0%} | "
             f"{'是' if overall['hit_rate'] >= TARGET_HIT_RATE else '否'} |"
         ),
         (
-            f"| MRR | {overall['mrr']:.4f} | ≥ {TARGET_MRR:.2f} | "
+            f"| {SCORING_LABELS.get(scoring, scoring)} MRR | "
+            f"{overall['mrr']:.4f} | ≥ {TARGET_MRR:.2f} | "
             f"{'是' if overall['mrr'] >= TARGET_MRR else '否'} |"
         ),
         "",
@@ -244,6 +267,12 @@ def main() -> None:
         help="是否启用重排后的关键词席位（默认 on；rerank=off 时无效）",
     )
     parser.add_argument(
+        "--scoring",
+        choices=SCORING_MODES,
+        default="answer_keyword",
+        help="相关性判分口径（qa_v2.1-clean 主判据使用 gold_chunk）",
+    )
+    parser.add_argument(
         "--out",
         help="可选：逐题 JSONL 结果路径",
     )
@@ -259,6 +288,7 @@ def main() -> None:
             rerank=rerank,
             keyword_seat=keyword_seat,
         ),
+        scoring=args.scoring,
     )
     if args.out:
         out_path = Path(args.out)
@@ -274,6 +304,7 @@ def main() -> None:
         args.data_version,
         retrieval_mode=args.retrieval_mode,
         rerank=rerank,
+        scoring=args.scoring,
     )
     print(
         json.dumps(
@@ -281,6 +312,28 @@ def main() -> None:
             ensure_ascii=False,
             indent=2,
         )
+    )
+
+
+def _is_relevant(doc: Document, item: dict, scoring: str) -> bool:
+    """按实验约定判断一个返回证据是否命中该题的金标准。"""
+    if scoring == "gold_chunk":
+        gold_chunks = item.get("gold_chunks") or []
+        gold_ids = {
+            (chunk.get("doc_id"), chunk.get("chunk_id"))
+            for chunk in gold_chunks
+        }
+        return (
+            doc.metadata.get("doc_id"),
+            doc.metadata.get("chunk_id"),
+        ) in gold_ids
+    if scoring == "gold_file":
+        gold_files = set(item.get("gold_files") or [])
+        if not gold_files and item.get("source_file"):
+            gold_files = {item["source_file"]}
+        return doc.metadata.get("filename") in gold_files
+    return any(
+        keyword in doc.page_content for keyword in item["answer_must_contain"]
     )
 
 

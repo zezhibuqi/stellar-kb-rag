@@ -575,6 +575,376 @@ def build_e1_recheck_report(
     return "\n".join(lines) + "\n"
 
 
+def build_clean_e0_report(
+    records: list[dict],
+    metadata: dict,
+    *,
+    legacy: dict,
+    golden_path: str,
+    output_path: str | Path,
+    command: str,
+    dataset_version: str = "qa_v2.1-clean",
+) -> str:
+    """qa_v2.1-clean 上的 E0：官方 eval.py、harness hybrid 与 vector 基线。"""
+    summaries = summarize_records(records)
+    hybrid = summaries["hybrid"]
+    vector = summaries["vector"]
+    hybrid_records = [row for row in records if row["condition"] == "hybrid"]
+    legacy_records = legacy.get("records") or []
+    normalized_legacy = [
+        {
+            **row,
+            "gold_chunk_hit": bool(row.get("hit")),
+            "gold_chunk_rr": float(row.get("reciprocal_rank") or 0.0),
+        }
+        for row in legacy_records
+    ]
+    comparison = _binary_comparison(
+        "official_vs_harness",
+        "官方 eval.py vs 共享 harness",
+        hybrid_records,
+        normalized_legacy,
+        hit_key="gold_chunk_hit",
+        rr_key="gold_chunk_rr",
+        metric_key="gold_chunk_hit",
+        metric_label="Gold Chunk",
+    )
+    hit_diff_pp = (hybrid["gold_chunk_hit_rate"] - legacy["hit_rate"]) * 100
+    mrr_diff = hybrid["gold_chunk_mrr"] - legacy["mrr"]
+
+    lines = [
+        "# E0 基线复现报告（qa_v2.1-clean）",
+        "",
+        "## 数据与运行条件",
+        "",
+        f"- 测试集：`{golden_path}`（{dataset_version}，90 条可回答检索题）",
+        "- 旧 75 题仅作 dev/regression，不进入本报告指标。",
+        f"- 代码提交：`{metadata['code_commit']}`",
+        f"- 分支：`{metadata['branch']}`",
+        f"- 数据版本：{metadata['data_version']}",
+        f"- Embedding：`{metadata['embedding_model']}`",
+        f"- Reranker：`{metadata['reranker_model']}`",
+        f"- LLM：未调用（配置值 `{metadata.get('configured_llm_model')}`）",
+        f"- 主判据：Gold Chunk，按 `(doc_id, chunk_id)` 精确匹配 `gold_chunks`",
+        f"- 运行命令：`{command}`",
+        "",
+        "## 表 E0-1 官方脚本与共享 harness 对账",
+        "",
+        "| 管线 | Gold Chunk Hit@5 | Gold Chunk MRR@5 |",
+        "| --- | ---: | ---: |",
+        f"| 官方 `eval.py` gold_chunk | {_pct(legacy['hit_rate'])} | {_num(legacy['mrr'])} |",
+        f"| 共享 harness hybrid | {_pct(hybrid['gold_chunk_hit_rate'])} | {_num(hybrid['gold_chunk_mrr'])} |",
+        f"| 差值 | {hit_diff_pp:+.2f} 个百分点 | {mrr_diff:+.4f} |",
+        "",
+        f"- 逐题胜/负/平：{comparison['wins']}/{comparison['losses']}/{comparison['ties']}",
+        f"- 仅 harness 命中：{comparison['first_only']}；"
+        f"仅官方脚本命中：{comparison['second_only']}",
+        f"- McNemar p：{_p_value(comparison['p_value'])}",
+        f"- MRR 差 95% CI：[{comparison['ci_low']:+.4f}, {comparison['ci_high']:+.4f}]",
+        f"- 验收阈值：|Hit 差| < 0.5 个百分点；当前绝对值 {abs(hit_diff_pp):.2f}，"
+        f"{'通过' if abs(hit_diff_pp) < 0.5 else '未通过'}。",
+        "",
+        "## 表 E0-2 Clean test 基线",
+        "",
+        "| 条件 | Gold Chunk Hit/MRR | Gold File Hit/MRR | Matched Chunk Hit/MRR | Evidence Text Hit/MRR | Fused Gold Chunk Coverage | Raw Top-30 Gold Chunk Recall |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for label, stats in (("C1 纯向量", vector), ("C4 混合检索", hybrid)):
+        lines.append(
+            f"| {label} | {_metric_pair(stats, 'gold_chunk')} | "
+            f"{_metric_pair(stats, 'gold_file')} | "
+            f"{_metric_pair(stats, 'answer_matched')} | "
+            f"{_metric_pair(stats, 'answer_text')} | "
+            f"{_pct(stats['gold_chunk_fused_candidate_rate'])} | "
+            f"{_pct(stats['gold_chunk_raw_top30_rate'])} |"
+        )
+    domains = sorted(
+        set(hybrid["per_domain"]) | set(vector["per_domain"])
+    )
+    lines += [
+        "",
+        "## 表 E0-3 分领域 Gold Chunk Hit@5",
+        "",
+        "| 领域 | 题数 | C1 纯向量 | C4 混合检索 |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for domain in domains:
+        vd = vector["per_domain"].get(domain, {})
+        hd = hybrid["per_domain"].get(domain, {})
+        lines.append(
+            f"| {domain} | {hd.get('total', vd.get('total', 0))} | "
+            f"{_pct(vd.get('gold_chunk_hit_rate'))} | "
+            f"{_pct(hd.get('gold_chunk_hit_rate'))} |"
+        )
+    lines += [
+        "",
+        "## 口径说明",
+        "",
+        "- Gold Chunk 是本实验主判据，直接匹配标注中的 `(doc_id, chunk_id)`。",
+        "- Gold File 为文件级辅助判据；Matched Chunk 与 Evidence Text 使用 "
+        "`answer_must_contain`，分别对应原始命中块与展开证据，仅作辅助。",
+        "- Raw Top-30 Gold Chunk Recall 按各通道前 30 条原始行判断；"
+        "Fused Gold Chunk Coverage 按 RRF 去重融合候选判断。",
+        "",
+        "## 原始结果",
+        "",
+        f"- harness JSONL：`{output_path}`",
+        f"- 官方逐题 JSONL：`{legacy.get('path', '')}`",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def build_clean_e1_report(
+    records: list[dict],
+    metadata: dict,
+    *,
+    golden_path: str,
+    output_path: str | Path,
+    command: str,
+    dataset_version: str = "qa_v2.1-clean",
+) -> str:
+    """qa_v2.1-clean 上的 E1：Gold Chunk 主判据与 seat/rerank 受控矩阵。"""
+    grouped = [
+        {
+            **record,
+            "group_key": f"{record['matrix_setting']}::{record['condition']}",
+        }
+        for record in records
+    ]
+    summaries = summarize_records(grouped, group_field="group_key")
+    settings = [
+        name
+        for name in ("seat_on_rerank_on", "seat_off_rerank_on", "seat_off_rerank_off")
+        if any(row["matrix_setting"] == name for row in grouped)
+    ]
+    conditions = ("vector", "bm25", "keyword", "hybrid")
+
+    lines = [
+        "# E1 检索通道对比报告（qa_v2.1-clean）",
+        "",
+        "## 数据与实验设置",
+        "",
+        f"- 测试集：`{golden_path}`（{dataset_version}，90 条可回答检索题）",
+        "- 旧 75 题仅作 dev/regression，不进入本报告指标。",
+        f"- 代码提交：`{metadata['code_commit']}`",
+        f"- 分支：`{metadata['branch']}`",
+        f"- 数据版本：{metadata['data_version']}",
+        f"- Embedding：`{metadata['embedding_model']}`",
+        f"- Reranker：`{metadata['reranker_model']}`",
+        f"- LLM：未调用（配置值 `{metadata.get('configured_llm_model')}`）",
+        f"- RRF：k={metadata['rrf_k']}，vector k={metadata['vector_top_k']}，"
+        f"keyword k={metadata['keyword_top_k']}，fusion top={metadata['fusion_top_n']}，"
+        f"rerank top={metadata['rerank_top_n']}，返回 {metadata['returned_top_k']}",
+        f"- 切块：chunk_size={metadata['chunk_size']}，overlap={metadata['chunk_overlap']}，"
+        f"证据字符上限={metadata['evidence_max_chars']}",
+        f"- 运行命令：`{command}`",
+        "",
+        "## 判分口径",
+        "",
+        "- **Gold Chunk Hit@5/MRR@5（主判据）**：返回证据的 `(doc_id, chunk_id)` "
+        "命中任一 `gold_chunks` 即视为该题命中。",
+        "- **Gold File Hit/MRR**：`filename` 命中 `gold_files`。",
+        "- **Matched Chunk / Evidence Text**：`answer_must_contain` 分别匹配原始命中块"
+        "与展开证据；仅作辅助诊断。",
+        "- **Fused Gold Chunk Coverage**：Gold Chunk 是否进入 RRF 去重融合候选。",
+        "- **Raw Top-30 Gold Chunk Recall**：Gold Chunk 是否进入各通道原始前 30 行。",
+        "",
+        "## 表 E1-1 主结果：Gold Chunk",
+        "",
+        "| 设置 | 条件 | 有效/总数 | Gold Chunk Hit@5 | Gold Chunk MRR@5 | Fused Coverage | Raw Top-30 Recall |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for setting in settings:
+        for condition in conditions:
+            stats = summaries.get(f"{setting}::{condition}")
+            if not stats:
+                continue
+            lines.append(
+                f"| {SETTING_LABELS[setting]} | {CONDITION_LABELS[condition]} | "
+                f"{stats['valid']}/{stats['total']} | "
+                f"{_pct(stats['gold_chunk_hit_rate'])} | "
+                f"{_num(stats['gold_chunk_mrr'])} | "
+                f"{_pct(stats['gold_chunk_fused_candidate_rate'])} | "
+                f"{_pct(stats['gold_chunk_raw_top30_rate'])} |"
+            )
+
+    lines += [
+        "",
+        "## 表 E1-2 辅助判分",
+        "",
+        "| 设置 | 条件 | Gold File Hit/MRR | Matched Chunk Hit/MRR | Evidence Text Hit/MRR | Only-expand |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
+    ]
+    for setting in settings:
+        for condition in conditions:
+            stats = summaries.get(f"{setting}::{condition}")
+            if not stats:
+                continue
+            lines.append(
+                f"| {SETTING_LABELS[setting]} | {CONDITION_LABELS[condition]} | "
+                f"{_metric_pair(stats, 'gold_file')} | "
+                f"{_metric_pair(stats, 'answer_matched')} | "
+                f"{_metric_pair(stats, 'answer_text')} | "
+                f"{stats['only_expand_count']} |"
+            )
+
+    controlled_setting = (
+        "seat_off_rerank_on"
+        if "seat_off_rerank_on" in settings
+        else (settings[0] if settings else None)
+    )
+    if controlled_setting:
+        domains = sorted(
+            {
+                domain
+                for condition in conditions
+                for domain in summaries.get(
+                    f"{controlled_setting}::{condition}", {}
+                ).get("per_domain", {})
+            }
+        )
+        lines += [
+            "",
+            f"## 表 E1-3 分领域 Gold Chunk Hit@5（{SETTING_LABELS[controlled_setting]}）",
+            "",
+            "| 领域 | "
+            + " | ".join(CONDITION_LABELS[c] for c in conditions)
+            + " |",
+            "| --- | " + " | ".join("---:" for _ in conditions) + " |",
+        ]
+        for domain in domains:
+            cells = [
+                _pct(
+                    summaries[f"{controlled_setting}::{condition}"][
+                        "per_domain"
+                    ].get(domain, {}).get("gold_chunk_hit_rate")
+                )
+                for condition in conditions
+                if f"{controlled_setting}::{condition}" in summaries
+            ]
+            lines.append(f"| {domain} | " + " | ".join(cells) + " |")
+
+    lines += [
+        "",
+        "## 表 E1-4 关键词席位实际效果",
+        "",
+        "| 设置 | 条件 | 生效题数 | 返回含席位题数 | inserted 分布 | retained 分布 |",
+        "| --- | --- | ---: | ---: | --- | --- |",
+    ]
+    for setting in settings:
+        for condition in conditions:
+            cell_rows = [
+                row
+                for row in grouped
+                if row["matrix_setting"] == setting and row["condition"] == condition
+            ]
+            if not cell_rows:
+                continue
+            inserted = sorted(
+                int((row.get("seat_info") or {}).get("inserted_count") or 0)
+                for row in cell_rows
+                if not row.get("error")
+            )
+            retained = sorted(
+                int((row.get("seat_info") or {}).get("retained_count") or 0)
+                for row in cell_rows
+                if not row.get("error")
+            )
+            lines.append(
+                f"| {SETTING_LABELS[setting]} | {CONDITION_LABELS[condition]} | "
+                f"{sum(1 for row in cell_rows if row.get('keyword_seat_effective'))} | "
+                f"{sum(1 for row in cell_rows if row.get('seat_present'))} | "
+                f"{_distribution(inserted)} | {_distribution(retained)} |"
+            )
+
+    comparisons = _clean_comparisons(grouped)
+    lines += [
+        "",
+        "## 表 E1-5 配对比较",
+        "",
+        "| 设置 | 比较 | 判分 | A Hit | B Hit | Hit Δpp | 胜/负/平 | McNemar p | MRR Δ [95% CI] |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for comparison in comparisons:
+        if comparison["rr_supported"]:
+            mrr_text = (
+                f"{comparison['mrr_delta']:+.4f} "
+                f"[{comparison['ci_low']:+.4f}, {comparison['ci_high']:+.4f}]"
+            )
+        else:
+            mrr_text = "—"
+        lines.append(
+            f"| {SETTING_LABELS.get(comparison['setting'], comparison['setting'])} | "
+            f"{comparison['comparison']} | {comparison['metric_label']} | "
+            f"{_pct(comparison['a_rate'])} | {_pct(comparison['b_rate'])} | "
+            f"{comparison['hit_delta_pp']:+.2f} | "
+            f"{comparison['wins']}/{comparison['losses']}/{comparison['ties']} | "
+            f"{_p_value(comparison['p_value'])} | {mrr_text} |"
+        )
+
+    diff_rows = _binary_difference_rows(
+        [
+            row
+            for row in grouped
+            if row["matrix_setting"] == "seat_off_rerank_on"
+            and row["condition"] == "hybrid"
+        ],
+        [
+            row
+            for row in grouped
+            if row["matrix_setting"] == "seat_off_rerank_on"
+            and row["condition"] == "vector"
+        ],
+        hit_key="gold_chunk_hit",
+        rank_key="gold_chunk_rank",
+        a_label="C4",
+        b_label="C1",
+    )
+    lines += [
+        "",
+        "## 表 E1-6 受控条件 `seat=off + rerank=on` 下 Gold Chunk 逐题差异",
+        "",
+        "| 题号 | 领域 | 问题 | C4 Gold Chunk 排名 | C1 Gold Chunk 排名 | 差异 |",
+        "| --- | --- | --- | ---: | ---: | --- |",
+    ]
+    for row in diff_rows:
+        lines.append(
+            f"| {row['question_id']} | {row['domain']} | {row['question']} | "
+            f"{_rank(row['a_rank'])} | {_rank(row['b_rank'])} | {row['direction']} |"
+        )
+
+    lines += ["", "## 修正后的结论", ""]
+    controlled = [
+        item
+        for item in comparisons
+        if item["setting"] == "seat_off_rerank_on"
+        and item["comparison"] == "C4 vs C1"
+    ]
+    for item in controlled:
+        if not item["rr_supported"]:
+            continue
+        significance = (
+            "不显著" if item["p_value"] >= 0.05 else "达到 0.05 显著水平"
+        )
+        lines.append(
+            f"- `{item['metric_label']}`：C4 {_pct(item['a_rate'])} vs C1 "
+            f"{_pct(item['b_rate'])}，差 {item['hit_delta_pp']:+.2f} 个百分点；"
+            f"McNemar p={_p_value(item['p_value'])}（{significance}）；"
+            f"MRR 差 {item['mrr_delta']:+.4f}，95% CI "
+            f"[{item['ci_low']:+.4f}, {item['ci_high']:+.4f}]。"
+        )
+    lines += [
+        "- 主结论以 Gold Chunk 为准；Matched Chunk/Evidence Text 仅用于解释命中来源。",
+        "- 未修正多重比较；75/90 级别的样本量下，逐题差异和效应量优先于单看 p 值。",
+        "- 延迟为单轮诊断记录，本报告不据此下性能结论。",
+        "",
+        "## 原始结果",
+        "",
+        f"- JSONL：`{output_path}`",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def build_e0_report(
     records: list[dict],
     metadata: dict,
@@ -652,6 +1022,110 @@ def write_report(path: str | Path, content: str) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
+
+
+def _clean_comparisons(records: list[dict]) -> list[dict]:
+    """Clean E1 的配对比较：Gold Chunk 主判据 + 辅助判据 + 覆盖指标。"""
+    by_cell: dict[tuple[str, str], list[dict]] = {}
+    for row in records:
+        by_cell.setdefault(
+            (row["matrix_setting"], row["condition"]), []
+        ).append(row)
+    definitions = [
+        ("gold_chunk_hit", "Gold Chunk", "gold_chunk_rr"),
+        ("gold_file_hit", "Gold File", "gold_file_rr"),
+        ("answer_matched_hit", "Matched Chunk", "answer_matched_rr"),
+        ("answer_text_hit", "Evidence Text", "answer_text_rr"),
+        (
+            "gold_chunk_in_fused_candidates",
+            "Fused Gold Chunk Coverage",
+            None,
+        ),
+        (
+            "gold_chunk_raw_top30_hit",
+            "Raw Top-30 Gold Chunk Recall",
+            None,
+        ),
+    ]
+    comparisons: list[dict] = []
+
+    def add(
+        setting: str,
+        label: str,
+        records_a: list[dict],
+        records_b: list[dict],
+        metric_key: str,
+        metric_label: str,
+        rr_key: str | None,
+    ) -> None:
+        if not records_a or not records_b:
+            return
+        comparisons.append(
+            _binary_comparison(
+                setting,
+                label,
+                records_a,
+                records_b,
+                hit_key=metric_key,
+                rr_key=rr_key,
+                metric_key=metric_key,
+                metric_label=metric_label,
+            )
+        )
+
+    for setting in (
+        "seat_on_rerank_on",
+        "seat_off_rerank_on",
+        "seat_off_rerank_off",
+    ):
+        hybrid = by_cell.get((setting, "hybrid"), [])
+        for peer, label in (
+            ("vector", "C4 vs C1"),
+            ("bm25", "C4 vs C2"),
+            ("keyword", "C4 vs C3"),
+        ):
+            if setting != "seat_off_rerank_on" and peer != "vector":
+                continue
+            peer_records = by_cell.get((setting, peer), [])
+            for metric_key, metric_label, rr_key in definitions:
+                add(
+                    setting,
+                    label,
+                    hybrid,
+                    peer_records,
+                    metric_key,
+                    metric_label,
+                    rr_key,
+                )
+
+    # 席位效果：固定 rerank=on。
+    for condition, label in (
+        ("hybrid", "C4 seat=on vs seat=off"),
+        ("keyword", "C3 seat=on vs seat=off"),
+    ):
+        for metric_key, metric_label, rr_key in definitions[:4]:
+            add(
+                "rerank_on_seat_effect",
+                label,
+                by_cell.get(("seat_on_rerank_on", condition), []),
+                by_cell.get(("seat_off_rerank_on", condition), []),
+                metric_key,
+                metric_label,
+                rr_key,
+            )
+
+    # 重排效果：固定 seat=off。
+    for metric_key, metric_label, rr_key in definitions:
+        add(
+            "seat_off_rerank_effect",
+            "C4 rerank=on vs off",
+            by_cell.get(("seat_off_rerank_on", "hybrid"), []),
+            by_cell.get(("seat_off_rerank_off", "hybrid"), []),
+            metric_key,
+            metric_label,
+            rr_key,
+        )
+    return comparisons
 
 
 def _recheck_comparisons(records: list[dict]) -> list[dict]:
@@ -803,6 +1277,8 @@ def _binary_comparison(
         "wins": outcomes["wins"],
         "losses": outcomes["losses"],
         "ties": outcomes["ties"],
+        "first_only": test["first_only"],
+        "second_only": test["second_only"],
         "p_value": test["p_value"],
         "mrr_delta": mrr_delta,
         "ci_low": ci_low or 0.0,
@@ -858,6 +1334,12 @@ def _mean_bool(records: list[dict], key: str) -> float:
     if not records:
         return 0.0
     return sum(1 for row in records if row.get(key)) / len(records)
+
+
+def _metric_pair(stats: dict, prefix: str) -> str:
+    hit_key = f"{prefix}_hit_rate"
+    mrr_key = f"{prefix}_mrr"
+    return f"{_pct(stats.get(hit_key))} / {_num(stats.get(mrr_key))}"
 
 
 def _comparison_stats(records_a: list[dict], records_b: list[dict]) -> dict:

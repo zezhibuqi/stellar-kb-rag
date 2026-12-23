@@ -90,6 +90,17 @@ def summarize_records(
             "gold_file_mrr": _rr_mean(
                 valid, "gold_file_rr", legacy="reciprocal_rank"
             ),
+            "gold_chunk_hit_rate": _rate_optional(valid, "gold_chunk_hit"),
+            "gold_chunk_mrr": _rr_mean_optional(valid, "gold_chunk_rr"),
+            "gold_chunk_fused_candidate_rate": _rate_optional(
+                valid, "gold_chunk_in_fused_candidates"
+            ),
+            "gold_chunk_raw_top30_rate": _rate_optional(
+                valid, "gold_chunk_raw_top30_hit"
+            ),
+            "gold_chunk_raw_any_rate": _rate_optional(
+                valid, "gold_chunk_raw_any_hit"
+            ),
             "answer_text_hit_rate": _rate(
                 valid, "answer_text_hit", legacy="hit"
             ),
@@ -145,6 +156,12 @@ def summarize_records(
                         domain_rows,
                         "gold_file_rr",
                         legacy="reciprocal_rank",
+                    ),
+                    "gold_chunk_hit_rate": _rate_optional(
+                        domain_rows, "gold_chunk_hit"
+                    ),
+                    "gold_chunk_mrr": _rr_mean_optional(
+                        domain_rows, "gold_chunk_rr"
                     ),
                     "answer_text_hit_rate": _rate(
                         domain_rows, "answer_text_hit", legacy="hit"
@@ -274,3 +291,15 @@ def _rr_mean(
         value = row.get(key) if key in row else row.get(legacy)
         values.append(float(value or 0.0))
     return _mean(values)
+
+
+def _rate_optional(rows: list[dict], key: str) -> float | None:
+    if not rows or not any(key in row for row in rows):
+        return None
+    return _rate(rows, key)
+
+
+def _rr_mean_optional(rows: list[dict], key: str) -> float | None:
+    if not rows or not any(key in row for row in rows):
+        return None
+    return _rr_mean(rows, key)

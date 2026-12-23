@@ -10,7 +10,7 @@ from experiments.metrics import (
     percentile,
     summarize_records,
 )
-from experiments.report import build_e1_recheck_report
+from experiments.report import build_clean_e1_report, build_e1_recheck_report
 from experiments.stats import bootstrap_mean_ci, mcnemar_test
 
 
@@ -244,6 +244,8 @@ def test_runner_records_explicit_scoring_and_raw_channels(monkeypatch):
                 "question": "问题",
                 "answer_must_contain": ["A"],
                 "source_file": "a.md",
+                "gold_files": ["a.md"],
+                "gold_chunks": [{"doc_id": 1, "chunk_id": 0}],
             }
         ],
         experiment="T",
@@ -253,12 +255,17 @@ def test_runner_records_explicit_scoring_and_raw_channels(monkeypatch):
     )
     record = records[0]
     assert record["gold_file_hit"] is True
+    assert record["gold_chunk_hit"] is True
+    assert record["gold_chunk_rr"] == 1.0
+    assert record["gold_chunk_in_fused_candidates"] is True
+    assert record["gold_chunk_raw_top30_hit"] is True
     assert record["answer_text_hit"] is True
     assert record["answer_matched_hit"] is False
     assert record["only_expand"] is True
     assert record["answer_in_fused_candidates"] is False
     assert record["candidate_counts"]["raw_vector"] == 1
     assert record["raw_channels"]["vector"][0]["gold_file_match"] is True
+    assert record["raw_channels"]["vector"][0]["gold_chunk_match"] is True
     assert record["llm_called"] is False
 
 
@@ -340,3 +347,54 @@ def test_e1_recheck_report_builds_with_explicit_metrics():
     assert "Matched Chunk" in report
     assert "McNemar p" in report
     assert "seat=off + rerank=on" in report
+
+
+def test_clean_e1_report_builds_with_gold_chunk_primary_metric():
+    records = []
+    for setting in ("seat_on_rerank_on", "seat_off_rerank_on", "seat_off_rerank_off"):
+        for condition in ("vector", "bm25", "keyword", "hybrid"):
+            row = _explicit_record(
+                setting,
+                condition,
+                f"{setting}-{condition}",
+                gold=True,
+                text=True,
+                matched=condition != "bm25",
+                candidate=condition != "bm25",
+            )
+            row.update(
+                {
+                    "gold_chunk_hit": condition == "hybrid",
+                    "gold_chunk_rr": 1.0 if condition == "hybrid" else 0.0,
+                    "gold_chunk_in_fused_candidates": condition != "bm25",
+                    "gold_chunk_raw_top30_hit": condition != "bm25",
+                }
+            )
+            records.append(row)
+    metadata = {
+        "code_commit": "abc",
+        "branch": "exp/harness",
+        "data_version": "22 docs / 865 chunks",
+        "embedding_model": "BAAI/bge-m3",
+        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "configured_llm_model": "deepseek-flash",
+        "rrf_k": 60,
+        "vector_top_k": 30,
+        "keyword_top_k": 80,
+        "fusion_top_n": 30,
+        "rerank_top_n": 12,
+        "returned_top_k": 5,
+        "chunk_size": 1024,
+        "chunk_overlap": 50,
+        "evidence_max_chars": 3000,
+    }
+    report = build_clean_e1_report(
+        records,
+        metadata,
+        golden_path="docs/experiments/datasets/qa_v2_clean_e1.json",
+        output_path="results.jsonl",
+        command="cmd",
+    )
+    assert "qa_v2.1-clean" in report
+    assert "Gold Chunk Hit@5" in report
+    assert "Raw Top-30 Recall" in report
