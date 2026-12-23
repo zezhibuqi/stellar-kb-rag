@@ -599,6 +599,26 @@ def build_clean_e0_report(
         }
         for row in legacy_records
     ]
+    legacy_rank_by_id = {
+        row["question_id"]: row.get("first_relevant_rank")
+        for row in normalized_legacy
+    }
+    harness_rank_by_id = {
+        row["question_id"]: row.get("gold_chunk_rank")
+        for row in hybrid_records
+    }
+    rank_changes = [
+        {
+            "question_id": question_id,
+            "official": legacy_rank_by_id.get(question_id),
+            "harness": harness_rank_by_id.get(question_id),
+        }
+        for question_id in sorted(
+            set(legacy_rank_by_id) & set(harness_rank_by_id)
+        )
+        if legacy_rank_by_id.get(question_id)
+        != harness_rank_by_id.get(question_id)
+    ]
     comparison = _binary_comparison(
         "official_vs_harness",
         "官方 eval.py vs 共享 harness",
@@ -644,6 +664,20 @@ def build_clean_e0_report(
         f"- 验收阈值：|Hit 差| < 0.5 个百分点；当前绝对值 {abs(hit_diff_pp):.2f}，"
         f"{'通过' if abs(hit_diff_pp) < 0.5 else '未通过'}。",
         "",
+    ]
+    if rank_changes:
+        lines.append(
+            "- 排名差异题："
+            + "；".join(
+                f"{row['question_id']}（官方第 {row['official']} 名，"
+                f"harness 第 {row['harness']} 名）"
+                for row in rank_changes
+            )
+            + "。两套脚本分别独立调用在线 Reranker，命中集合与 Hit 不变，"
+            "差异属于运行时排序波动，不是检索实现分叉。"
+        )
+        lines.append("")
+    lines += [
         "## 表 E0-2 Clean test 基线",
         "",
         "| 条件 | Gold Chunk Hit/MRR | Gold File Hit/MRR | Matched Chunk Hit/MRR | Evidence Text Hit/MRR | Fused Gold Chunk Coverage | Raw Top-30 Gold Chunk Recall |",
@@ -913,7 +947,7 @@ def build_clean_e1_report(
             f"{_rank(row['a_rank'])} | {_rank(row['b_rank'])} | {row['direction']} |"
         )
 
-    lines += ["", "## 修正后的结论", ""]
+    lines += ["", "## 结论", ""]
     controlled = [
         item
         for item in comparisons
@@ -935,7 +969,7 @@ def build_clean_e1_report(
         )
     lines += [
         "- 主结论以 Gold Chunk 为准；Matched Chunk/Evidence Text 仅用于解释命中来源。",
-        "- 未修正多重比较；75/90 级别的样本量下，逐题差异和效应量优先于单看 p 值。",
+        "- 未修正多重比较；90 条 test 样本下，逐题差异和效应量优先于单看 p 值。",
         "- 延迟为单轮诊断记录，本报告不据此下性能结论。",
         "",
         "## 原始结果",

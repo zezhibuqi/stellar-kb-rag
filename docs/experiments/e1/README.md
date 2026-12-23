@@ -1,54 +1,61 @@
-# E1 检索通道对比
+# E1 检索通道对比（qa_v2.1-clean）
 
 ## 目的
 
-在同一索引、同一 Reranker、同一返回条数与同一证据展开逻辑下，比较纯向量、
-经典 BM25、项目关键词通道和混合检索。
+在冻结的 90 条 clean test 检索题上，以 Gold Chunk 为主判据比较纯向量、FTS5
+trigram BM25、项目关键词和混合检索，并隔离关键词席位与 Reranker 的影响。
+
+## 矩阵
+
+| 设置 | keyword_seat | rerank |
+| --- | --- | --- |
+| `seat_on_rerank_on` | on | on |
+| `seat_off_rerank_on` | off | on |
+| `seat_off_rerank_off` | off | off |
+
+每个设置运行 4 个检索条件 ×90 题，共 12 个单元、1080 条记录。
 
 ## 实验条件
 
-| 条件 | 通道 | 下游 |
-| --- | --- | --- |
-| C1 | 纯向量 k=30 | 重排 12 → 返回 5 |
-| C2 | 经典 FTS5 BM25，单条 OR | 重排 12 → 返回 5 |
-| C3 | 项目关键词通道，按词配额 + LIKE 兜底 | 重排 12 → 返回 5 |
-| C4 | 向量 30 + 项目关键词 → RRF 30 | 重排 12 → 返回 5 |
-
-- 代码提交：`2a8c3005a86ed989cacc0c04324100d9776e07c4`
-- 数据：22 篇文档 / 865 个切块 / 关键词索引 865 行 / 未索引 0 篇
-- 题库：`docs/golden_set.json`，75 条
+- 代码提交：`36dea871dce59209584a8022967cfcb7681fd298`
+- 数据：`qa_v2.1-clean`，22 docs / 865 chunks / keyword 865 / missing 0
 - 查询角色：`admin`
-- 不调用 LLM
+- Embedding：`BAAI/bge-m3`
+- Reranker：`BAAI/bge-reranker-v2-m3`
+- LLM：未调用
 
 ## 运行命令
 
 ```powershell
 .\.venv\Scripts\python.exe backend\experiments\run_e1.py `
-  --golden docs\golden_set.json `
-  --out-dir docs\experiments\e1 `
-  --conditions vector,bm25,keyword,hybrid `
-  --rerank on
+  --golden docs\experiments\datasets\qa_v2_clean_e1.json `
+  --out-dir docs\experiments\e1
 ```
 
-## 结果
+采集中曾触发 Reranker `429 TPM limit reached`；失败行按 harness 设计落盘。
+随后只将受影响单元按慢速逐题重跑并替换错误行，最终 1080/1080 条、0 错误。
 
-| 条件 | Hit@5 | MRR@5 | Recall@30 |
+## 主结果
+
+受控条件 `seat=off + rerank=on`：
+
+| 条件 | Gold Chunk Hit@5 | Gold Chunk MRR@5 | Fused Coverage |
 | --- | ---: | ---: | ---: |
-| C1 纯向量 | 96.00% | 0.9049 | 98.67% |
-| C2 经典 BM25 | 48.00% | 0.4144 | 29.33% |
-| C3 项目关键词 | 86.67% | 0.8089 | 76.00% |
-| C4 混合检索 | 97.33% | 0.9011 | 94.67% |
+| C1 纯向量 | 93.33% | 0.7800 | 98.89% |
+| C2 FTS5 trigram BM25 | 47.78% | 0.4176 | 48.89% |
+| C3 项目关键词 | 88.89% | 0.7661 | 91.11% |
+| C4 混合检索 | 95.56% | 0.7933 | 100.00% |
 
-## 结论边界
-
-- 混合相对纯向量 Hit@5 提升 1.33 个百分点，但逐题差异不显著，MRR 略低。
-- 混合 RRF 的 Recall@30 低于纯向量，说明关键词候选会挤掉少量向量候选；
-  不能写“混合检索全面优于纯向量”。
-- 经典 BM25 在 product 达 100%，但在 regulation 仅 6.67%，体现字面检索的
-  领域差异。
-- Hit@5 在证据单元上判定，Recall@30 在重排前切块上判定，两者单位不同。
+- C4 相对 C1：Gold Chunk Hit +2.22pp，McNemar p=0.500000，不显著；
+  MRR 差 +0.0133，95% CI [-0.0011, +0.0406]。
+- C4 相对 C2/C3 的 Gold Chunk 提升分别为 +47.78pp 和 +6.67pp。
+- Reranker 对 C4 有显著作用：Gold Chunk Hit +14.44pp，p=0.000977；
+  MRR 差 +0.3065，95% CI [+0.2356, +0.3800]。
+- 关键词席位在本 test 集上对 C4 为负收益：seat on 相对 off 的 Gold Chunk
+  Hit -3.33pp，MRR 差 -0.0339，95% CI [-0.0596, -0.0124]。
 
 ## 产物
 
-- `results.jsonl`：300 条逐题原始记录。
-- `report.md`：总体、分领域、显著性、胜负与差异题明细。
+- `results.jsonl`：1080 条逐题结果。
+- `metadata.json`：代码、数据与检索配置。
+- `report.md`：完整总体、分领域、席位、覆盖率和配对比较。
