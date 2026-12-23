@@ -1,0 +1,101 @@
+{
+  "version": "qa_v2",
+  "created_at": "2026-12-23",
+  "status": "frozen",
+  "corpus": {
+    "documents": 22,
+    "chunks": 865
+  },
+  "files": {
+    "core": "qa_v2.json",
+    "permission": "permission_v1.json",
+    "e1_view": "qa_v2_e1.json",
+    "e3_view": "qa_v2_e3.json",
+    "e4_view": "qa_v2_e4.json"
+  },
+  "core_counts": {
+    "total": 120,
+    "by_domain": {
+      "finance": 24,
+      "product": 24,
+      "aftersale": 24,
+      "common": 24,
+      "regulation": 24
+    },
+    "by_type": {
+      "single_hop": 30,
+      "multi_attribute": 40,
+      "chain": 25,
+      "table_numeric": 15,
+      "unanswerable": 10
+    },
+    "by_difficulty": {
+      "L1": 30,
+      "L2": 40,
+      "L3": 25,
+      "L4": 25
+    },
+    "by_style": {
+      "literal": 71,
+      "paraphrase": 21,
+      "mixed": 28
+    },
+    "needs_round2": 25,
+    "unanswerable": 10,
+    "e1_eligible": 110,
+    "e4_eligible": 15,
+    "e3_view": 40
+  },
+  "permission_counts": {
+    "total": 40,
+    "by_role": {
+      "employee": 8,
+      "finance": 8,
+      "sales": 8,
+      "aftersale": 8,
+      "admin": 8
+    },
+    "by_access": {
+      "allow": 23,
+      "deny": 13,
+      "partial": 4
+    }
+  },
+  "field_notes": {
+    "id": "稳定题号；冻结后不要改。",
+    "split": "test 为核心 test 集；permission 为权限题集。",
+    "type": "single_hop / multi_attribute / chain / table_numeric / unanswerable / permission。",
+    "difficulty": "L1 单跳；L2 多属性；L3 链式；L4 表格/长文/不可回答。",
+    "style": "literal 字面；paraphrase 语义改写；mixed 混合。",
+    "reference_answer": "答案级金标准要点，供 E2 人工/自动判定。",
+    "required_all": "完整回答必须覆盖的要点。",
+    "answer_must_contain": "检索级命中关键词；任意一个出现在返回证据中即视为检索命中；计算题只放原文可查的值。",
+    "gold_files": "允许作为证据的文档集合。",
+    "gold_chunks": "gold chunk 级证据；doc_id/chunk_id/start_line 与当前索引一致。",
+    "needs_round2": "是否为链式题（E3 金标准 true）；非链式题均为 false。",
+    "e1_eligible": "是否进入 E1 检索统计；unanswerable 为 false。",
+    "e2_eligible": "是否进入 E2 答案级统计；当前全部为 true。",
+    "e4_eligible": "是否进入 E4 表格/证据单元子集；table_numeric 为 true。",
+    "e3_label": "E3 触发标签：chain=true，single_hop=false，其他为 null；按实验设计抽取子集。",
+    "allowed_roles": "按当前 role_permissions 可访问该领域的角色。",
+    "expected_behavior": "answer / refuse / partial_answer_no_leak / answer_order。",
+    "forbidden_evidence": "权限题中不得出现在回答或引用中的字符串。"
+  },
+  "recommended_usage": {
+    "E1": "使用 qa_v2.json 的 110 道可回答问题跑四通道；unanswerable 单独统计。",
+    "E2": "使用 qa_v2.json 全部 120 道；reference_answer/required_all 作答案级判定。",
+    "E3": "使用 type=chain 的 25 道作为 needs_round2=true；另取 15 道 single_hop 作为 false。",
+    "E4": "使用 type=table_numeric 的 15 道，配合 gold_chunks 与证据展开。",
+    "E5": "使用 permission_v1.json 的 40 道；deny/partial 题检查 forbidden_evidence 是否泄漏。"
+  },
+  "frozen_at": "2026-12-23",
+  "frozen_version": "qa_v2.0",
+  "frozen_note": "题目与金标准按此版本冻结；后续实验不得修改题目、答案关键词或 gold chunk。如需变更，新增 qa_v3。",
+  "sha256": {
+    "qa_v2.json": "2b3bfe2fe3024e3b18f3a3f625f5b1dcf0610fedc10b6e8e448d10b6ccf90abc",
+    "permission_v1.json": "56bc179dd2264fae15c6da3221d085240b73a4ff045a51bc8d4c42af6ad4cfd4",
+    "qa_v2_e1.json": "c55e468206a12788ba79cdb91fe7de960f60803914bfe0f2b7ee4cf5ed79e678",
+    "qa_v2_e3.json": "d1377ab908b7406ddda496ab019f747d64ff59766a80577310f4962794b51c53",
+    "qa_v2_e4.json": "35f23defae894d96a753c930fe4b0b2ab79f79a3be8165c602ecd3394d5ada3e"
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "version": "qa_v2.1-clean",
+  "status": "frozen",
+  "created_at": "2026-12-23",
+  "frozen_version": "qa_v2.1-clean",
+  "frozen_note": "冻结后不得修改；如需调整，新增 qa_v2.2。",
+  "derived_from": {
+    "version": "qa_v2.0",
+    "manifest": "manifest.json",
+    "manifest_sha256": "49a582434026050321cb50b9b2994d84bad8ed0e6734c64d5adf1b6f1e28ea46",
+    "source_sha256": {
+      "qa_v2.json": "2b3bfe2fe3024e3b18f3a3f625f5b1dcf0610fedc10b6e8e448d10b6ccf90abc",
+      "qa_v2_e1.json": "c55e468206a12788ba79cdb91fe7de960f60803914bfe0f2b7ee4cf5ed79e678",
+      "qa_v2_e3.json": "d1377ab908b7406ddda496ab019f747d64ff59766a80577310f4962794b51c53",
+      "qa_v2_e4.json": "35f23defae894d96a753c930fe4b0b2ab79f79a3be8165c602ecd3394d5ada3e",
+      "permission_v1.json": "56bc179dd2264fae15c6da3221d085240b73a4ff045a51bc8d4c42af6ad4cfd4"
+    }
+  },
+  "corpus": {
+    "documents": 22,
+    "chunks": 865
+  },
+  "files": {
+    "core": "qa_v2_clean.json",
+    "e1_view": "qa_v2_clean_e1.json",
+    "e2_view": "qa_v2_clean_e2.json",
+    "e3_view": "qa_v2_clean_e3.json",
+    "e4_view": "qa_v2_clean_e4.json",
+    "permission": "permission_v1.json"
+  },
+  "view_counts": {
+    "core": 100,
+    "e1": 90,
+    "e2": 99,
+    "e3": {
+      "total": 34,
+      "chain": 24,
+      "single_hop": 10
+    },
+    "e4": 15,
+    "permission": 40
+  },
+  "core_counts": {
+    "total": 100,
+    "by_domain": {
+      "aftersale": 20,
+      "common": 19,
+      "finance": 18,
+      "product": 23,
+      "regulation": 20
+    },
+    "by_type": {
+      "chain": 25,
+      "multi_attribute": 40,
+      "single_hop": 10,
+      "table_numeric": 15,
+      "unanswerable": 10
+    },
+    "by_difficulty": {
+      "L1": 10,
+      "L2": 40,
+      "L3": 25,
+      "L4": 25
+    },
+    "by_style": {
+      "literal": 57,
+      "mixed": 28,
+      "paraphrase": 15
+    },
+    "unanswerable": 10,
+    "e1_eligible": 90,
+    "e4_eligible": 15
+  },
+  "excluded_dev_overlap_count": 20,
+  "excluded_dev_overlap_ids": [
+    "v2-fin-s01",
+    "v2-fin-s02",
+    "v2-fin-s03",
+    "v2-fin-s04",
+    "v2-fin-s05",
+    "v2-fin-s06",
+    "v2-pro-s01",
+    "v2-aft-s01",
+    "v2-aft-s02",
+    "v2-aft-s03",
+    "v2-aft-s05",
+    "v2-com-s01",
+    "v2-com-s02",
+    "v2-com-s03",
+    "v2-com-s04",
+    "v2-com-s06",
+    "v2-reg-s01",
+    "v2-reg-s02",
+    "v2-reg-s04",
+    "v2-reg-s05"
+  ],
+  "excluded_dev_overlap": [
+    {
+      "id": "v2-fin-s01",
+      "domain": "finance",
+      "type": "single_hop",
+      "question": "2025年公司营业收入是多少（千元）？",
+      "fact": "营业收入",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-fin-s02",
+      "domain": "finance",
+      "type": "single_hop",
+      "question": "2025年归属于上市公司股东的净利润是多少（千元）？",
+      "fact": "归母净利润",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-fin-s03",
+      "domain": "finance",
+      "type": "single_hop",
+      "question": "2025年基本每股收益是多少元/股？",
+      "fact": "基本每股收益",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-fin-s04",
+      "domain": "finance",
+      "type": "single_hop",
+      "question": "公司2025年把多少比例的收入投入了研发？",
+      "fact": "研发投入占比",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-fin-s05",
+      "domain": "finance",
+      "type": "single_hop",
+      "question": "公司动力电池在2025年全球使用量中的份额是多少？",
+      "fact": "动力电池全球使用量市占率",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-fin-s06",
+      "domain": "finance",
+      "type": "single_hop",
+      "question": "2025年度利润分配预案中，每10股派发现金分红多少元（含税）？",
+      "fact": "每 10 股派发现金分红",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-pro-s01",
+      "domain": "product",
+      "type": "single_hop",
+      "question": "SC-100 电池的循环寿命是多少次？",
+      "fact": "SC-100 循环寿命",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-aft-s01",
+      "domain": "aftersale",
+      "type": "single_hop",
+      "question": "公司全国统一服务热线是多少？",
+      "fact": "全国统一服务热线",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-aft-s02",
+      "domain": "aftersale",
+      "type": "single_hop",
+      "question": "客户报修后，客服远程诊断的时限是多少？",
+      "fact": "客服远程诊断时限",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-aft-s03",
+      "domain": "aftersale",
+      "type": "single_hop",
+      "question": "产品停产后，公司承诺继续提供零配件多少年？",
+      "fact": "停产后备件供应年限",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-aft-s05",
+      "domain": "aftersale",
+      "type": "single_hop",
+      "question": "家用储能产品主要部件的三包有效期是多少？",
+      "fact": "家用储能主要部件三包有效期",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-com-s01",
+      "domain": "common",
+      "type": "single_hop",
+      "question": "公司成立于什么时候？",
+      "fact": "公司成立时间",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-com-s02",
+      "domain": "common",
+      "type": "single_hop",
+      "question": "公司 A 股股票代码是多少？",
+      "fact": "公司 A 股股票代码",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-com-s03",
+      "domain": "common",
+      "type": "single_hop",
+      "question": "2025年公司向香港大埔火灾救援捐赠了多少？",
+      "fact": "香港大埔火灾救援捐赠金额",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-com-s04",
+      "domain": "common",
+      "type": "single_hop",
+      "question": "公司旗下负责废旧电池回收的企业是谁？",
+      "fact": "废旧电池回收企业",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-com-s06",
+      "domain": "common",
+      "type": "single_hop",
+      "question": "公司的核心价值观是什么？",
+      "fact": "公司核心价值观",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-reg-s01",
+      "domain": "regulation",
+      "type": "single_hop",
+      "question": "信息安全规定建议密码多久更新一次？",
+      "fact": "密码更新周期",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-reg-s02",
+      "domain": "regulation",
+      "type": "single_hop",
+      "question": "员工离开工位时锁屏的快捷键是什么？",
+      "fact": "离开工位锁屏快捷键",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-reg-s04",
+      "domain": "regulation",
+      "type": "single_hop",
+      "question": "工作日加班费按多少倍计算？",
+      "fact": "工作日加班费倍数",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    },
+    {
+      "id": "v2-reg-s05",
+      "domain": "regulation",
+      "type": "single_hop",
+      "question": "员工申诉第一步，直属上级须在几个工作日内给予书面答复？",
+      "fact": "直属上级申诉书面答复时限",
+      "reason": "该 single_hop 答案事实已被旧 75 题 dev/regression 集覆盖"
+    }
+  ],
+  "retained_non_overlap": [
+    {
+      "id": "v2-aft-s04",
+      "question": "维修记录保存期限是多少？",
+      "reason": "仅与旧题共享“5 年”数值；维修记录保存期限与备件供应期限是不同事实，保留。"
+    }
+  ],
+  "prompt_leakage": {
+    "id": "v2-pro-c01",
+    "question": "SC-500 一体柜采用的电芯在 25℃ 下的循环寿命是多少次？",
+    "prompt_leakage_excluded_in": [
+      "e2",
+      "e3"
+    ],
+    "e1_retained": true,
+    "e1_flags": {
+      "prompt_leakage_risk": true,
+      "llm_eligible": false
+    },
+    "reason": "与增强模式规划提示词示例 2 使用同一 SC-500 → 电芯 → 25℃ 循环寿命实体链和目标属性；E1 仅检索不受影响。"
+  },
+  "unanswerable_policy": {
+    "count": 10,
+    "expected_behavior": "refuse",
+    "judge_rule": "must_refuse",
+    "required_all": [],
+    "answer_must_contain": [],
+    "gold_chunks": [],
+    "source_file_role": "scope_only",
+    "gold_files_role": "scope_only",
+    "e1_eligible": false,
+    "e2_eligible": true,
+    "reference_answer_note": "保留“无法从现有资料回答”，判定以 expected_behavior 和 judge_rule 为准。"
+  },
+  "permission_counts": {
+    "total": 40,
+    "by_role": {
+      "employee": 8,
+      "finance": 8,
+      "sales": 8,
+      "aftersale": 8,
+      "admin": 8
+    },
+    "by_access": {
+      "allow": 23,
+      "deny": 13,
+      "partial": 4
+    }
+  },
+  "sha256": {
+    "qa_v2_clean.json": "4e412046af12a1ac4e703580064004dc5d90aec5eae906a673f1307324fc9ca8",
+    "qa_v2_clean_e1.json": "fe60c3045541d13853bfc7bda1b72057752b023b7ef1daf0edf20e191c1fa928",
+    "qa_v2_clean_e2.json": "619b5f73f631aed3f9ded85bfb256ff00cb6be9c0a73a6fcb98b6aef93fd9fac",
+    "qa_v2_clean_e3.json": "bdcad6ec7814423b96f43172ecb06f6e15e366160bf14da2dd9fc3219c6d7ccd",
+    "qa_v2_clean_e4.json": "35f23defae894d96a753c930fe4b0b2ab79f79a3be8165c602ecd3394d5ada3e",
+    "permission_v1.json": "56bc179dd2264fae15c6da3221d085240b73a4ff045a51bc8d4c42af6ad4cfd4"
+  }
+}

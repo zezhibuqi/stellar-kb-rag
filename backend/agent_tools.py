@@ -23,6 +23,7 @@ logger = logging.getLogger("agent_tools")
 STATUS_OK = "ok"
 STATUS_DENIED = "denied"
 STATUS_EMPTY = "empty"
+RETRIEVAL_MODES = ("hybrid", "vector", "keyword", "bm25")
 
 
 def _candidate(
@@ -35,6 +36,8 @@ def _candidate(
     parent_start_line,
     parent_end_line,
     text,
+    matched_term: str | None = None,
+    source_channel: str | None = None,
 ) -> dict:
     """把向量通道与关键词通道的不同来源统一成同一种候选结构（RRF 融合的前提）。"""
     return {
@@ -51,32 +54,55 @@ def _candidate(
         # 来源预览与原文定位必须继续使用最初命中的 chunk；text 在后续会替换成
         # 展开后的证据单元供模型阅读。
         "matched_text": text or "",
+        "matched_term": matched_term or "",
+        "source_channel": source_channel or "",
     }
 
 
-def rrf_fuse(channels: list[list[dict]], top_n: int, rrf_k: int | None = None) -> list[dict]:
+def rrf_fuse(
+    channels: list[list[dict]],
+    top_n: int,
+    rrf_k: int | None = None,
+    channel_names: list[str] | None = None,
+) -> list[dict]:
     """按 RRF 融合多条通道的排名（ADR 0010）：只用名次、不比较两路分值。
 
     同一证据单元（doc_id + 起始行）在两路都出现时得分相加，因此"被两路同时
     认可"的候选会上浮——这正是关键词通道救回"向量排第 8 却挤不进重排"的机制。
     """
     rrf_k = rrf_k if rrf_k is not None else Config.AGENT_RRF_K
+    names = channel_names or [f"channel_{index}" for index in range(1, len(channels) + 1)]
     scores: dict[tuple, float] = {}
     first_seen: dict[tuple, dict] = {}
-    for rows in channels:
+    source_channels: dict[tuple, list[str]] = {}
+    for name, rows in zip(names, channels):
         for rank, row in enumerate(rows, start=1):
             key = (row.get("doc_id"), row.get("start_line"))
             scores[key] = scores.get(key, 0.0) + 1.0 / (rrf_k + rank)
-            if key not in first_seen or not first_seen[key].get("text"):
-                first_seen[key] = row
+            if key not in first_seen:
+                first_seen[key] = dict(row)
+            elif not first_seen[key].get("text") and row.get("text"):
+                first_seen[key] = dict(row)
+            if row.get("matched_term") and not first_seen[key].get("matched_term"):
+                first_seen[key]["matched_term"] = row["matched_term"]
+            source_channels.setdefault(key, [])
+            if name not in source_channels[key]:
+                source_channels[key].append(name)
     ordered = sorted(scores.items(), key=lambda item: (-item[1], str(item[0])))
-    return [first_seen[key] for key, _ in ordered[:top_n]]
+    fused = []
+    for key, score in ordered[:top_n]:
+        row = dict(first_seen[key])
+        row["rrf_score"] = score
+        row["source_channels"] = list(source_channels[key])
+        row["rrf_key"] = {"doc_id": key[0], "start_line": key[1]}
+        fused.append(row)
+    return fused
 
 
 def _row_from_document(document) -> dict:
     """LangChain Document（重排结果）→ 候选 dict，metadata 缺失字段一律给安全默认值。"""
     meta = document.metadata or {}
-    return _candidate(
+    row = _candidate(
         meta.get("doc_id"),
         meta.get("chunk_id"),
         meta.get("filename", ""),
@@ -86,7 +112,13 @@ def _row_from_document(document) -> dict:
         meta.get("parent_start_line"),
         meta.get("parent_end_line"),
         document.page_content,
+        matched_term=meta.get("matched_term"),
+        source_channel=meta.get("source_channel"),
     )
+    for key in ("channel_rank", "rrf_score", "source_channels", "rrf_key"):
+        if key in meta:
+            row[key] = meta[key]
+    return row
 
 
 def interleave_keyword_hits(ranked: list, keyword_rows: list[dict]) -> list[dict]:
@@ -102,12 +134,18 @@ def interleave_keyword_hits(ranked: list, keyword_rows: list[dict]) -> list[dict
     by_term: dict[str, list[dict]] = {}
     for row in keyword_rows:
         by_term.setdefault(row.get("matched_term", ""), []).append(row)
-    rarest_first = sorted(by_term.values(), key=len)
+    rarest_first = sorted(
+        by_term.items(), key=lambda item: (len(item[1]), item[0])
+    )
     reserved: list[dict] = []
-    for group in rarest_first:
+    for term, group in rarest_first:
         if len(reserved) >= Config.AGENT_KEYWORD_RESERVED:
             break
-        reserved.append(group[0])
+        selected = dict(group[0])
+        selected["matched_term"] = term
+        selected["keyword_seat"] = True
+        selected["keyword_seat_order"] = len(reserved) + 1
+        reserved.append(selected)
     for position, row in enumerate(reserved):
         insert_at = min(len(ordered), position * 2 + 1)
         ordered.insert(insert_at, row)
@@ -118,9 +156,20 @@ def build_knowledge_search(
     user_role: str,
     k: int = DEFAULT_TOP_K,
     candidates: int | None = None,
+    retrieval_mode: str = "hybrid",
+    rerank: bool = True,
+    keyword_seat: bool = True,
+    include_candidates: bool = False,
 ):
-    """知识检索工具：权限过滤 → 重排 → 证据单元展开与去重。"""
+    """知识检索工具：权限过滤 → 通道召回 → 融合/重排 → 证据展开与去重。
+
+    retrieval_mode 仅供评测实验切换；默认 hybrid 与现行生产行为一致。
+    keyword_seat 控制重排后的关键词席位保护，默认开启；rerank=False 时无席位。
+    include_candidates=True 时额外返回融合候选、各通道原始行与席位归因。
+    """
     limit = candidates if candidates is not None else Config.AGENT_SEARCH_CANDIDATES
+    if retrieval_mode not in RETRIEVAL_MODES:
+        raise ValueError(f"未知检索模式：{retrieval_mode}")
 
     def knowledge_search(query: str) -> dict:
         """增强模式的知识检索工具：双通道召回 → RRF 融合 → 重排 → 证据单元展开去重。
@@ -136,54 +185,105 @@ def build_knowledge_search(
         allowed_domains = get_allowed_domains(user_role)
 
         # 通道一：向量（语义）。与关键词通道共用同一套领域过滤。
-        vector_rows = [
-            _candidate(
-                (document.metadata or {}).get("doc_id"),
-                (document.metadata or {}).get("chunk_id"),
-                (document.metadata or {}).get("filename", ""),
-                (document.metadata or {}).get("domain", ""),
-                (document.metadata or {}).get("start_line"),
-                (document.metadata or {}).get("parent_type", ""),
-                (document.metadata or {}).get("parent_start_line"),
-                (document.metadata or {}).get("parent_end_line"),
-                document.page_content,
-            )
-            for document in chroma_store.similarity_search(
-                query, k=k, where={"domain": {"$in": allowed_domains}}
-            )
-        ]
+        vector_rows: list[dict] = []
+        if retrieval_mode in ("hybrid", "vector"):
+            for rank, document in enumerate(
+                chroma_store.similarity_search(
+                    query, k=k, where={"domain": {"$in": allowed_domains}}
+                ),
+                start=1,
+            ):
+                row = _candidate(
+                    (document.metadata or {}).get("doc_id"),
+                    (document.metadata or {}).get("chunk_id"),
+                    (document.metadata or {}).get("filename", ""),
+                    (document.metadata or {}).get("domain", ""),
+                    (document.metadata or {}).get("start_line"),
+                    (document.metadata or {}).get("parent_type", ""),
+                    (document.metadata or {}).get("parent_start_line"),
+                    (document.metadata or {}).get("parent_end_line"),
+                    document.page_content,
+                    source_channel="vector",
+                )
+                row["channel_rank"] = rank
+                vector_rows.append(row)
 
         # 通道二：BM25 关键词（字面）。失败或索引未就绪时回退纯向量，并显式记录，
         # 避免"索引缺失"被误读成"检索没搜到"
-        keyword_status = "ok"
+        keyword_status = "disabled"
         keyword_mode = "none"
         keyword_rows: list[dict] = []
-        try:
-            keyword_result = keyword_index.search(
-                query, domains=allowed_domains, limit=Config.AGENT_KEYWORD_TOP_K
-            )
-            keyword_mode = keyword_result["mode"]
-            keyword_rows = [
-                _candidate(
-                    row["doc_id"],
-                    row["chunk_id"],
-                    row["filename"],
-                    row["domain"],
-                    row["start_line"],
-                    row["parent_type"],
-                    row["parent_start_line"],
-                    row["parent_end_line"],
-                    row["content"],
+        if retrieval_mode in ("hybrid", "keyword", "bm25"):
+            keyword_status = "ok"
+            try:
+                keyword_result = (
+                    keyword_index.search_bm25_global(
+                        query,
+                        domains=allowed_domains,
+                        limit=Config.AGENT_KEYWORD_TOP_K,
+                    )
+                    if retrieval_mode == "bm25"
+                    else keyword_index.search(
+                        query,
+                        domains=allowed_domains,
+                        limit=Config.AGENT_KEYWORD_TOP_K,
+                    )
                 )
-                for row in keyword_result["rows"]
-            ]
-        except Exception as exc:  # noqa: BLE001 - 关键词通道不得拖垮检索
-            keyword_status = "error"
-            logger.warning("关键词通道不可用，本次回退纯向量：%s", exc)
+                keyword_mode = keyword_result["mode"]
+                keyword_channel = (
+                    "classic_bm25"
+                    if retrieval_mode == "bm25"
+                    else "project_keyword"
+                )
+                for rank, row in enumerate(keyword_result["rows"], start=1):
+                    candidate = _candidate(
+                        row["doc_id"],
+                        row["chunk_id"],
+                        row["filename"],
+                        row["domain"],
+                        row["start_line"],
+                        row["parent_type"],
+                        row["parent_start_line"],
+                        row["parent_end_line"],
+                        row["content"],
+                        matched_term=row.get("matched_term"),
+                        source_channel=keyword_channel,
+                    )
+                    candidate["channel_rank"] = rank
+                    keyword_rows.append(candidate)
+            except Exception as exc:  # noqa: BLE001 - 关键词通道不得拖垮混合检索
+                keyword_status = "error"
+                logger.warning(
+                    "检索模式 %s 的关键词通道不可用：%s", retrieval_mode, exc
+                )
 
+        channels: list[list[dict]] = []
+        channel_names: list[str] = []
+        if retrieval_mode in ("hybrid", "vector"):
+            channels.append(vector_rows)
+            channel_names.append("vector")
+        if retrieval_mode in ("hybrid", "keyword", "bm25"):
+            channels.append(keyword_rows)
+            channel_names.append(
+                "classic_bm25"
+                if retrieval_mode == "bm25"
+                else "project_keyword"
+            )
         fused = rrf_fuse(
-            [vector_rows, keyword_rows], Config.AGENT_FUSION_TOP_N
+            channels,
+            Config.AGENT_FUSION_TOP_N,
+            channel_names=channel_names,
         )
+        candidate_snapshot = [dict(row) for row in fused] if include_candidates else []
+        raw_channels_snapshot = (
+            {
+                name: [dict(row) for row in rows]
+                for name, rows in zip(channel_names, channels)
+            }
+            if include_candidates
+            else {}
+        )
+
         # 融合后的候选统一成带 metadata 的 Document，交给原有的重排与证据展开
         documents = [
             Document(
@@ -198,16 +298,55 @@ def build_knowledge_search(
                     "parent_type": row["parent_type"],
                     "parent_start_line": row["parent_start_line"],
                     "parent_end_line": row["parent_end_line"],
+                    "matched_term": row.get("matched_term", ""),
+                    "source_channel": row.get("source_channel", ""),
+                    "source_channels": row.get("source_channels", []),
+                    "rrf_score": row.get("rrf_score"),
+                    "rrf_key": row.get("rrf_key"),
+                    "channel_rank": row.get("channel_rank"),
                 },
             )
             for row in fused
         ]
-        ranked = rerank_top_n(documents, query, top_n=Config.AGENT_RERANK_TOP_N)
+        seat_effective = bool(
+            rerank
+            and keyword_seat
+            and retrieval_mode in ("hybrid", "keyword")
+        )
+        if rerank:
+            ranked = rerank_top_n(
+                documents, query, top_n=Config.AGENT_RERANK_TOP_N
+            )
+            if seat_effective:
+                ordered = interleave_keyword_hits(ranked, keyword_rows)
+            else:
+                ordered = [_row_from_document(document) for document in ranked]
+        else:
+            ranked = []
+            ordered = documents
+
+        inserted_seats = []
+        for position, candidate in enumerate(ordered, start=1):
+            if isinstance(candidate, Document):
+                candidate = _row_from_document(candidate)
+            if candidate.get("keyword_seat"):
+                inserted_seats.append(
+                    {
+                        "position": position,
+                        "seat_order": candidate.get("keyword_seat_order"),
+                        "matched_term": candidate.get("matched_term", ""),
+                        "doc_id": candidate.get("doc_id"),
+                        "chunk_id": candidate.get("chunk_id"),
+                        "start_line": candidate.get("start_line"),
+                    }
+                )
 
         # 重排后为关键词字面命中保留席位（见 interleave_keyword_hits 的说明）
         items: list[dict] = []
         seen: set = set()
-        for candidate in interleave_keyword_hits(ranked, keyword_rows):
+        for candidate in ordered:
+            if isinstance(candidate, Document):
+                candidate = _row_from_document(candidate)
             key = chroma_store.evidence_unit_key(
                 candidate.get("doc_id"),
                 candidate.get("parent_start_line"),
@@ -234,11 +373,35 @@ def build_knowledge_search(
             )
             if len(items) >= limit:
                 break
+        retained_seats = sum(1 for item in items if item.get("keyword_seat"))
+        seat_info = {
+            "requested": keyword_seat,
+            "effective": seat_effective,
+            "configured_reserved": Config.AGENT_KEYWORD_RESERVED,
+            "inserted_count": len(inserted_seats),
+            "retained_count": retained_seats,
+            "inserted": inserted_seats,
+        }
 
         return {
             "status": STATUS_OK if items else STATUS_EMPTY,
             "items": items,
+            **(
+                {
+                    "candidates": candidate_snapshot,
+                    "raw_channels": raw_channels_snapshot,
+                    "seat_info": seat_info,
+                }
+                if include_candidates
+                else {}
+            ),
             "retrieval": {
+                "retrieval_mode": retrieval_mode,
+                "rerank": rerank,
+                "keyword_seat_requested": keyword_seat,
+                "keyword_seat_effective": seat_effective,
+                "keyword_seat_configured": Config.AGENT_KEYWORD_RESERVED,
+                "rrf_k": Config.AGENT_RRF_K,
                 "keyword_status": keyword_status,
                 "keyword_mode": keyword_mode,
                 "vector_hits": len(vector_rows),

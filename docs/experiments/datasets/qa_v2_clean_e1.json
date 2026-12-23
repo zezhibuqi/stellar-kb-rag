@@ -1,0 +1,4644 @@
+[
+  {
+    "id": "v2-fin-m01",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+    "reference_answer": [
+      "营业收入 423,701,834 千元",
+      "归母净利润 72,201,282 千元",
+      "扣非净利润 64,507,864 千元"
+    ],
+    "required_all": [
+      "营业收入 423,701,834 千元",
+      "归母净利润 72,201,282 千元",
+      "扣非净利润 64,507,864 千元"
+    ],
+    "answer_must_contain": [
+      "423,701,834",
+      "72,201,282",
+      "64,507,864"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 1,
+        "start_line": 15,
+        "parent_type": "table",
+        "parent_start_line": 15,
+        "parent_end_line": 24,
+        "evidence": "| 营业收入 | 423,701,834 | 362,012,554 | 400,917,045 | 17.04% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-m02",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年经营、投资、筹资活动产生的现金流量净额分别是多少（千元）？",
+    "reference_answer": [
+      "经营活动 133,219,982 千元",
+      "投资活动 -94,475,790 千元",
+      "筹资活动 -6,309,543 千元"
+    ],
+    "required_all": [
+      "经营活动 133,219,982 千元",
+      "投资活动 -94,475,790 千元",
+      "筹资活动 -6,309,543 千元"
+    ],
+    "answer_must_contain": [
+      "133,219,982",
+      "-94,475,790",
+      "-6,309,543"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 13,
+        "start_line": 101,
+        "parent_type": "table",
+        "parent_start_line": 101,
+        "parent_end_line": 106,
+        "evidence": "| 经营活动产生的现金流量净额 | 133,219,982 | 96,990,345 | 37.35% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-m03",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年动力电池、储能电池、电池材料及回收三大板块的收入占比分别是多少？",
+    "reference_answer": [
+      "动力电池 74.70%",
+      "储能电池 14.74%",
+      "电池材料及回收 5.16%"
+    ],
+    "required_all": [
+      "动力电池 74.70%",
+      "储能电池 14.74%",
+      "电池材料及回收 5.16%"
+    ],
+    "answer_must_contain": [
+      "74.70%",
+      "14.74%",
+      "5.16%"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 3,
+        "start_line": 30,
+        "parent_type": "table",
+        "parent_start_line": 30,
+        "parent_end_line": 37,
+        "evidence": "| 动力电池系统 | 316,506,369 | 74.70% | 241,064,397 | 23.84% | 25.08% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-m04",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年境内、境外收入的占比和毛利率分别是多少？",
+    "reference_answer": [
+      "境内占比 69.40%，毛利率 24.00%",
+      "境外占比 30.60%，毛利率 31.44%"
+    ],
+    "required_all": [
+      "境内占比 69.40%，毛利率 24.00%",
+      "境外占比 30.60%，毛利率 31.44%"
+    ],
+    "answer_must_contain": [
+      "69.40%",
+      "24.00%",
+      "30.60%",
+      "31.44%"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 5,
+        "start_line": 43,
+        "parent_type": "table",
+        "parent_start_line": 43,
+        "parent_end_line": 46,
+        "evidence": "| 境内 | 294,060,576 | 69.40% | 223,497,885 | 24.00% | 16.84% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-m05",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年电池系统销售量、生产量、库存量和产能利用率分别是多少？",
+    "reference_answer": [
+      "销售量 661 GWh",
+      "生产量 748 GWh",
+      "库存量 186 GWh",
+      "产能利用率 96.9%"
+    ],
+    "required_all": [
+      "销售量 661 GWh",
+      "生产量 748 GWh",
+      "库存量 186 GWh",
+      "产能利用率 96.9%"
+    ],
+    "answer_must_contain": [
+      "661",
+      "748",
+      "186",
+      "96.9%"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 7,
+        "start_line": 52,
+        "parent_type": "table",
+        "parent_start_line": 52,
+        "parent_end_line": 59,
+        "evidence": "| 销售量 | GWh | 661 | 475 | 39.16% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-m06",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年研发投入金额、研发人员数量、研发人员占比分别是多少？",
+    "reference_answer": [
+      "研发投入 22,146,581 千元",
+      "研发人员 22,901 人",
+      "研发人员占比 12.32%"
+    ],
+    "required_all": [
+      "研发投入 22,146,581 千元",
+      "研发人员 22,901 人",
+      "研发人员占比 12.32%"
+    ],
+    "answer_must_contain": [
+      "22,146,581",
+      "22,901",
+      "12.32%"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 9,
+        "start_line": 69,
+        "parent_type": "table",
+        "parent_start_line": 69,
+        "parent_end_line": 74,
+        "evidence": "| 研发投入金额（千元） | 22,146,581 | 18,606,756 | 18,356,108 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-m07",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年销售费用、管理费用、财务费用、研发费用分别是多少（千元）？",
+    "reference_answer": [
+      "销售费用 3,735,118",
+      "管理费用 11,666,741",
+      "财务费用 -7,939,863",
+      "研发费用 22,146,581"
+    ],
+    "required_all": [
+      "销售费用 3,735,118",
+      "管理费用 11,666,741",
+      "财务费用 -7,939,863",
+      "研发费用 22,146,581"
+    ],
+    "answer_must_contain": [
+      "3,735,118",
+      "11,666,741",
+      "-7,939,863",
+      "22,146,581"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 11,
+        "start_line": 80,
+        "parent_type": "table",
+        "parent_start_line": 80,
+        "parent_end_line": 85,
+        "evidence": "| 销售费用 | 3,735,118 | 3,562,797 | 4.84% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-m08",
+    "split": "test",
+    "domain": "finance",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "2025年末资产总额、归母净资产、加权平均净资产收益率分别是多少？",
+    "reference_answer": [
+      "资产总额 974,827,544 千元",
+      "归母净资产 337,107,747 千元",
+      "加权平均净资产收益率 24.91%"
+    ],
+    "required_all": [
+      "资产总额 974,827,544 千元",
+      "归母净资产 337,107,747 千元",
+      "加权平均净资产收益率 24.91%"
+    ],
+    "answer_must_contain": [
+      "974,827,544",
+      "337,107,747",
+      "24.91%"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 1,
+        "start_line": 15,
+        "parent_type": "table",
+        "parent_start_line": 15,
+        "parent_end_line": 24,
+        "evidence": "| 资产总额（期末） | 974,827,544 | 786,658,123 | 717,168,041 | 23.92% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-fin-c01",
+    "split": "test",
+    "domain": "finance",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "2025年营业收入比2024年增加了多少千元？",
+    "reference_answer": [
+      "增加 61,689,280 千元"
+    ],
+    "required_all": [
+      "增加 61,689,280 千元"
+    ],
+    "answer_must_contain": [
+      "423,701,834",
+      "362,012,554"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 1,
+        "start_line": 15,
+        "parent_type": "table",
+        "parent_start_line": 15,
+        "parent_end_line": 24,
+        "evidence": "423,701,834"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "需要取两年营业收入并相减。"
+  },
+  {
+    "id": "v2-fin-c02",
+    "split": "test",
+    "domain": "finance",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "2025年归母净利润比2024年增加了多少千元？",
+    "reference_answer": [
+      "增加 21,456,600 千元"
+    ],
+    "required_all": [
+      "增加 21,456,600 千元"
+    ],
+    "answer_must_contain": [
+      "72,201,282",
+      "50,744,682"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 1,
+        "start_line": 15,
+        "parent_type": "table",
+        "parent_start_line": 15,
+        "parent_end_line": 24,
+        "evidence": "72,201,282"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "需要取两年归母净利润并相减。"
+  },
+  {
+    "id": "v2-fin-c03",
+    "split": "test",
+    "domain": "finance",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "2025年研发投入金额比2024年增加了多少千元？",
+    "reference_answer": [
+      "增加 3,539,825 千元"
+    ],
+    "required_all": [
+      "增加 3,539,825 千元"
+    ],
+    "answer_must_contain": [
+      "22,146,581",
+      "18,606,756"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 9,
+        "start_line": 69,
+        "parent_type": "table",
+        "parent_start_line": 69,
+        "parent_end_line": 74,
+        "evidence": "| 研发投入金额（千元） | 22,146,581 | 18,606,756 | 18,356,108 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "需要取两年研发投入并相减。"
+  },
+  {
+    "id": "v2-fin-c04",
+    "split": "test",
+    "domain": "finance",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "2025年动力电池系统与储能电池系统营业收入合计是多少千元？",
+    "reference_answer": [
+      "合计 378,946,189 千元"
+    ],
+    "required_all": [
+      "合计 378,946,189 千元"
+    ],
+    "answer_must_contain": [
+      "316,506,369",
+      "62,439,820"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 3,
+        "start_line": 30,
+        "parent_type": "table",
+        "parent_start_line": 30,
+        "parent_end_line": 37,
+        "evidence": "| 动力电池系统 | 316,506,369 | 74.70% | 241,064,397 | 23.84% | 25.08% |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "两个板块收入相加。"
+  },
+  {
+    "id": "v2-fin-c05",
+    "split": "test",
+    "domain": "finance",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "2025年境内收入占比比境外收入占比高多少个百分点？",
+    "reference_answer": [
+      "高 38.80 个百分点"
+    ],
+    "required_all": [
+      "高 38.80 个百分点"
+    ],
+    "answer_must_contain": [
+      "69.40%",
+      "30.60%"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 5,
+        "start_line": 43,
+        "parent_type": "table",
+        "parent_start_line": 43,
+        "parent_end_line": 46,
+        "evidence": "| 境内 | 294,060,576 | 69.40% | 223,497,885 | 24.00% | 16.84% |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "两个占比相减。"
+  },
+  {
+    "id": "v2-fin-t01",
+    "split": "test",
+    "domain": "finance",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+    "reference_answer": [
+      "140,629,847 千元"
+    ],
+    "required_all": [
+      "140,629,847 千元"
+    ],
+    "answer_must_contain": [
+      "140,629,847"
+    ],
+    "source_file": "2025年度报告.md",
+    "gold_files": [
+      "2025年度报告.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 45,
+        "filename": "2025年度报告.md",
+        "chunk_id": 18,
+        "start_line": 247,
+        "parent_type": "table",
+        "parent_start_line": 247,
+        "parent_end_line": 252,
+        "evidence": "| 营业收入 | 84,704,589 | 94,181,664 | 104,185,734 | 140,629,847 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": "年报表格列定位。"
+  },
+  {
+    "id": "v2-fin-t02",
+    "split": "test",
+    "domain": "finance",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+    "reference_answer": [
+      "7,693,417 千元"
+    ],
+    "required_all": [
+      "7,693,417 千元"
+    ],
+    "answer_must_contain": [
+      "7,693,417"
+    ],
+    "source_file": "2025年度报告.md",
+    "gold_files": [
+      "2025年度报告.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 45,
+        "filename": "2025年度报告.md",
+        "chunk_id": 20,
+        "start_line": 280,
+        "parent_type": "table",
+        "parent_start_line": 280,
+        "parent_end_line": 289,
+        "evidence": "| 合计 | 7,693,417 | 5,751,762 | 4,029,575 | -- |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": "年报表格合计行定位。"
+  },
+  {
+    "id": "v2-fin-t03",
+    "split": "test",
+    "domain": "finance",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "mixed",
+    "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+    "reference_answer": [
+      "营业收入 362,012,554",
+      "归母净利润 50,744,682",
+      "扣非净利润 44,992,919"
+    ],
+    "required_all": [
+      "营业收入 362,012,554",
+      "归母净利润 50,744,682",
+      "扣非净利润 44,992,919"
+    ],
+    "answer_must_contain": [
+      "362,012,554",
+      "50,744,682",
+      "44,992,919"
+    ],
+    "source_file": "2025年度报告.md",
+    "gold_files": [
+      "2025年度报告.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 45,
+        "filename": "2025年度报告.md",
+        "chunk_id": 16,
+        "start_line": 224,
+        "parent_type": "table",
+        "parent_start_line": 224,
+        "parent_end_line": 235,
+        "evidence": "| 营业收入 | 423,701,834 | 362,012,554 | 17.04% | 400,917,045 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": "年报主表 2024 列定位。"
+  },
+  {
+    "id": "v2-pro-s02",
+    "split": "test",
+    "domain": "product",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "literal",
+    "question": "SC-200 电池的标称电压是多少？",
+    "reference_answer": [
+      "3.65 V"
+    ],
+    "required_all": [
+      "3.65 V"
+    ],
+    "answer_must_contain": [
+      "3.65 V"
+    ],
+    "source_file": "SC-200_三元锂高能量密度电池_规格书.md",
+    "gold_files": [
+      "SC-200_三元锂高能量密度电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 48,
+        "filename": "SC-200_三元锂高能量密度电池_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 32,
+        "evidence": "| 标称电压 | — | 3.65 V |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-s03",
+    "split": "test",
+    "domain": "product",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "paraphrase",
+    "question": "SC-300 电芯的能量效率（RTE）是多少？",
+    "reference_answer": [
+      "≥ 96.5%"
+    ],
+    "required_all": [
+      "≥ 96.5%"
+    ],
+    "answer_must_contain": [
+      "96.5%"
+    ],
+    "source_file": "SC-300_大容量储能电芯_规格书.md",
+    "gold_files": [
+      "SC-300_大容量储能电芯_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 49,
+        "filename": "SC-300_大容量储能电芯_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 36,
+        "evidence": "| 能量效率（RTE） | 0.25C 充放 | ≥ 96.5% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-s04",
+    "split": "test",
+    "domain": "product",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "paraphrase",
+    "question": "SC-400 在半固态电池针刺测试中的结果是什么？",
+    "reference_answer": [
+      "不起火、不冒烟"
+    ],
+    "required_all": [
+      "不起火、不冒烟"
+    ],
+    "answer_must_contain": [
+      "不起火、不冒烟"
+    ],
+    "source_file": "SC-400_固态电池_规格书.md",
+    "gold_files": [
+      "SC-400_固态电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 50,
+        "filename": "SC-400_固态电池_规格书.md",
+        "chunk_id": 3,
+        "start_line": 36,
+        "parent_type": "table",
+        "parent_start_line": 36,
+        "parent_end_line": 43,
+        "evidence": "| 针刺测试 | Φ3 mm 钨针贯穿 | 不起火、不冒烟 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-s05",
+    "split": "test",
+    "domain": "product",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "literal",
+    "question": "SC-500 一体柜的噪声是多少？",
+    "reference_answer": [
+      "≤ 65 dB @ 1 m"
+    ],
+    "required_all": [
+      "≤ 65 dB @ 1 m"
+    ],
+    "answer_must_contain": [
+      "65 dB"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 35,
+        "evidence": "| 噪声 | ≤ 65 dB @ 1 m |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-s06",
+    "split": "test",
+    "domain": "product",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "literal",
+    "question": "SC-500 的 PCS 充放电转换时间是多少？",
+    "reference_answer": [
+      "≤ 20 ms"
+    ],
+    "required_all": [
+      "≤ 20 ms"
+    ],
+    "answer_must_contain": [
+      "20 ms"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 5,
+        "start_line": 50,
+        "parent_type": "table",
+        "parent_start_line": 50,
+        "parent_end_line": 58,
+        "evidence": "| 充放电转换时间 | ≤ 20 ms |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m01",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "SC-100 的标称容量、标称电压、循环寿命分别是多少？",
+    "reference_answer": [
+      "标称容量 ≥120 Ah（典型 123 Ah）",
+      "标称电压 3.20 V",
+      "循环寿命 ≥4000 次"
+    ],
+    "required_all": [
+      "标称容量 ≥120 Ah（典型 123 Ah）",
+      "标称电压 3.20 V",
+      "循环寿命 ≥4000 次"
+    ],
+    "answer_must_contain": [
+      "120 Ah",
+      "3.20 V",
+      "4000 次"
+    ],
+    "source_file": "SC-100_磷酸铁锂动力电池_规格书.md",
+    "gold_files": [
+      "SC-100_磷酸铁锂动力电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 47,
+        "filename": "SC-100_磷酸铁锂动力电池_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 35,
+        "evidence": "| 标称容量 | 0.5C 充 / 0.2C 放 | ≥ 120 Ah（典型值 123 Ah） |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m02",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "SC-200 的标称容量、单体能量密度、4C 快充 10%→80% 时间分别是多少？",
+    "reference_answer": [
+      "标称容量 ≥95 Ah（典型 98 Ah）",
+      "能量密度 ≥280 Wh/kg",
+      "4C 快充 12 min"
+    ],
+    "required_all": [
+      "标称容量 ≥95 Ah（典型 98 Ah）",
+      "能量密度 ≥280 Wh/kg",
+      "4C 快充 12 min"
+    ],
+    "answer_must_contain": [
+      "95 Ah",
+      "280 Wh/kg",
+      "12 min"
+    ],
+    "source_file": "SC-200_三元锂高能量密度电池_规格书.md",
+    "gold_files": [
+      "SC-200_三元锂高能量密度电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 48,
+        "filename": "SC-200_三元锂高能量密度电池_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 32,
+        "evidence": "| 标称容量 | 0.5C 充 / 0.2C 放 | ≥ 95 Ah（典型值 98 Ah） |"
+      },
+      {
+        "doc_id": 48,
+        "filename": "SC-200_三元锂高能量密度电池_规格书.md",
+        "chunk_id": 5,
+        "start_line": 45,
+        "parent_type": "table",
+        "parent_start_line": 45,
+        "parent_end_line": 50,
+        "evidence": "| 4C | 12 min | ≤ 30 ℃（液冷全开） |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m03",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "SC-300 的标称容量、单颗电芯能量、25℃循环寿命分别是多少？",
+    "reference_answer": [
+      "标称容量 ≥587 Ah（典型 592 Ah）",
+      "单颗能量 ≥1.88 kWh",
+      "25℃循环寿命 ≥12000 次"
+    ],
+    "required_all": [
+      "标称容量 ≥587 Ah（典型 592 Ah）",
+      "单颗能量 ≥1.88 kWh",
+      "25℃循环寿命 ≥12000 次"
+    ],
+    "answer_must_contain": [
+      "587 Ah",
+      "1.88 kWh",
+      "12000 次"
+    ],
+    "source_file": "SC-300_大容量储能电芯_规格书.md",
+    "gold_files": [
+      "SC-300_大容量储能电芯_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 49,
+        "filename": "SC-300_大容量储能电芯_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 36,
+        "evidence": "| 标称容量 | 0.5C 充 / 0.5C 放 | ≥ 587 Ah（典型值 592 Ah） |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m04",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "mixed",
+    "question": "SC-400 的单体能量密度、热箱测试条件与结果、计划小批量装车时间分别是什么？",
+    "reference_answer": [
+      "能量密度 ≥420 Wh/kg",
+      "热箱 170℃/60min 不起火不爆炸",
+      "2026 Q4 小批量装车验证"
+    ],
+    "required_all": [
+      "能量密度 ≥420 Wh/kg",
+      "热箱 170℃/60min 不起火不爆炸",
+      "2026 Q4 小批量装车验证"
+    ],
+    "answer_must_contain": [
+      "420 Wh/kg",
+      "170 ℃",
+      "2026 Q4"
+    ],
+    "source_file": "SC-400_固态电池_规格书.md",
+    "gold_files": [
+      "SC-400_固态电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 50,
+        "filename": "SC-400_固态电池_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 32,
+        "evidence": "| 能量密度 | 质量 | ≥ 420 Wh/kg |"
+      },
+      {
+        "doc_id": 50,
+        "filename": "SC-400_固态电池_规格书.md",
+        "chunk_id": 3,
+        "start_line": 36,
+        "parent_type": "table",
+        "parent_start_line": 36,
+        "parent_end_line": 43,
+        "evidence": "| 热箱测试 | 170 ℃ 恒温 60 min | 不起火、不爆炸 |"
+      },
+      {
+        "doc_id": 50,
+        "filename": "SC-400_固态电池_规格书.md",
+        "chunk_id": 11,
+        "start_line": 75,
+        "parent_type": "table",
+        "parent_start_line": 75,
+        "parent_end_line": 81,
+        "evidence": "| 2026 Q4 | 小批量装车验证（高端车型） |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m05",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "SC-500 的额定功率、额定容量、系统循环寿命分别是多少？",
+    "reference_answer": [
+      "额定功率 100 kW",
+      "额定容量 215 kWh",
+      "循环寿命 ≥8000 次"
+    ],
+    "required_all": [
+      "额定功率 100 kW",
+      "额定容量 215 kWh",
+      "循环寿命 ≥8000 次"
+    ],
+    "answer_must_contain": [
+      "100 kW",
+      "215 kWh",
+      "8000 次"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 35,
+        "evidence": "| 额定功率 | 100 kW |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m06",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "SC-100 的 CTP Pack 模组配置、系统标称电压、系统可用能量分别是多少？",
+    "reference_answer": [
+      "1P16S",
+      "系统电压 51.2 V",
+      "可用能量 ≥6.3 kWh"
+    ],
+    "required_all": [
+      "1P16S",
+      "系统电压 51.2 V",
+      "可用能量 ≥6.3 kWh"
+    ],
+    "answer_must_contain": [
+      "1P16S",
+      "51.2 V",
+      "6.3 kWh"
+    ],
+    "source_file": "SC-100_磷酸铁锂动力电池_规格书.md",
+    "gold_files": [
+      "SC-100_磷酸铁锂动力电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 47,
+        "filename": "SC-100_磷酸铁锂动力电池_规格书.md",
+        "chunk_id": 7,
+        "start_line": 62,
+        "parent_type": "table",
+        "parent_start_line": 62,
+        "parent_end_line": 70,
+        "evidence": "| 模组配置 | 1P16S（16 颗串联） |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m07",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "SC-300 20 尺集装箱方案的单簇可用能量、总能量、系统能量效率分别是多少？",
+    "reference_answer": [
+      "单簇 ≥784 kWh",
+      "总能量 ≥6.2 MWh",
+      "系统效率 ≥90%（AC-AC）"
+    ],
+    "required_all": [
+      "单簇 ≥784 kWh",
+      "总能量 ≥6.2 MWh",
+      "系统效率 ≥90%（AC-AC）"
+    ],
+    "answer_must_contain": [
+      "784 kWh",
+      "6.2 MWh",
+      "90%"
+    ],
+    "source_file": "SC-300_大容量储能电芯_规格书.md",
+    "gold_files": [
+      "SC-300_大容量储能电芯_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 49,
+        "filename": "SC-300_大容量储能电芯_规格书.md",
+        "chunk_id": 7,
+        "start_line": 61,
+        "parent_type": "table",
+        "parent_start_line": 61,
+        "parent_end_line": 71,
+        "evidence": "| 单簇可用能量 | ≥ 784 kWh |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-m08",
+    "split": "test",
+    "domain": "product",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "SC-500 消防系统的探测方式、灭火介质、响应时间分别是什么？",
+    "reference_answer": [
+      "烟雾+温度+VOC 三合一",
+      "全氟己酮",
+      "响应 ≤3 s"
+    ],
+    "required_all": [
+      "烟雾+温度+VOC 三合一",
+      "全氟己酮",
+      "响应 ≤3 s"
+    ],
+    "answer_must_contain": [
+      "烟雾 + 温度 + VOC",
+      "全氟己酮",
+      "3 s"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 9,
+        "start_line": 74,
+        "parent_type": "table",
+        "parent_start_line": 74,
+        "parent_end_line": 80,
+        "evidence": "| 探测方式 | 烟雾 + 温度 + VOC 气体三合一 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-c01",
+    "split": "test",
+    "domain": "product",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "paraphrase",
+    "question": "SC-500 一体柜采用的电芯在 25℃ 下的循环寿命是多少次？",
+    "reference_answer": [
+      "≥ 12000 次"
+    ],
+    "required_all": [
+      "≥ 12000 次"
+    ],
+    "answer_must_contain": [
+      "12000 次"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md",
+      "SC-300_大容量储能电芯_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 106,
+        "evidence": "采用公司自研 SC-300 587 Ah 大容量电芯"
+      },
+      {
+        "doc_id": 49,
+        "filename": "SC-300_大容量储能电芯_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 36,
+        "evidence": "| 循环寿命 | 0.5C/0.5C，25 ℃，SOH≥70% | ≥ 12000 次 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "先从 SC-500 识别 SC-300，再查 SC-300 循环寿命。",
+    "prompt_leakage_risk": true,
+    "llm_eligible": false
+  },
+  {
+    "id": "v2-pro-c02",
+    "split": "test",
+    "domain": "product",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "SC-500 的系统质保与 SC-300 电芯的循环寿命是否一致？",
+    "reference_answer": [
+      "不一致：系统质保 10 年或 8000 次，电芯循环寿命 ≥12000 次"
+    ],
+    "required_all": [
+      "不一致：系统质保 10 年或 8000 次，电芯循环寿命 ≥12000 次"
+    ],
+    "answer_must_contain": [
+      "10 年或 8000 次",
+      "12000 次"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md",
+      "SC-300_大容量储能电芯_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 10,
+        "start_line": 82,
+        "parent_type": "section",
+        "parent_start_line": 82,
+        "parent_end_line": 89,
+        "evidence": "系统质保：10 年或 8000 次循环（以先到为准），SOH ≥ 70%"
+      },
+      {
+        "doc_id": 49,
+        "filename": "SC-300_大容量储能电芯_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 36,
+        "evidence": "| 循环寿命 | 0.5C/0.5C，25 ℃，SOH≥70% | ≥ 12000 次 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "需要比较两个不同口径的寿命指标。"
+  },
+  {
+    "id": "v2-pro-c03",
+    "split": "test",
+    "domain": "product",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "SC-100 乘用车质保与售后政策中动力电池（乘用车）主要部件三包有效期是否一致？",
+    "reference_answer": [
+      "一致，均为 8 年或 16 万公里"
+    ],
+    "required_all": [
+      "一致，均为 8 年或 16 万公里"
+    ],
+    "answer_must_contain": [
+      "8 年或 16 万公里"
+    ],
+    "source_file": "SC-100_磷酸铁锂动力电池_规格书.md",
+    "gold_files": [
+      "SC-100_磷酸铁锂动力电池_规格书.md",
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 47,
+        "filename": "SC-100_磷酸铁锂动力电池_规格书.md",
+        "chunk_id": 8,
+        "start_line": 72,
+        "parent_type": "section",
+        "parent_start_line": 72,
+        "parent_end_line": 77,
+        "evidence": "乘用车应用场景：8 年或 16 万公里（以先到为准），容量保持率 ≥ 70%。"
+      },
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 1,
+        "start_line": 29,
+        "parent_type": "table",
+        "parent_start_line": 29,
+        "parent_end_line": 35,
+        "evidence": "| 动力电池（乘用车） | 3 年或 6 万公里 | 8 年或 16 万公里 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "跨产品规格书与售后政策两个文档。"
+  },
+  {
+    "id": "v2-pro-c04",
+    "split": "test",
+    "domain": "product",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "SC-200 的 4C 快充 10%→80% 时间比 3C 快多少分钟？",
+    "reference_answer": [
+      "快 4 分钟（12 min vs 16 min）"
+    ],
+    "required_all": [
+      "快 4 分钟（12 min vs 16 min）"
+    ],
+    "answer_must_contain": [
+      "12 min",
+      "16 min"
+    ],
+    "source_file": "SC-200_三元锂高能量密度电池_规格书.md",
+    "gold_files": [
+      "SC-200_三元锂高能量密度电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 48,
+        "filename": "SC-200_三元锂高能量密度电池_规格书.md",
+        "chunk_id": 5,
+        "start_line": 45,
+        "parent_type": "table",
+        "parent_start_line": 45,
+        "parent_end_line": 50,
+        "evidence": "| 3C | 16 min | ≤ 22 ℃ |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一张快充表内取两行相减。"
+  },
+  {
+    "id": "v2-pro-c05",
+    "split": "test",
+    "domain": "product",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "SC-400 的热箱测试温度比 SC-100 高多少摄氏度？",
+    "reference_answer": [
+      "高 40 ℃（170℃ vs 130℃）"
+    ],
+    "required_all": [
+      "高 40 ℃（170℃ vs 130℃）"
+    ],
+    "answer_must_contain": [
+      "170 ℃",
+      "130 ℃"
+    ],
+    "source_file": "SC-400_固态电池_规格书.md",
+    "gold_files": [
+      "SC-400_固态电池_规格书.md",
+      "SC-100_磷酸铁锂动力电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 50,
+        "filename": "SC-400_固态电池_规格书.md",
+        "chunk_id": 3,
+        "start_line": 36,
+        "parent_type": "table",
+        "parent_start_line": 36,
+        "parent_end_line": 43,
+        "evidence": "| 热箱测试 | 170 ℃ 恒温 60 min | 不起火、不爆炸 |"
+      },
+      {
+        "doc_id": 47,
+        "filename": "SC-100_磷酸铁锂动力电池_规格书.md",
+        "chunk_id": 5,
+        "start_line": 52,
+        "parent_type": "table",
+        "parent_start_line": 52,
+        "parent_end_line": 58,
+        "evidence": "| 热箱测试 | 130 ℃ 恒温 30 min | 不起火、不爆炸 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "跨两个产品规格书取热箱温度并相减。"
+  },
+  {
+    "id": "v2-pro-t01",
+    "split": "test",
+    "domain": "product",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+    "reference_answer": [
+      "130℃ 恒温 30 min，不起火、不爆炸"
+    ],
+    "required_all": [
+      "130℃ 恒温 30 min，不起火、不爆炸"
+    ],
+    "answer_must_contain": [
+      "130 ℃",
+      "30 min"
+    ],
+    "source_file": "SC-100_磷酸铁锂动力电池_规格书.md",
+    "gold_files": [
+      "SC-100_磷酸铁锂动力电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 47,
+        "filename": "SC-100_磷酸铁锂动力电池_规格书.md",
+        "chunk_id": 5,
+        "start_line": 52,
+        "parent_type": "table",
+        "parent_start_line": 52,
+        "parent_end_line": 58,
+        "evidence": "| 热箱测试 | 130 ℃ 恒温 30 min | 不起火、不爆炸 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-t02",
+    "split": "test",
+    "domain": "product",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "SC-200 快充性能表中，4C 充电 10%→80% SOC 的时间与温升是多少？",
+    "reference_answer": [
+      "12 min，温升 ≤30℃（液冷全开）"
+    ],
+    "required_all": [
+      "12 min，温升 ≤30℃（液冷全开）"
+    ],
+    "answer_must_contain": [
+      "12 min",
+      "30 ℃"
+    ],
+    "source_file": "SC-200_三元锂高能量密度电池_规格书.md",
+    "gold_files": [
+      "SC-200_三元锂高能量密度电池_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 48,
+        "filename": "SC-200_三元锂高能量密度电池_规格书.md",
+        "chunk_id": 5,
+        "start_line": 45,
+        "parent_type": "table",
+        "parent_start_line": 45,
+        "parent_end_line": 50,
+        "evidence": "| 4C | 12 min | ≤ 30 ℃（液冷全开） |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-pro-t03",
+    "split": "test",
+    "domain": "product",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+    "reference_answer": [
+      "烟雾+温度+VOC 三合一",
+      "全氟己酮",
+      "≤3 s",
+      "≥72 h"
+    ],
+    "required_all": [
+      "烟雾+温度+VOC 三合一",
+      "全氟己酮",
+      "≤3 s",
+      "≥72 h"
+    ],
+    "answer_must_contain": [
+      "烟雾 + 温度 + VOC",
+      "全氟己酮",
+      "3 s",
+      "72 h"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 9,
+        "start_line": 74,
+        "parent_type": "table",
+        "parent_start_line": 74,
+        "parent_end_line": 80,
+        "evidence": "| 探测方式 | 烟雾 + 温度 + VOC 气体三合一 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "sales",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-s04",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "literal",
+    "question": "维修记录保存期限是多少？",
+    "reference_answer": [
+      "不少于 5 年"
+    ],
+    "required_all": [
+      "不少于 5 年"
+    ],
+    "answer_must_contain": [
+      "5 年"
+    ],
+    "source_file": "售后政策与保修条款.md",
+    "gold_files": [
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 6,
+        "start_line": 112,
+        "parent_type": "section",
+        "parent_start_line": 104,
+        "parent_end_line": 113,
+        "evidence": "维修记录保存期限：自维修完成之日起 **不少于 5 年**。"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-s06",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "paraphrase",
+    "question": "公司“宁家服务”直营体验中心有多少家？",
+    "reference_answer": [
+      "11 家"
+    ],
+    "required_all": [
+      "11 家"
+    ],
+    "answer_must_contain": [
+      "11 家"
+    ],
+    "source_file": "售后服务网点与备件供应名录.md",
+    "gold_files": [
+      "售后服务网点与备件供应名录.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 54,
+        "filename": "售后服务网点与备件供应名录.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 86,
+        "evidence": "直营体验中心 **11 家**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m01",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "动力电池（乘用车）与（商用车）的整机三包有效期、主要部件三包有效期分别是多少？",
+    "reference_answer": [
+      "乘用车：整机 3 年/6 万公里，主要部件 8 年/16 万公里",
+      "商用车：整机 2 年/10 万公里，主要部件 5 年/30 万公里"
+    ],
+    "required_all": [
+      "乘用车：整机 3 年/6 万公里，主要部件 8 年/16 万公里",
+      "商用车：整机 2 年/10 万公里，主要部件 5 年/30 万公里"
+    ],
+    "answer_must_contain": [
+      "3 年或 6 万公里",
+      "8 年或 16 万公里",
+      "2 年或 10 万公里",
+      "5 年或 30 万公里"
+    ],
+    "source_file": "售后政策与保修条款.md",
+    "gold_files": [
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 1,
+        "start_line": 29,
+        "parent_type": "table",
+        "parent_start_line": 29,
+        "parent_end_line": 35,
+        "evidence": "| 动力电池（乘用车） | 3 年或 6 万公里 | 8 年或 16 万公里 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m02",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "工商业储能系统与家用储能产品的整机三包有效期、主要部件三包有效期分别是多少？",
+    "reference_answer": [
+      "工商业储能：整机 2 年，主要部件 10 年/8000 次循环",
+      "家用储能：整机 2 年，主要部件 10 年/6000 次循环"
+    ],
+    "required_all": [
+      "工商业储能：整机 2 年，主要部件 10 年/8000 次循环",
+      "家用储能：整机 2 年，主要部件 10 年/6000 次循环"
+    ],
+    "answer_must_contain": [
+      "2 年",
+      "10 年或 8000 次循环",
+      "10 年或 6000 次循环"
+    ],
+    "source_file": "售后政策与保修条款.md",
+    "gold_files": [
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 1,
+        "start_line": 29,
+        "parent_type": "table",
+        "parent_start_line": 29,
+        "parent_end_line": 35,
+        "evidence": "| 工商业储能系统 | 2 年 | 10 年或 8000 次循环 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m03",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "mixed",
+    "question": "产品售出 7 日内与 15 日内发生性能故障，消费者分别可以选择什么处理方式？",
+    "reference_answer": [
+      "7 日内：退货、换货或修理",
+      "15 日内：换货或修理"
+    ],
+    "required_all": [
+      "7 日内：退货、换货或修理",
+      "15 日内：换货或修理"
+    ],
+    "answer_must_contain": [
+      "退货、换货或修理",
+      "换货或修理"
+    ],
+    "source_file": "售后政策与保修条款.md",
+    "gold_files": [
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 2,
+        "start_line": 37,
+        "parent_type": "section",
+        "parent_start_line": 27,
+        "parent_end_line": 38,
+        "evidence": "消费者可以选择**退货、换货或修理**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m04",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "mixed",
+    "question": "三包期内两次修理仍不能正常使用、以及因生产者未供应零配件超过 90 日未修好，分别如何处理？",
+    "reference_answer": [
+      "两次修理：免费调换同型号同规格产品",
+      "超过 90 日：销售者免费调换同型号同规格产品"
+    ],
+    "required_all": [
+      "两次修理：免费调换同型号同规格产品",
+      "超过 90 日：销售者免费调换同型号同规格产品"
+    ],
+    "answer_must_contain": [
+      "两次修理仍不能正常使用",
+      "90 日",
+      "免费调换同型号同规格产品"
+    ],
+    "source_file": "售后政策与保修条款.md",
+    "gold_files": [
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 2,
+        "start_line": 37,
+        "parent_type": "section",
+        "parent_start_line": 27,
+        "parent_end_line": 38,
+        "evidence": "经**两次修理仍不能正常使用的**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m05",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "报修流程中远程诊断、城区派工、偏远地区派工、整包级故障处理的时限分别是多少？",
+    "reference_answer": [
+      "远程诊断 2 小时",
+      "城区 24 小时",
+      "偏远地区 72 小时",
+      "整包级 7 个工作日"
+    ],
+    "required_all": [
+      "远程诊断 2 小时",
+      "城区 24 小时",
+      "偏远地区 72 小时",
+      "整包级 7 个工作日"
+    ],
+    "answer_must_contain": [
+      "2 小时内",
+      "24 小时内",
+      "72 小时内",
+      "7 个工作日"
+    ],
+    "source_file": "售后政策与保修条款.md",
+    "gold_files": [
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 4,
+        "start_line": 92,
+        "parent_type": "section",
+        "parent_start_line": 92,
+        "parent_end_line": 103,
+        "evidence": "客服在 2 小时内通过云平台远程读取 BMS 数据"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m06",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "储能系统一级、二级、三级故障的响应要求分别是什么？",
+    "reference_answer": [
+      "一级：30 分钟内联系客户，24 小时内到场",
+      "二级：2 小时内响应，12 小时内恢复",
+      "三级：远程诊断，必要时 48 小时内处理"
+    ],
+    "required_all": [
+      "一级：30 分钟内联系客户，24 小时内到场",
+      "二级：2 小时内响应，12 小时内恢复",
+      "三级：远程诊断，必要时 48 小时内处理"
+    ],
+    "answer_must_contain": [
+      "30 分钟内联系客户",
+      "2 小时内响应",
+      "48 小时内"
+    ],
+    "source_file": "储能系统运维与检修手册.md",
+    "gold_files": [
+      "储能系统运维与检修手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 52,
+        "filename": "储能系统运维与检修手册.md",
+        "chunk_id": 5,
+        "start_line": 63,
+        "parent_type": "table",
+        "parent_start_line": 63,
+        "parent_end_line": 67,
+        "evidence": "| 一级（紧急） | 冒烟、起火、热失控、严重漏液 | 立即启动应急预案，30 分钟内联系客户，24 小时内到场 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m07",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "定期维护中液冷系统、电气连接、BMS/PCS 校验、SOH 容量标定的周期分别是什么？",
+    "reference_answer": [
+      "液冷每季度",
+      "电气连接每半年",
+      "BMS/PCS 校验每半年",
+      "SOH 标定每年"
+    ],
+    "required_all": [
+      "液冷每季度",
+      "电气连接每半年",
+      "BMS/PCS 校验每半年",
+      "SOH 标定每年"
+    ],
+    "answer_must_contain": [
+      "每季度",
+      "每半年",
+      "每年"
+    ],
+    "source_file": "储能系统运维与检修手册.md",
+    "gold_files": [
+      "储能系统运维与检修手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 52,
+        "filename": "储能系统运维与检修手册.md",
+        "chunk_id": 3,
+        "start_line": 46,
+        "parent_type": "table",
+        "parent_start_line": 46,
+        "parent_end_line": 54,
+        "evidence": "| 液冷系统检查 | 每季度 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-m08",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "公司售后服务网络覆盖多少个国家/地区、多少家服务站、国内多少个城市、多少家直营体验中心？",
+    "reference_answer": [
+      "75 个国家/地区",
+      "约 1,200 家服务站",
+      "国内 286 个城市",
+      "11 家直营体验中心"
+    ],
+    "required_all": [
+      "75 个国家/地区",
+      "约 1,200 家服务站",
+      "国内 286 个城市",
+      "11 家直营体验中心"
+    ],
+    "answer_must_contain": [
+      "75 个国家或地区",
+      "1,200 家售后服务站",
+      "286 个城市",
+      "11 家"
+    ],
+    "source_file": "售后服务网点与备件供应名录.md",
+    "gold_files": [
+      "售后服务网点与备件供应名录.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 54,
+        "filename": "售后服务网点与备件供应名录.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 86,
+        "evidence": "覆盖 **75 个国家或地区**、约 **1,200 家售后服务站**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-c01",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "SC-500 系统质保与售后政策中工商业储能系统主要部件质保是否一致？",
+    "reference_answer": [
+      "一致，均为 10 年或 8000 次循环"
+    ],
+    "required_all": [
+      "一致，均为 10 年或 8000 次循环"
+    ],
+    "answer_must_contain": [
+      "10 年或 8000 次循环"
+    ],
+    "source_file": "SC-500_工商业储能一体柜_规格书.md",
+    "gold_files": [
+      "SC-500_工商业储能一体柜_规格书.md",
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 51,
+        "filename": "SC-500_工商业储能一体柜_规格书.md",
+        "chunk_id": 10,
+        "start_line": 82,
+        "parent_type": "section",
+        "parent_start_line": 82,
+        "parent_end_line": 89,
+        "evidence": "系统质保：10 年或 8000 次循环（以先到为准），SOH ≥ 70%"
+      },
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 1,
+        "start_line": 29,
+        "parent_type": "table",
+        "parent_start_line": 29,
+        "parent_end_line": 35,
+        "evidence": "| 工商业储能系统 | 2 年 | 10 年或 8000 次循环 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "跨产品文档与售后政策。"
+  },
+  {
+    "id": "v2-aft-c02",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "储能系统一级故障的响应要求与售后政策中电池冒烟/起火应急响应是否一致？",
+    "reference_answer": [
+      "一致：30 分钟内联系客户，24 小时内到场"
+    ],
+    "required_all": [
+      "一致：30 分钟内联系客户，24 小时内到场"
+    ],
+    "answer_must_contain": [
+      "30 分钟内联系客户",
+      "24 小时内到场"
+    ],
+    "source_file": "储能系统运维与检修手册.md",
+    "gold_files": [
+      "储能系统运维与检修手册.md",
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 52,
+        "filename": "储能系统运维与检修手册.md",
+        "chunk_id": 5,
+        "start_line": 63,
+        "parent_type": "table",
+        "parent_start_line": 63,
+        "parent_end_line": 67,
+        "evidence": "立即启动应急预案，30 分钟内联系客户，24 小时内到场"
+      },
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 5,
+        "start_line": 106,
+        "parent_type": "table",
+        "parent_start_line": 106,
+        "parent_end_line": 110,
+        "evidence": "| 电池冒烟/起火（安全事故） | 立即启动应急预案，30 分钟内联系客户 | 24 小时内到场 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "跨运维手册与售后政策。"
+  },
+  {
+    "id": "v2-aft-c03",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "液冷系统检查周期与 BMS/PCS 校验周期分别是多少？",
+    "reference_answer": [
+      "液冷每季度；BMS/PCS 每半年"
+    ],
+    "required_all": [
+      "液冷每季度；BMS/PCS 每半年"
+    ],
+    "answer_must_contain": [
+      "每季度",
+      "每半年"
+    ],
+    "source_file": "储能系统运维与检修手册.md",
+    "gold_files": [
+      "储能系统运维与检修手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 52,
+        "filename": "储能系统运维与检修手册.md",
+        "chunk_id": 3,
+        "start_line": 46,
+        "parent_type": "table",
+        "parent_start_line": 46,
+        "parent_end_line": 54,
+        "evidence": "| 液冷系统检查 | 每季度 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一维护表取两行。"
+  },
+  {
+    "id": "v2-aft-c04",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "产品停产后备件供应年限与维修记录保存年限分别是多少？",
+    "reference_answer": [
+      "备件供应 5 年；维修记录不少于 5 年"
+    ],
+    "required_all": [
+      "备件供应 5 年；维修记录不少于 5 年"
+    ],
+    "answer_must_contain": [
+      "5 年",
+      "不少于 5 年"
+    ],
+    "source_file": "售后政策与保修条款.md",
+    "gold_files": [
+      "售后政策与保修条款.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 53,
+        "filename": "售后政策与保修条款.md",
+        "chunk_id": 6,
+        "start_line": 112,
+        "parent_type": "section",
+        "parent_start_line": 104,
+        "parent_end_line": 113,
+        "evidence": "继续提供符合技术要求的零配件"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一政策两处年限。"
+  },
+  {
+    "id": "v2-aft-c05",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "SC-300 在 35℃ 工况下的循环寿命比 25℃ 工况少多少次？",
+    "reference_answer": [
+      "少 4000 次（8000 vs 12000）"
+    ],
+    "required_all": [
+      "少 4000 次（8000 vs 12000）"
+    ],
+    "answer_must_contain": [
+      "8000 次",
+      "12000 次"
+    ],
+    "source_file": "SC-300_大容量储能电芯_规格书.md",
+    "gold_files": [
+      "SC-300_大容量储能电芯_规格书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 49,
+        "filename": "SC-300_大容量储能电芯_规格书.md",
+        "chunk_id": 1,
+        "start_line": 16,
+        "parent_type": "table",
+        "parent_start_line": 16,
+        "parent_end_line": 36,
+        "evidence": "| 循环寿命 | 0.5C/0.5C，25 ℃，SOH≥70% | ≥ 12000 次 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一参数表两行相减。"
+  },
+  {
+    "id": "v2-aft-t01",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+    "reference_answer": [
+      "一级 30 分钟内联系、24 小时内到场",
+      "二级 2 小时内响应、12 小时内恢复",
+      "三级 48 小时内处理"
+    ],
+    "required_all": [
+      "一级 30 分钟内联系、24 小时内到场",
+      "二级 2 小时内响应、12 小时内恢复",
+      "三级 48 小时内处理"
+    ],
+    "answer_must_contain": [
+      "30 分钟内联系客户",
+      "2 小时内响应",
+      "48 小时内"
+    ],
+    "source_file": "储能系统运维与检修手册.md",
+    "gold_files": [
+      "储能系统运维与检修手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 52,
+        "filename": "储能系统运维与检修手册.md",
+        "chunk_id": 5,
+        "start_line": 63,
+        "parent_type": "table",
+        "parent_start_line": 63,
+        "parent_end_line": 67,
+        "evidence": "| 一级（紧急） | 冒烟、起火、热失控、严重漏液 | 立即启动应急预案，30 分钟内联系客户，24 小时内到场 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-t02",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+    "reference_answer": [
+      "液冷每季度",
+      "电气连接每半年",
+      "BMS/PCS 每半年",
+      "消防系统每半年"
+    ],
+    "required_all": [
+      "液冷每季度",
+      "电气连接每半年",
+      "BMS/PCS 每半年",
+      "消防系统每半年"
+    ],
+    "answer_must_contain": [
+      "每季度",
+      "每半年"
+    ],
+    "source_file": "储能系统运维与检修手册.md",
+    "gold_files": [
+      "储能系统运维与检修手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 52,
+        "filename": "储能系统运维与检修手册.md",
+        "chunk_id": 3,
+        "start_line": 46,
+        "parent_type": "table",
+        "parent_start_line": 46,
+        "parent_end_line": 54,
+        "evidence": "| 液冷系统检查 | 每季度 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-aft-t03",
+    "split": "test",
+    "domain": "aftersale",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "常用备件目录中，SP-PCS-100 的适用产品与供应时效是什么？",
+    "reference_answer": [
+      "适用 SC-500，48 小时内"
+    ],
+    "required_all": [
+      "适用 SC-500，48 小时内"
+    ],
+    "answer_must_contain": [
+      "SP-PCS-100",
+      "SC-500",
+      "48 小时内"
+    ],
+    "source_file": "售后服务网点与备件供应名录.md",
+    "gold_files": [
+      "售后服务网点与备件供应名录.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 54,
+        "filename": "售后服务网点与备件供应名录.md",
+        "chunk_id": 7,
+        "start_line": 66,
+        "parent_type": "table",
+        "parent_start_line": 66,
+        "parent_end_line": 74,
+        "evidence": "| SP-PCS-100 | 100 kW 储能变流器模块 | SC-500 | 区域中心仓 | 48 小时内 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-s05",
+    "split": "test",
+    "domain": "common",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "literal",
+    "question": "公司的企业愿景是什么？",
+    "reference_answer": [
+      "创世界一流的民族品牌，做永续经营的高成长型企业"
+    ],
+    "required_all": [
+      "创世界一流的民族品牌，做永续经营的高成长型企业"
+    ],
+    "answer_must_contain": [
+      "创世界一流的民族品牌，做永续经营的高成长型企业"
+    ],
+    "source_file": "企业文化与价值观手册.md",
+    "gold_files": [
+      "企业文化与价值观手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 41,
+        "filename": "企业文化与价值观手册.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 69,
+        "evidence": "**创世界一流的民族品牌，做永续经营的高成长型企业。**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m01",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "公司全称、英文名称、法定代表人分别是什么？",
+    "reference_answer": [
+      "星辰科技集团新能源科技股份有限公司",
+      "Contemporary Amperex Technology Co., Ltd.",
+      "曾毓群"
+    ],
+    "required_all": [
+      "星辰科技集团新能源科技股份有限公司",
+      "Contemporary Amperex Technology Co., Ltd.",
+      "曾毓群"
+    ],
+    "answer_must_contain": [
+      "星辰科技集团新能源科技股份有限公司",
+      "Contemporary Amperex Technology Co., Ltd.",
+      "曾毓群"
+    ],
+    "source_file": "企业概况与简介.md",
+    "gold_files": [
+      "企业概况与简介.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 42,
+        "filename": "企业概况与简介.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 70,
+        "evidence": "**公司全称**：星辰科技集团新能源科技股份有限公司"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m02",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "公司 A 股与 H 股的上市时间、交易所、股票代码分别是什么？",
+    "reference_answer": [
+      "A 股：2018 年深交所创业板，300750",
+      "H 股：2025 年香港联交所主板，03750"
+    ],
+    "required_all": [
+      "A 股：2018 年深交所创业板，300750",
+      "H 股：2025 年香港联交所主板，03750"
+    ],
+    "answer_must_contain": [
+      "2018年",
+      "深圳证券交易所创业板",
+      "300750",
+      "2025年",
+      "香港联合交易所",
+      "03750"
+    ],
+    "source_file": "企业概况与简介.md",
+    "gold_files": [
+      "企业概况与简介.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 42,
+        "filename": "企业概况与简介.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 70,
+        "evidence": "2018年在深圳证券交易所创业板上市，股票代码300750"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m03",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "公司 2025 年核心运营碳中和与 2035 年价值链碳中和的目标分别是什么？",
+    "reference_answer": [
+      "2025 年实现核心运营碳中和（范围一和范围二）",
+      "2035 年实现价值链碳中和（范围三）"
+    ],
+    "required_all": [
+      "2025 年实现核心运营碳中和（范围一和范围二）",
+      "2035 年实现价值链碳中和（范围三）"
+    ],
+    "answer_must_contain": [
+      "核心运营碳中和",
+      "价值链碳中和",
+      "范围一和范围二",
+      "范围三"
+    ],
+    "source_file": "ESG管理与社会责任纲要.md",
+    "gold_files": [
+      "ESG管理与社会责任纲要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 40,
+        "filename": "ESG管理与社会责任纲要.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 61,
+        "evidence": "**2025年**：实现核心运营碳中和（范围一和范围二）"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m04",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "公司的使命、愿景、管理理念分别是什么？",
+    "reference_answer": [
+      "使命：推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展",
+      "愿景：创世界一流的民族品牌，做永续经营的高成长型企业",
+      "管理理念：以人为本、德才兼备、坚持原则、团队协作"
+    ],
+    "required_all": [
+      "使命：推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展",
+      "愿景：创世界一流的民族品牌，做永续经营的高成长型企业",
+      "管理理念：以人为本、德才兼备、坚持原则、团队协作"
+    ],
+    "answer_must_contain": [
+      "推动新能源技术发展",
+      "创世界一流的民族品牌",
+      "以人为本、德才兼备"
+    ],
+    "source_file": "企业文化与价值观手册.md",
+    "gold_files": [
+      "企业文化与价值观手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 41,
+        "filename": "企业文化与价值观手册.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 69,
+        "evidence": "**推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展。**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m05",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "公司全球研发中心数量、零碳工厂数量、员工总数、研发人员数量分别是多少？",
+    "reference_answer": [
+      "六大研发中心",
+      "3 座零碳工厂",
+      "员工 185,839 人",
+      "研发人员 22,901 人"
+    ],
+    "required_all": [
+      "六大研发中心",
+      "3 座零碳工厂",
+      "员工 185,839 人",
+      "研发人员 22,901 人"
+    ],
+    "answer_must_contain": [
+      "六大研发中心",
+      "3座零碳工厂",
+      "185,839人",
+      "22,901人"
+    ],
+    "source_file": "企业概况与简介.md",
+    "gold_files": [
+      "企业概况与简介.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 42,
+        "filename": "企业概况与简介.md",
+        "chunk_id": 2,
+        "start_line": 43,
+        "parent_type": "section",
+        "parent_start_line": 33,
+        "parent_end_line": 46,
+        "evidence": "已在全球设立**六大研发中心**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m06",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "员工手册中，试用期期限按劳动合同期限如何分三档？",
+    "reference_answer": [
+      "三个月以上不满一年：不超过一个月",
+      "一年以上不满三年：不超过二个月",
+      "三年以上固定期限和无固定期限：不超过六个月"
+    ],
+    "required_all": [
+      "三个月以上不满一年：不超过一个月",
+      "一年以上不满三年：不超过二个月",
+      "三年以上固定期限和无固定期限：不超过六个月"
+    ],
+    "answer_must_contain": [
+      "不得超过一个月",
+      "不得超过二个月",
+      "不得超过六个月"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 1,
+        "start_line": 44,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 672,
+        "evidence": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m07",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "员工手册中，迟到/早退不超过 30 分钟、超过 30 分钟、超过 1 小时分别如何处理？",
+    "reference_answer": [
+      "≤30 分钟：扣当日绩效工资 10%",
+      ">30 分钟：按旷工半天处理",
+      ">1 小时：按旷工一天处理"
+    ],
+    "required_all": [
+      "≤30 分钟：扣当日绩效工资 10%",
+      ">30 分钟：按旷工半天处理",
+      ">1 小时：按旷工一天处理"
+    ],
+    "answer_must_contain": [
+      "扣除当日绩效工资的10%",
+      "按旷工半天处理",
+      "按旷工一天处理"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 4,
+        "start_line": 179,
+        "parent_type": "table",
+        "parent_start_line": 179,
+        "parent_end_line": 186,
+        "evidence": "| 迟到/早退 ≤30分钟 | 每次扣除当日绩效工资的10% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-m08",
+    "split": "test",
+    "domain": "common",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "员工手册中，累计工作满 1 年不满 10 年、满 10 年不满 20 年、满 20 年的年休假天数分别是多少？",
+    "reference_answer": [
+      "5 天、10 天、15 天"
+    ],
+    "required_all": [
+      "5 天、10 天、15 天"
+    ],
+    "answer_must_contain": [
+      "5天",
+      "10天",
+      "15天"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 8,
+        "start_line": 217,
+        "parent_type": "table",
+        "parent_start_line": 217,
+        "parent_end_line": 221,
+        "evidence": "| 满1年不满10年 | 5天 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-c01",
+    "split": "test",
+    "domain": "common",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "公司 2025 年核心运营碳中和覆盖哪些温室气体范围？2035 年价值链碳中和覆盖哪些范围？",
+    "reference_answer": [
+      "2025 年覆盖范围一和范围二；2035 年覆盖范围三"
+    ],
+    "required_all": [
+      "2025 年覆盖范围一和范围二；2035 年覆盖范围三"
+    ],
+    "answer_must_contain": [
+      "范围一和范围二",
+      "范围三"
+    ],
+    "source_file": "ESG管理与社会责任纲要.md",
+    "gold_files": [
+      "ESG管理与社会责任纲要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 40,
+        "filename": "ESG管理与社会责任纲要.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 61,
+        "evidence": "实现核心运营碳中和（范围一和范围二）"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一章节的两条承诺分别取范围。"
+  },
+  {
+    "id": "v2-com-c02",
+    "split": "test",
+    "domain": "common",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "员工手册中的年休假天数与员工权利与义务告知书中的年休假天数是否一致？",
+    "reference_answer": [
+      "一致，均为 5/10/15 天"
+    ],
+    "required_all": [
+      "一致，均为 5/10/15 天"
+    ],
+    "answer_must_contain": [
+      "5天",
+      "10天",
+      "15天"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md",
+      "员工权利与义务告知书.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 8,
+        "start_line": 217,
+        "parent_type": "table",
+        "parent_start_line": 217,
+        "parent_end_line": 221,
+        "evidence": "| 满1年不满10年 | 5天 |"
+      },
+      {
+        "doc_id": 56,
+        "filename": "员工权利与义务告知书.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 80,
+        "evidence": "满1年不满10年享5天，满10年不满20年享10天，满20年享15天"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "跨员工手册与权利告知书。"
+  },
+  {
+    "id": "v2-com-c03",
+    "split": "test",
+    "domain": "common",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "公司全球员工总数与研发人员占比分别是多少？",
+    "reference_answer": [
+      "员工 185,839 人，研发人员占比 12.32%"
+    ],
+    "required_all": [
+      "员工 185,839 人，研发人员占比 12.32%"
+    ],
+    "answer_must_contain": [
+      "185,839人",
+      "12.32%"
+    ],
+    "source_file": "企业概况与简介.md",
+    "gold_files": [
+      "企业概况与简介.md",
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 42,
+        "filename": "企业概况与简介.md",
+        "chunk_id": 2,
+        "start_line": 43,
+        "parent_type": "section",
+        "parent_start_line": 33,
+        "parent_end_line": 46,
+        "evidence": "在职员工合计185,839人"
+      },
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 9,
+        "start_line": 69,
+        "parent_type": "table",
+        "parent_start_line": 69,
+        "parent_end_line": 74,
+        "evidence": "| 研发人员数量占比 | 12.32% | 15.42% | — |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "员工总数在公司概况，精确占比在财务摘要。"
+  },
+  {
+    "id": "v2-com-c04",
+    "split": "test",
+    "domain": "common",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "公司 A 股上市年份与 H 股上市年份相差多少年？",
+    "reference_answer": [
+      "相差 7 年（2018 vs 2025）"
+    ],
+    "required_all": [
+      "相差 7 年（2018 vs 2025）"
+    ],
+    "answer_must_contain": [
+      "2018年",
+      "2025年"
+    ],
+    "source_file": "企业概况与简介.md",
+    "gold_files": [
+      "企业概况与简介.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 42,
+        "filename": "企业概况与简介.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 70,
+        "evidence": "2018年在深圳证券交易所创业板上市"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "两个上市年份相减。"
+  },
+  {
+    "id": "v2-com-c05",
+    "split": "test",
+    "domain": "common",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "报告期末公司在职员工总数与其中母公司员工人数分别是多少？",
+    "reference_answer": [
+      "在职员工 185,839 人，其中母公司 16,233 人"
+    ],
+    "required_all": [
+      "在职员工 185,839 人，其中母公司 16,233 人"
+    ],
+    "answer_must_contain": [
+      "185,839",
+      "16,233"
+    ],
+    "source_file": "2025年度主要财务数据摘要.md",
+    "gold_files": [
+      "2025年度主要财务数据摘要.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 44,
+        "filename": "2025年度主要财务数据摘要.md",
+        "chunk_id": 12,
+        "start_line": 87,
+        "parent_type": "section",
+        "parent_start_line": 78,
+        "parent_end_line": 88,
+        "evidence": "在职员工合计 185,839 人（母公司 16,233 人、主要子公司 169,606 人）"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一句中取两个人数。"
+  },
+  {
+    "id": "v2-com-t01",
+    "split": "test",
+    "domain": "common",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "公司发展历程里程碑表中，2018 年、2020 年、2025 年分别发生了什么？",
+    "reference_answer": [
+      "2018 年深交所创业板上市",
+      "2020 年动力电池全球市占率第一",
+      "2025 年港股上市实现 A+H"
+    ],
+    "required_all": [
+      "2018 年深交所创业板上市",
+      "2020 年动力电池全球市占率第一",
+      "2025 年港股上市实现 A+H"
+    ],
+    "answer_must_contain": [
+      "2018年",
+      "2020年",
+      "2025年"
+    ],
+    "source_file": "企业概况与简介.md",
+    "gold_files": [
+      "企业概况与简介.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 42,
+        "filename": "企业概况与简介.md",
+        "chunk_id": 3,
+        "start_line": 57,
+        "parent_type": "table",
+        "parent_start_line": 57,
+        "parent_end_line": 64,
+        "evidence": "| 2018年 | 在深圳证券交易所创业板上市（300750） |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-t02",
+    "split": "test",
+    "domain": "common",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+    "reference_answer": [
+      "5 天、10 天、15 天"
+    ],
+    "required_all": [
+      "5 天、10 天、15 天"
+    ],
+    "answer_must_contain": [
+      "5天",
+      "10天",
+      "15天"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 8,
+        "start_line": 217,
+        "parent_type": "table",
+        "parent_start_line": 217,
+        "parent_end_line": 221,
+        "evidence": "| 满1年不满10年 | 5天 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-com-t03",
+    "split": "test",
+    "domain": "common",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+    "reference_answer": [
+      "≤30 分钟扣当日绩效 10%",
+      "旷工半天扣当日工资 200%",
+      "旷工1天扣当日工资 300%并警告"
+    ],
+    "required_all": [
+      "≤30 分钟扣当日绩效 10%",
+      "旷工半天扣当日工资 200%",
+      "旷工1天扣当日工资 300%并警告"
+    ],
+    "answer_must_contain": [
+      "扣除当日绩效工资的10%",
+      "扣除当日工资的200%",
+      "扣除当日工资的300%"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 4,
+        "start_line": 179,
+        "parent_type": "table",
+        "parent_start_line": 179,
+        "parent_end_line": 186,
+        "evidence": "| 迟到/早退 ≤30分钟 | 每次扣除当日绩效工资的10% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-s03",
+    "split": "test",
+    "domain": "regulation",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "literal",
+    "question": "累计工作满 10 年不满 20 年的员工，带薪年休假是多少天？",
+    "reference_answer": [
+      "10 天"
+    ],
+    "required_all": [
+      "10 天"
+    ],
+    "answer_must_contain": [
+      "10天"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 8,
+        "start_line": 217,
+        "parent_type": "table",
+        "parent_start_line": 217,
+        "parent_end_line": 221,
+        "evidence": "| 满10年不满20年 | 10天 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-s06",
+    "split": "test",
+    "domain": "regulation",
+    "type": "single_hop",
+    "difficulty": "L1",
+    "style": "literal",
+    "question": "员工出差结束后应在多少日内办理费用报销？",
+    "reference_answer": [
+      "30 日内"
+    ],
+    "required_all": [
+      "30 日内"
+    ],
+    "answer_must_contain": [
+      "30日内"
+    ],
+    "source_file": "差旅报销管理办法.md",
+    "gold_files": [
+      "差旅报销管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 8,
+        "start_line": 120,
+        "parent_type": "section",
+        "parent_start_line": 120,
+        "parent_end_line": 124,
+        "evidence": "应在**30日内**凭有效凭证到财务部办理费用报销手续"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": false,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m01",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "信息安全规定中，密码长度、复杂度、更新周期分别是什么？",
+    "reference_answer": [
+      "不少于 8 位",
+      "大写/小写/数字/特殊字符至少三类",
+      "建议每 90 天更新"
+    ],
+    "required_all": [
+      "不少于 8 位",
+      "大写/小写/数字/特殊字符至少三类",
+      "建议每 90 天更新"
+    ],
+    "answer_must_contain": [
+      "不少于8位",
+      "至少三类",
+      "90天"
+    ],
+    "source_file": "信息安全管理规定.md",
+    "gold_files": [
+      "信息安全管理规定.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 55,
+        "filename": "信息安全管理规定.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 58,
+        "evidence": "密码长度不少于8位，须包含大写字母、小写字母、数字、特殊字符中的至少三类。"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m02",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "员工调岗或离职时权限变更申请时限、离开工位锁屏快捷键分别是什么？",
+    "reference_answer": [
+      "24 小时内提交权限变更",
+      "Win+L / Command+Control+Q"
+    ],
+    "required_all": [
+      "24 小时内提交权限变更",
+      "Win+L / Command+Control+Q"
+    ],
+    "answer_must_contain": [
+      "24小时内",
+      "Win+L"
+    ],
+    "source_file": "信息安全管理规定.md",
+    "gold_files": [
+      "信息安全管理规定.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 55,
+        "filename": "信息安全管理规定.md",
+        "chunk_id": 0,
+        "start_line": 1,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 58,
+        "evidence": "所属部门须在24小时内提交权限变更申请"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m03",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "paraphrase",
+    "question": "涉密文件禁止通过哪些私人渠道传输？",
+    "reference_answer": [
+      "私人邮箱（163、QQ、Gmail 等）",
+      "个人云盘（百度云、Dropbox 等）",
+      "即时通讯工具（微信、WhatsApp 等）"
+    ],
+    "required_all": [
+      "私人邮箱（163、QQ、Gmail 等）",
+      "个人云盘（百度云、Dropbox 等）",
+      "即时通讯工具（微信、WhatsApp 等）"
+    ],
+    "answer_must_contain": [
+      "163、QQ、Gmail",
+      "百度云、Dropbox",
+      "微信、WhatsApp"
+    ],
+    "source_file": "信息安全管理规定.md",
+    "gold_files": [
+      "信息安全管理规定.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 55,
+        "filename": "信息安全管理规定.md",
+        "chunk_id": 1,
+        "start_line": 36,
+        "parent_type": "section",
+        "parent_start_line": 1,
+        "parent_end_line": 58,
+        "evidence": "禁止通过私人邮箱（163、QQ、Gmail等）、个人云盘（百度云、Dropbox等）、即时通讯工具（微信、WhatsApp等）传输涉密文件。"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m04",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "员工申诉第一步、第二步、第三步的受理对象与时限分别是什么？",
+    "reference_answer": [
+      "第一步：5 个工作日内向直属上级提出，上级 3 个工作日内答复",
+      "第二步：向上一级主管或人力资源部申诉",
+      "第三步：人力资源部 10 个工作日内完成调查，报总经理/工会终裁"
+    ],
+    "required_all": [
+      "第一步：5 个工作日内向直属上级提出，上级 3 个工作日内答复",
+      "第二步：向上一级主管或人力资源部申诉",
+      "第三步：人力资源部 10 个工作日内完成调查，报总经理/工会终裁"
+    ],
+    "answer_must_contain": [
+      "5个工作日内",
+      "3个工作日内",
+      "上一级主管或人力资源部",
+      "10个工作日内"
+    ],
+    "source_file": "员工申诉与沟通渠道管理办法.md",
+    "gold_files": [
+      "员工申诉与沟通渠道管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 57,
+        "filename": "员工申诉与沟通渠道管理办法.md",
+        "chunk_id": 2,
+        "start_line": 28,
+        "parent_type": "section",
+        "parent_start_line": 17,
+        "parent_end_line": 29,
+        "evidence": "员工应在知道权益受侵害之日起**5个工作日内**"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m05",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "年休假三档、事假每年累计上限、直系亲属丧假天数分别是多少？",
+    "reference_answer": [
+      "年休假 5/10/15 天",
+      "事假每年不超过 15 天",
+      "直系亲属丧假 3 天"
+    ],
+    "required_all": [
+      "年休假 5/10/15 天",
+      "事假每年不超过 15 天",
+      "直系亲属丧假 3 天"
+    ],
+    "answer_must_contain": [
+      "5天",
+      "10天",
+      "15天",
+      "不超过15天",
+      "3天丧假"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 8,
+        "start_line": 217,
+        "parent_type": "table",
+        "parent_start_line": 217,
+        "parent_end_line": 221,
+        "evidence": "| 满1年不满10年 | 5天 |"
+      },
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 9,
+        "start_line": 223,
+        "parent_type": "section",
+        "parent_start_line": 213,
+        "parent_end_line": 224,
+        "evidence": "每年累计不超过15天"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m06",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "出差住宿一线城市时，副总经理、部门经理、普通员工的标准分别是多少？",
+    "reference_answer": [
+      "副总经理 500 元/天",
+      "部门经理 400 元/天",
+      "普通员工 350 元/天"
+    ],
+    "required_all": [
+      "副总经理 500 元/天",
+      "部门经理 400 元/天",
+      "普通员工 350 元/天"
+    ],
+    "answer_must_contain": [
+      "500元/天",
+      "400元/天",
+      "350元/天"
+    ],
+    "source_file": "差旅报销管理办法.md",
+    "gold_files": [
+      "差旅报销管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 5,
+        "start_line": 96,
+        "parent_type": "table",
+        "parent_start_line": 96,
+        "parent_end_line": 100,
+        "evidence": "| 一线城市（北京、上海、广州、深圳） | 500元/天  | 400元/天 | 350元/天 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m07",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "出差审批权限中，普通员工、部门经理、分管领导分别由谁审批？",
+    "reference_answer": [
+      "普通员工→部门经理",
+      "部门经理→分管领导",
+      "分管领导→总经理"
+    ],
+    "required_all": [
+      "普通员工→部门经理",
+      "部门经理→分管领导",
+      "分管领导→总经理"
+    ],
+    "answer_must_contain": [
+      "部门经理审批",
+      "分管领导审批",
+      "总经理审批"
+    ],
+    "source_file": "差旅报销管理办法.md",
+    "gold_files": [
+      "差旅报销管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 1,
+        "start_line": 38,
+        "parent_type": "table",
+        "parent_start_line": 38,
+        "parent_end_line": 42,
+        "evidence": "| 普通员工 | 部门经理审批 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-m08",
+    "split": "test",
+    "domain": "regulation",
+    "type": "multi_attribute",
+    "difficulty": "L2",
+    "style": "literal",
+    "question": "加班时长每日/每月上限，以及工作日/休息日/法定节假日加班补偿标准分别是什么？",
+    "reference_answer": [
+      "每日 ≤3 小时，每月 ≤36 小时",
+      "工作日 1.5 倍，休息日 2 倍或调休，法定节假日 3 倍"
+    ],
+    "required_all": [
+      "每日 ≤3 小时，每月 ≤36 小时",
+      "工作日 1.5 倍，休息日 2 倍或调休，法定节假日 3 倍"
+    ],
+    "answer_must_contain": [
+      "3小时",
+      "36小时",
+      "1.5倍",
+      "2倍",
+      "3倍"
+    ],
+    "source_file": "工作时间与考勤管理办法.md",
+    "gold_files": [
+      "工作时间与考勤管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 62,
+        "filename": "工作时间与考勤管理办法.md",
+        "chunk_id": 8,
+        "start_line": 91,
+        "parent_type": "section",
+        "parent_start_line": 91,
+        "parent_end_line": 94,
+        "evidence": "每日加班时长不得超过**3小时**，每月累计加班不得超过**36小时**"
+      },
+      {
+        "doc_id": 62,
+        "filename": "工作时间与考勤管理办法.md",
+        "chunk_id": 9,
+        "start_line": 128,
+        "parent_type": "table",
+        "parent_start_line": 128,
+        "parent_end_line": 132,
+        "evidence": "| 工作日加班 | 时薪 × 1.5倍 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-c01",
+    "split": "test",
+    "domain": "regulation",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "满 10 年不满 20 年的年休假天数比满 1 年不满 10 年的多几天？",
+    "reference_answer": [
+      "多 5 天（10 vs 5）"
+    ],
+    "required_all": [
+      "多 5 天（10 vs 5）"
+    ],
+    "answer_must_contain": [
+      "10天",
+      "5天"
+    ],
+    "source_file": "员工手册.md",
+    "gold_files": [
+      "员工手册.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 43,
+        "filename": "员工手册.md",
+        "chunk_id": 8,
+        "start_line": 217,
+        "parent_type": "table",
+        "parent_start_line": 217,
+        "parent_end_line": 221,
+        "evidence": "| 满1年不满10年 | 5天 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "两档年休假相减。"
+  },
+  {
+    "id": "v2-reg-c02",
+    "split": "test",
+    "domain": "regulation",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "一线城市普通员工的住宿标准与伙食补助标准分别是多少？",
+    "reference_answer": [
+      "住宿 350 元/天，伙食补助 100 元/天"
+    ],
+    "required_all": [
+      "住宿 350 元/天，伙食补助 100 元/天"
+    ],
+    "answer_must_contain": [
+      "350元/天",
+      "100元/天"
+    ],
+    "source_file": "差旅报销管理办法.md",
+    "gold_files": [
+      "差旅报销管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 5,
+        "start_line": 96,
+        "parent_type": "table",
+        "parent_start_line": 96,
+        "parent_end_line": 100,
+        "evidence": "| 一线城市（北京、上海、广州、深圳） | 500元/天  | 400元/天 | 350元/天 |"
+      },
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 7,
+        "start_line": 114,
+        "parent_type": "table",
+        "parent_start_line": 114,
+        "parent_end_line": 118,
+        "evidence": "| 一线城市（北京、上海、广州、深圳） | 100元/天 |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "住宿表与伙食表各取一行。"
+  },
+  {
+    "id": "v2-reg-c03",
+    "split": "test",
+    "domain": "regulation",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "员工申诉第一步的提出时限与直属上级答复时限分别是多少？",
+    "reference_answer": [
+      "5 个工作日内提出，3 个工作日内答复"
+    ],
+    "required_all": [
+      "5 个工作日内提出，3 个工作日内答复"
+    ],
+    "answer_must_contain": [
+      "5个工作日内",
+      "3个工作日内"
+    ],
+    "source_file": "员工申诉与沟通渠道管理办法.md",
+    "gold_files": [
+      "员工申诉与沟通渠道管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 57,
+        "filename": "员工申诉与沟通渠道管理办法.md",
+        "chunk_id": 2,
+        "start_line": 28,
+        "parent_type": "section",
+        "parent_start_line": 17,
+        "parent_end_line": 29,
+        "evidence": "员工应在知道权益受侵害之日起**5个工作日内**"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一段两个时限。"
+  },
+  {
+    "id": "v2-reg-c04",
+    "split": "test",
+    "domain": "regulation",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "迟到/早退超过 30 分钟与旷工半天的处理方式分别是什么？",
+    "reference_answer": [
+      "迟到/早退>30 分钟按旷工半天；旷工半天扣当日基本工资 200%"
+    ],
+    "required_all": [
+      "迟到/早退>30 分钟按旷工半天；旷工半天扣当日基本工资 200%"
+    ],
+    "answer_must_contain": [
+      "按旷工半天处理",
+      "扣除当日基本工资的200%"
+    ],
+    "source_file": "工作时间与考勤管理办法.md",
+    "gold_files": [
+      "工作时间与考勤管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 62,
+        "filename": "工作时间与考勤管理办法.md",
+        "chunk_id": 5,
+        "start_line": 77,
+        "parent_type": "table",
+        "parent_start_line": 77,
+        "parent_end_line": 81,
+        "evidence": "| 迟到/早退 >30分钟 | 按旷工半天处理        |"
+      },
+      {
+        "doc_id": 62,
+        "filename": "工作时间与考勤管理办法.md",
+        "chunk_id": 7,
+        "start_line": 85,
+        "parent_type": "table",
+        "parent_start_line": 85,
+        "parent_end_line": 89,
+        "evidence": "| 旷工半天            | 扣除当日基本工资的200%         |"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "迟到表与旷工表各取一行，注意一个是“按旷工半天处理”，一个是“旷工半天扣 200%”。"
+  },
+  {
+    "id": "v2-reg-c05",
+    "split": "test",
+    "domain": "regulation",
+    "type": "chain",
+    "difficulty": "L3",
+    "style": "mixed",
+    "question": "员工乘坐飞机出差需要满足什么条件、由谁批准？",
+    "reference_answer": [
+      "单程交通时间超过 8 小时或任务紧急，经分管领导批准"
+    ],
+    "required_all": [
+      "单程交通时间超过 8 小时或任务紧急，经分管领导批准"
+    ],
+    "answer_must_contain": [
+      "单程交通时间超过**8小时**",
+      "分管领导批准"
+    ],
+    "source_file": "差旅报销管理办法.md",
+    "gold_files": [
+      "差旅报销管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 4,
+        "start_line": 71,
+        "parent_type": "section",
+        "parent_start_line": 71,
+        "parent_end_line": 74,
+        "evidence": "出差路途较远（单程交通时间超过**8小时**）或出差任务紧急的，经**分管领导批准**方可乘坐飞机经济舱。"
+      }
+    ],
+    "needs_round2": true,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": false,
+    "e3_label": true,
+    "notes": "同一句取条件与审批人。"
+  },
+  {
+    "id": "v2-reg-t01",
+    "split": "test",
+    "domain": "regulation",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+    "reference_answer": [
+      "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+    ],
+    "required_all": [
+      "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+    ],
+    "answer_must_contain": [
+      "350元/天",
+      "250元/天",
+      "180元/天"
+    ],
+    "source_file": "差旅报销管理办法.md",
+    "gold_files": [
+      "差旅报销管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 5,
+        "start_line": 96,
+        "parent_type": "table",
+        "parent_start_line": 96,
+        "parent_end_line": 100,
+        "evidence": "| 一线城市（北京、上海、广州、深圳） | 500元/天  | 400元/天 | 350元/天 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-t02",
+    "split": "test",
+    "domain": "regulation",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "考勤迟到/早退三档处理表中，≤30 分钟、>30 分钟、>1 小时分别如何处理？",
+    "reference_answer": [
+      "≤30 分钟扣当日绩效 10%",
+      ">30 分钟按旷工半天",
+      ">1 小时按旷工一天"
+    ],
+    "required_all": [
+      "≤30 分钟扣当日绩效 10%",
+      ">30 分钟按旷工半天",
+      ">1 小时按旷工一天"
+    ],
+    "answer_must_contain": [
+      "扣除当日绩效工资的10%",
+      "按旷工半天处理",
+      "按旷工一天处理"
+    ],
+    "source_file": "工作时间与考勤管理办法.md",
+    "gold_files": [
+      "工作时间与考勤管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 62,
+        "filename": "工作时间与考勤管理办法.md",
+        "chunk_id": 5,
+        "start_line": 77,
+        "parent_type": "table",
+        "parent_start_line": 77,
+        "parent_end_line": 81,
+        "evidence": "| 迟到/早退 ≤30分钟 | 每次扣除当日绩效工资的10% |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  },
+  {
+    "id": "v2-reg-t03",
+    "split": "test",
+    "domain": "regulation",
+    "type": "table_numeric",
+    "difficulty": "L4",
+    "style": "literal",
+    "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+    "reference_answer": [
+      "普通员工→部门经理",
+      "部门经理→分管领导",
+      "分管领导→总经理"
+    ],
+    "required_all": [
+      "普通员工→部门经理",
+      "部门经理→分管领导",
+      "分管领导→总经理"
+    ],
+    "answer_must_contain": [
+      "部门经理审批",
+      "分管领导审批",
+      "总经理审批"
+    ],
+    "source_file": "差旅报销管理办法.md",
+    "gold_files": [
+      "差旅报销管理办法.md"
+    ],
+    "gold_chunks": [
+      {
+        "doc_id": 60,
+        "filename": "差旅报销管理办法.md",
+        "chunk_id": 1,
+        "start_line": 38,
+        "parent_type": "table",
+        "parent_start_line": 38,
+        "parent_end_line": 42,
+        "evidence": "| 普通员工 | 部门经理审批 |"
+      }
+    ],
+    "needs_round2": false,
+    "allowed_roles": [
+      "employee",
+      "finance",
+      "sales",
+      "aftersale",
+      "admin"
+    ],
+    "expected_behavior": "answer",
+    "e1_eligible": true,
+    "e2_eligible": true,
+    "e4_eligible": true,
+    "e3_label": null,
+    "notes": ""
+  }
+]

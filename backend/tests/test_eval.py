@@ -7,7 +7,7 @@ from pathlib import Path
 from langchain_core.documents import Document
 
 import rag
-from eval import RAGPipelineForEval, evaluate
+from eval import RAGPipelineForEval, evaluate, evaluate_detailed
 
 
 def test_golden_set_coverage():
@@ -104,3 +104,74 @@ def test_eval_pipeline_uses_standard_hybrid_search(monkeypatch):
     assert captured == {"question": "产品问题", "user_role": "admin"}
     assert docs[0].page_content == "证据单元原文"
     assert docs[0].metadata["doc_id"] == 7
+
+
+def test_eval_pipeline_forwards_non_default_retrieval_mode(monkeypatch):
+    """E1 可通过 evaluator 显式切换通道和重排，不必复制检索逻辑。"""
+    captured: dict = {}
+
+    def fake_search(question: str, user_role: str, **kwargs):
+        captured.update(
+            {"question": question, "user_role": user_role, **kwargs}
+        )
+        return []
+
+    monkeypatch.setattr(rag, "hybrid_search_with_permission", fake_search)
+    RAGPipelineForEval(
+        retrieval_mode="vector", rerank=False, keyword_seat=False
+    ).retrieve("q")
+    assert captured == {
+        "question": "q",
+        "user_role": "admin",
+        "retrieval_mode": "vector",
+        "rerank": False,
+        "keyword_seat": False,
+    }
+
+
+def test_evaluate_detailed_returns_per_question_records():
+    """逐题 JSONL 口径与总体 Hit/MRR 使用同一份检索结果。"""
+    golden = [
+        {
+            "domain": "finance",
+            "question": "q1",
+            "answer_must_contain": ["A"],
+            "source_file": "a.md",
+        }
+    ]
+    pipeline = FakePipeline({"q1": [_doc("无关"), _doc("命中 A")]})
+    overall, _, records = evaluate_detailed(golden, pipeline)
+    assert overall["hit_rate"] == 1.0
+    assert records[0]["question_id"] == "gs-001"
+    assert records[0]["first_relevant_rank"] == 2
+    assert records[0]["reciprocal_rank"] == 0.5
+
+
+def test_evaluate_supports_gold_chunk_scoring():
+    """qa_v2.1-clean 的主判据：返回证据的 (doc_id, chunk_id) 精确命中 gold_chunks。"""
+    golden = [
+        {
+            "id": "v2-test-01",
+            "domain": "finance",
+            "question": "q1",
+            "answer_must_contain": [],
+            "source_file": "a.md",
+            "gold_files": ["a.md"],
+            "gold_chunks": [{"doc_id": 44, "chunk_id": 1}],
+        }
+    ]
+    doc_bad = Document(
+        page_content="does not matter",
+        metadata={"doc_id": 44, "chunk_id": 0, "filename": "a.md"},
+    )
+    doc_gold = Document(
+        page_content="does not matter",
+        metadata={"doc_id": 44, "chunk_id": 1, "filename": "a.md"},
+    )
+    pipeline = FakePipeline({"q1": [doc_bad, doc_gold]})
+    overall, _, records = evaluate_detailed(
+        golden, pipeline, scoring="gold_chunk"
+    )
+    assert overall == {"hit_rate": 1.0, "mrr": 0.5}
+    assert records[0]["question_id"] == "v2-test-01"
+    assert records[0]["scoring"] == "gold_chunk"

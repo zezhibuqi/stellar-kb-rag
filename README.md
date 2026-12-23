@@ -83,7 +83,7 @@ stellar-kb-rag/
 │   ├── demo_retrieve.py    # 离线检索演示脚本（权限过滤 + 重排）
 │   ├── data/               # 运行时数据（app.db/chroma，gitignored；原文档全文存于 app.db）
 │   ├── markdown_src/       # 源 Markdown（按领域分目录，gitignored）
-│   └── tests/              # 自动化测试（244 个用例）
+│   └── tests/              # 自动化测试（271 个用例）
 ├── frontend/
 │   ├── app/                # login / chat / knowledge / users / viewer / orders / settings 页面
 │   ├── components/         # LayoutWrapper / ChatBox / ConversationList / AnalysisPanel / SourceCard / ThemeProvider
@@ -236,7 +236,7 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 ## 测试与评测
 
 ```bash
-# 单元/接口/评测逻辑测试（244 个用例）
+# 单元/接口/评测逻辑测试（271 个用例）
 .\.venv\Scripts\python.exe -m pytest backend/tests -q
 
 # 本地端到端联调（需先启动后端）
@@ -253,11 +253,28 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 
 # 多模型对比评测（订单正确率/路由准确率/检索对照/流式延迟；需知识库已灌库）
 .\.venv\Scripts\python.exe backend\eval_models.py --report docs\model_comparison_report.md
+
+# E0：qa_v2.1-clean test 集上的官方 Gold Chunk 基线 + harness hybrid/vector
+.\.venv\Scripts\python.exe backend\eval.py `
+  --golden docs\experiments\datasets\qa_v2_clean_e1.json `
+  --report docs\experiments\e0\legacy_eval_report.md `
+  --out docs\experiments\e0\legacy_eval_results.jsonl `
+  --data-version "qa_v2.1-clean" `
+  --retrieval-mode hybrid --rerank on --keyword-seat on --scoring gold_chunk
+.\.venv\Scripts\python.exe backend\experiments\run_e0.py `
+  --golden docs\experiments\datasets\qa_v2_clean_e1.json `
+  --legacy-results docs\experiments\e0\legacy_eval_results.jsonl `
+  --out-dir docs\experiments\e0
+
+# E1：qa_v2.1-clean test 集上的四通道 × seat/rerank 受控矩阵
+.\.venv\Scripts\python.exe backend\experiments\run_e1.py `
+  --golden docs\experiments\datasets\qa_v2_clean_e1.json `
+  --out-dir docs\experiments\e1
 ```
 
 当前评测结果（报告均在 `docs/` 下，各自标注评测日期）：
 
-- 检索质量（现行）：Hit Rate 97.33%、MRR 0.9004（2026-10-22，`docs/eval_report.md`）。标准模式与评测统一改用混合检索，并修正 SC-100 单体能量密度 Golden Set 值（165→180 Wh/kg）；product 从 66.67% 提升到 100%，全领域均达到目标。此前同索引的纯向量口径为 Hit Rate 88.00%、MRR 0.8200；2026-08-07 存档为 88.00%、0.8322（`docs/eval_report_2026-08-07.md`，清洗前索引，仅作历史对照）。
+- 检索质量（qa_v2.1-clean test，90 条，Gold Chunk）：E0 hybrid Hit@5 92.22%、MRR@5 0.7594（官方 `eval.py` 为 92.22% / 0.7669）；E1 受控 `seat=off + rerank=on` 下 C1 93.33% / 0.7800，C4 95.56% / 0.7933（C4 vs C1 McNemar p=0.50）。旧 75 题 `docs/golden_set.json` 与 `docs/eval_report.md` 仅作 dev/regression 历史基线，不再作为 test 结论。
 - 订单结构化问答：答案正确率 95.24%、路由准确率 100%（2026-08-20，`docs/eval_orders_report.md`）。
 - 多模型对比：订单答案正确率 90.48%~100%、路由准确率 95.24%~100%、平均首 token 延迟 0.74s~14.84s（2026-08-26，`docs/model_comparison_report.md`）。
 
@@ -270,7 +287,9 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 - `项目开发文档-V2.0.md`：Stage 9~12 任务与验收标准（切片器与证据单元、会话与消息、增强模式后端与前端）
 - `CONTEXT.md`：领域词表
 - `docs/adr/`：架构决策记录（单一 Chroma Collection、增强模式、证据单元、双通道检索等）
-- `docs/golden_set.json` / `docs/eval_report.md`：Golden Set 与现行检索评测报告（2026-10-22）
+- `docs/golden_set.json` / `docs/eval_report.md`：旧 75 题 dev/regression 集与历史基线
+- `docs/experiments/datasets/manifest_clean.json`：qa_v2.1-clean test 集冻结清单
+- `docs/experiments/e0/report.md` / `docs/experiments/e1/report.md`：现行 clean test E0/E1 报告
 - `docs/eval_report_2026-08-07.md`：上一版检索评测报告存档（年报清洗前的索引，头部已加注数据/索引版本与可比性提示）
 - `docs/eval_orders_report.md` / `docs/model_comparison_report.md`：订单问答与多模型对比评测报告
 - `docs/stage8-local-e2e.md`：本地全流程联调报告
