@@ -29,6 +29,13 @@ docs/experiments/e1/
 ├── README.md
 ├── results.jsonl
 └── report.md
+
+docs/experiments/e1-recheck/
+├── README.md
+├── audit.md
+├── metadata.json
+├── results.jsonl
+└── report.md
 ```
 
 逐题 JSONL 同时记录代码提交、数据版本、模型字段、检索模式、Top-5 证据、

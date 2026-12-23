@@ -141,11 +141,26 @@ def summarize_records(
                     "gold_file_hit_rate": _rate(
                         domain_rows, "gold_file_hit", legacy="hit"
                     ),
+                    "gold_file_mrr": _rr_mean(
+                        domain_rows,
+                        "gold_file_rr",
+                        legacy="reciprocal_rank",
+                    ),
                     "answer_text_hit_rate": _rate(
                         domain_rows, "answer_text_hit", legacy="hit"
                     ),
+                    "answer_text_mrr": _rr_mean(
+                        domain_rows,
+                        "answer_text_rr",
+                        legacy="reciprocal_rank",
+                    ),
                     "answer_matched_hit_rate": _rate(
                         domain_rows, "answer_matched_hit", legacy="hit"
+                    ),
+                    "answer_matched_mrr": _rr_mean(
+                        domain_rows,
+                        "answer_matched_rr",
+                        legacy="reciprocal_rank",
                     ),
                     "candidate_answer_rate": _rate(
                         domain_rows,

@@ -264,6 +264,12 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 # E1：纯向量 / 经典 BM25 / 项目关键词 / 混合检索四通道对照
 .\.venv\Scripts\python.exe backend\experiments\run_e1.py `
   --conditions vector,bm25,keyword,hybrid --rerank on
+
+# E1 复核：统一 seat/rerank，记录原始通道、RRF 分数与三套判分
+.\.venv\Scripts\python.exe backend\experiments\run_e1_recheck.py `
+  --golden docs\golden_set.json `
+  --old-results docs\experiments\e1\results.jsonl `
+  --out-dir docs\experiments\e1-recheck
 ```
 
 当前评测结果（报告均在 `docs/` 下，各自标注评测日期）：

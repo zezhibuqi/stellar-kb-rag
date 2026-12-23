@@ -368,9 +368,51 @@ def build_e1_recheck_report(
                 f"{stats['candidate_count_lt_30']} | {stats['returned_lt_5_count']} |"
             )
 
+    controlled_setting = (
+        "seat_off_rerank_on"
+        if "seat_off_rerank_on" in settings
+        else (settings[0] if settings else None)
+    )
+    if controlled_setting:
+        domains = sorted(
+            {
+                domain
+                for condition in conditions
+                for domain in summaries.get(
+                    f"{controlled_setting}::{condition}", {}
+                ).get("per_domain", {})
+            }
+        )
+        lines += [
+            "",
+            f"## 表 R-4 分领域结果（{SETTING_LABELS[controlled_setting]}）",
+            "",
+        ]
+        for metric_key, metric_label in (
+            ("gold_file_hit_rate", "Gold File"),
+            ("answer_matched_hit_rate", "Matched Chunk"),
+            ("answer_text_hit_rate", "Evidence Text"),
+        ):
+            lines += [
+                f"### {metric_label}",
+                "",
+                "| 领域 | "
+                + " | ".join(CONDITION_LABELS[c] for c in conditions)
+                + " |",
+                "| --- | " + " | ".join("---:" for _ in conditions) + " |",
+            ]
+            for domain in domains:
+                cells = []
+                for condition in conditions:
+                    domain_stats = summaries[f"{controlled_setting}::{condition}"][
+                        "per_domain"
+                    ].get(domain, {})
+                    cells.append(_pct(domain_stats.get(metric_key)))
+                lines.append(f"| {domain} | " + " | ".join(cells) + " |")
+            lines.append("")
+
     lines += [
-        "",
-        "## 表 R-4 关键词席位实际效果",
+        "## 表 R-5 关键词席位实际效果",
         "",
         "| 设置 | 条件 | 生效题数 | 返回中含席位题数 | inserted 分布 | retained 分布 |",
         "| --- | --- | ---: | ---: | --- | --- |",
@@ -404,7 +446,7 @@ def build_e1_recheck_report(
     comparisons = _recheck_comparisons(grouped)
     lines += [
         "",
-        "## 表 R-5 配对比较（胜/负/平按二值 Hit，不再按 RR 排名）",
+        "## 表 R-6 配对比较（胜/负/平按二值 Hit，不再按 RR 排名）",
         "",
         "| 设置 | 比较 | 判分 | A Hit | B Hit | Hit Δpp | Hit 胜/负/平 | McNemar p | MRR Δ [95% CI] |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
@@ -447,7 +489,7 @@ def build_e1_recheck_report(
     )
     lines += [
         "",
-        "## 表 R-6 受控条件 `seat=off + rerank=on` 下 C4 与 C1 的逐题差异",
+        "## 表 R-7 受控条件 `seat=off + rerank=on` 下 C4 与 C1 的逐题差异",
         "",
         "| 题号 | 领域 | 问题 | C4 matched 排名 | C1 matched 排名 | 差异 |",
         "| --- | --- | --- | ---: | ---: | --- |",
@@ -462,7 +504,7 @@ def build_e1_recheck_report(
         old_summary = summarize_records(old_records)
         lines += [
             "",
-            "## 表 R-7 旧归档与修正后 `seat=on + rerank=on` 对照",
+            "## 表 R-8 旧归档与修正后 `seat=on + rerank=on` 对照",
             "",
             "| 版本 | C1 Text Hit/MRR | C4 Text Hit/MRR | 说明 |",
             "| --- | ---: | ---: | --- |",
@@ -799,15 +841,6 @@ def _binary_difference_rows(
             }
         )
     return rows
-
-
-def _seat_distribution(records: list[dict], key: str) -> str:
-    values = sorted(
-        int((row.get("seat_info") or {}).get(key) or 0)
-        for row in records
-        if not row.get("error")
-    )
-    return _distribution(values)
 
 
 def _distribution(values: list[int]) -> str:
