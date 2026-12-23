@@ -209,6 +209,7 @@ def test_all_retrieval_modes_share_evidence_pipeline(monkeypatch):
         "parent_start_line": 3,
         "parent_end_line": 5,
         "content": "| 项目 | 值 |\n|---|---|\n| 净利润 | 1688 |",
+        "matched_term": "净利润",
     }
     calls: list[str] = []
 
@@ -259,9 +260,109 @@ def test_all_retrieval_modes_share_evidence_pipeline(monkeypatch):
         assert result["retrieval"]["retrieval_mode"] == mode
         assert result["items"][0]["text"].endswith("| 净利润 | 1688 |")
         assert len(result["candidates"]) == 1
+        if mode in ("keyword", "hybrid"):
+            assert result["candidates"][0]["matched_term"] == "净利润"
 
 
 def test_retrieval_mode_rejects_unknown_value():
     """未知模式显式报错，避免实验条件被静默当成 hybrid。"""
     with pytest.raises(ValueError, match="未知检索模式"):
         agent_tools.build_knowledge_search("admin", retrieval_mode="dense")
+
+
+def test_rrf_fuse_records_score_channels_and_keyword_term():
+    """RRF 融合结果保留可观测字段，并从关键词通道补回 matched_term。"""
+    vector = [
+        agent_tools._candidate(
+            7, 0, "f.md", "finance", 10, "table", 10, 12, "向量文本",
+            source_channel="vector",
+        )
+    ]
+    keyword = [
+        agent_tools._candidate(
+            7, 0, "f.md", "finance", 10, "table", 10, 12, "关键词文本",
+            matched_term="净利润", source_channel="project_keyword",
+        )
+    ]
+    fused = agent_tools.rrf_fuse(
+        [vector, keyword],
+        top_n=30,
+        rrf_k=60,
+        channel_names=["vector", "project_keyword"],
+    )
+    assert len(fused) == 1
+    assert fused[0]["matched_term"] == "净利润"
+    assert fused[0]["source_channels"] == ["vector", "project_keyword"]
+    assert fused[0]["rrf_key"] == {"doc_id": 7, "start_line": 10}
+    assert fused[0]["rrf_score"] == pytest.approx(2 / 61)
+
+
+def test_interleave_keyword_hits_selects_two_rarest_terms():
+    """修复后按词分组，按最稀有词插入 2 个席位并标记顺序。"""
+    ranked = [
+        Document(
+            page_content=f"d{index}",
+            metadata={
+                "doc_id": index,
+                "chunk_id": 0,
+                "filename": "f.md",
+                "domain": "finance",
+                "start_line": index,
+                "parent_type": "table",
+                "parent_start_line": index,
+                "parent_end_line": index,
+            },
+        )
+        for index in range(1, 5)
+    ]
+    keyword_rows = []
+    for term, count in (("常见词", 3), ("最稀有", 1), ("次稀有", 2)):
+        for index in range(count):
+            keyword_rows.append(
+                agent_tools._candidate(
+                    10 + len(keyword_rows),
+                    0,
+                    "f.md",
+                    "finance",
+                    20 + index,
+                    "table",
+                    20 + index,
+                    21 + index,
+                    term,
+                    matched_term=term,
+                    source_channel="project_keyword",
+                )
+            )
+    ordered = agent_tools.interleave_keyword_hits(ranked, keyword_rows)
+    assert [ordered[1]["matched_term"], ordered[3]["matched_term"]] == [
+        "最稀有",
+        "次稀有",
+    ]
+    assert ordered[1]["keyword_seat_order"] == 1
+    assert ordered[3]["keyword_seat_order"] == 2
+
+
+def test_keyword_seat_switch_controls_post_rerank_interleave(monkeypatch):
+    """实验开关关闭时不调用关键词席位，并记录 effective=False。"""
+    doc_id = _seed_table()
+    keyword_index.index_document(doc_id)
+    calls = []
+    original = agent_tools.interleave_keyword_hits
+
+    def wrapped(ranked, keyword_rows):
+        calls.append(len(keyword_rows))
+        return original(ranked, keyword_rows)
+
+    monkeypatch.setattr(agent_tools, "interleave_keyword_hits", wrapped)
+    on = agent_tools.build_knowledge_search(
+        "admin", keyword_seat=True
+    )("净利润")
+    assert calls == [1]
+    assert on["retrieval"]["keyword_seat_effective"] is True
+
+    calls.clear()
+    off = agent_tools.build_knowledge_search(
+        "admin", keyword_seat=False
+    )("净利润")
+    assert calls == []
+    assert off["retrieval"]["keyword_seat_effective"] is False

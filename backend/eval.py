@@ -19,17 +19,23 @@ DEFAULT_DATA_VERSION = "项目设计文档 V2.2 / 项目开发文档 V2.0"
 class RAGPipelineForEval:
     """评测专用 RAG 管线：与标准模式共用混合检索，admin 覆盖全部领域。"""
 
-    def __init__(self, retrieval_mode: str = "hybrid", rerank: bool = True):
+    def __init__(
+        self,
+        retrieval_mode: str = "hybrid",
+        rerank: bool = True,
+        keyword_seat: bool = True,
+    ):
         """使用 admin 查询角色，等价于不做领域限制的全领域评测。
 
         retrieval_mode / rerank 仅供对照实验；默认值保持现行混合检索管线。
         """
         self.retrieval_mode = retrieval_mode
         self.rerank = rerank
+        self.keyword_seat = keyword_seat
 
     def retrieve(self, question: str) -> list[Document]:
         """调用标准模式同一检索入口，并把证据单元转成评测所需 Document。"""
-        if self.retrieval_mode == "hybrid" and self.rerank:
+        if self.retrieval_mode == "hybrid" and self.rerank and self.keyword_seat:
             items = rag.hybrid_search_with_permission(question, "admin")
         else:
             items = rag.hybrid_search_with_permission(
@@ -37,6 +43,7 @@ class RAGPipelineForEval:
                 "admin",
                 retrieval_mode=self.retrieval_mode,
                 rerank=self.rerank,
+                keyword_seat=self.keyword_seat,
             )
         return [
             Document(
@@ -231,6 +238,12 @@ def main() -> None:
         help="是否调用 Reranker（默认 on）",
     )
     parser.add_argument(
+        "--keyword-seat",
+        choices=("on", "off"),
+        default="on",
+        help="是否启用重排后的关键词席位（默认 on；rerank=off 时无效）",
+    )
+    parser.add_argument(
         "--out",
         help="可选：逐题 JSONL 结果路径",
     )
@@ -238,11 +251,13 @@ def main() -> None:
 
     golden = json.loads(Path(args.golden).read_text(encoding="utf-8"))
     rerank = args.rerank == "on"
+    keyword_seat = args.keyword_seat == "on"
     overall, domain_stats, records = evaluate_detailed(
         golden,
         RAGPipelineForEval(
             retrieval_mode=args.retrieval_mode,
             rerank=rerank,
+            keyword_seat=keyword_seat,
         ),
     )
     if args.out:

@@ -8,6 +8,8 @@ from langchain_core.documents import Document
 
 from config import Config
 
+RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
+
 
 class RerankerError(RuntimeError):
     """Reranker 调用失败（不降级，由上层返回 HTTP 500）。"""
@@ -36,7 +38,7 @@ class SiliconFlowReranker(BaseDocumentCompressor):
 
         url = Config.SILICONFLOW_BASE_URL.rstrip("/") + "/rerank"
         payload = {
-            "model": "BAAI/bge-reranker-v2-m3",
+            "model": RERANKER_MODEL,
             "query": query,
             "documents": [doc.page_content for doc in documents],
             "top_n": self.top_n,

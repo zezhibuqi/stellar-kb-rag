@@ -4,14 +4,26 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from experiments.metrics import paired_outcomes, summarize_records
+from experiments.metrics import (
+    paired_binary_outcomes,
+    paired_outcomes,
+    summarize_records,
+)
 from experiments.stats import bootstrap_mean_ci, mcnemar_test
 
 CONDITION_LABELS = {
     "vector": "C1 纯向量",
-    "bm25": "C2 经典 BM25",
+    "bm25": "C2 FTS5 trigram BM25",
     "keyword": "C3 项目关键词",
     "hybrid": "C4 混合检索",
+}
+
+SETTING_LABELS = {
+    "seat_on_rerank_on": "seat=on + rerank=on",
+    "seat_off_rerank_on": "seat=off + rerank=on",
+    "seat_off_rerank_off": "seat=off + rerank=off",
+    "rerank_on_seat_effect": "rerank=on: seat 对照",
+    "seat_off_rerank_effect": "seat=off: rerank 对照",
 }
 
 
@@ -41,7 +53,7 @@ def build_e1_report(
         f"- 分支：`{metadata['branch']}`",
         f"- 数据版本：{metadata['data_version']}",
         f"- 查询角色：`admin`",
-        f"- 模型字段：`{metadata['model_id']}`（本实验不调用 LLM）",
+        f"- LLM：未调用（配置值 `{metadata.get('configured_llm_model')}`）",
         f"- Reranker：`{metadata['reranker_model']}`",
         f"- 运行命令：`{command}`",
         "",
@@ -50,7 +62,7 @@ def build_e1_report(
         "",
         "## 表 E1-1 总体结果",
         "",
-        "| 条件 | 有效样本 | Hit@5 | MRR@5 | Recall@30 | P50 检索耗时 | P95 检索耗时 |",
+        "| 条件 | 有效样本 | Text Hit@5 | MRR@5 | Candidate Coverage | P50 检索耗时 | P95 检索耗时 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for condition in conditions:
@@ -105,7 +117,7 @@ def build_e1_report(
         "",
         "## 表 E1-4 与混合检索的逐题比较",
         "",
-        "| 对照条件 | 胜/负/平 | 仅混合命中 | 仅对照命中 | McNemar p | MRR 差 95% CI |",
+        "| 对照条件 | RR 胜/负/平 | 仅混合命中 | 仅对照命中 | McNemar p | MRR 差 95% CI |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     comparisons: dict[str, dict] = {}
@@ -124,7 +136,7 @@ def build_e1_report(
             f"| {CONDITION_LABELS.get(condition, condition)} | "
             f"{outcomes['wins']}/{outcomes['losses']}/{outcomes['ties']} | "
             f"{test['first_only']} | {test['second_only']} | "
-            f"{test['p_value']:.4f} | "
+            f"{_p_value(test['p_value'])} | "
             f"[{low:.4f}, {high:.4f}] |"
         )
 
@@ -148,7 +160,7 @@ def build_e1_report(
         outcomes = vector_comparison["outcomes"]
         lines.append(
             f"- 混合相对纯向量：Hit@5 {delta_hit:+.2f} 个百分点，"
-            f"MRR@5 {delta_mrr:+.4f}，Recall@30 {delta_recall:+.2f} 个百分点；"
+            f"MRR@5 {delta_mrr:+.4f}，候选答案覆盖率 {delta_recall:+.2f} 个百分点；"
             f"逐题胜/负/平 {outcomes['wins']}/{outcomes['losses']}/"
             f"{outcomes['ties']}，Hit 差异 McNemar p="
             f"{vector_comparison['mcnemar']['p_value']:.4f}。"
@@ -156,7 +168,7 @@ def build_e1_report(
         lines.append(
             "- 混合检索并未在该 Golden Set 上全面优于纯向量："
             "关键词通道新增了部分命中，但 RRF 融合后的 Top-30 会挤掉少量"
-            "原本由纯向量召回的候选，因此出现 Hit 略升、Recall@30 下降的组合。"
+            "原本由纯向量召回的候选，因此出现 Hit 略升、候选覆盖率下降的组合。"
         )
     if keyword_comparison is not None:
         outcomes = keyword_comparison["outcomes"]
@@ -183,8 +195,8 @@ def build_e1_report(
             f"McNemar p={test['p_value']:.3g}。"
         )
     lines += [
-        "- Hit@5 在展开后的证据单元上判定，而 Recall@30 在重排前切块候选上判定；"
-        "两者计量单位不同，因此 Hit@5 数值可以高于 Recall@30，不能按同一召回曲线解读。",
+        "- Hit@5 在展开后的证据单元上判定，而候选覆盖率在重排前融合候选上判定；"
+        "两者计量单位不同，不能按同一召回曲线解读。",
     ]
 
     difference_rows = []
@@ -223,10 +235,296 @@ def build_e1_report(
         "## 口径与限制",
         "",
         "- Hit@5、MRR@5 在返回并展开后的 5 个证据单元上计算，与现行 `eval.py` 一致。",
-        "- Recall@30 在重排前 Top-30 候选块上计算；混合条件对应 RRF 融合后的 Top-30。",
+        "- 候选覆盖率在重排前去重融合候选上计算；混合条件对应 RRF 融合结果，"
+        "数量可能小于 30。",
         "- McNemar 检验使用配对 Hit@5；MRR 差置信区间使用 1000 次配对 bootstrap。",
         "- 75 条样本较小，单项 2～3 条差异不足以单独支撑显著性结论。",
         "- 经典 BM25 使用同一 FTS5 trigram 索引；三字以下查询可能天然零命中。",
+        "",
+        "## 原始结果",
+        "",
+        f"- JSONL：`{output_path}`",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def build_e1_recheck_report(
+    records: list[dict],
+    metadata: dict,
+    *,
+    golden_path: str,
+    output_path: str | Path,
+    command: str,
+    old_records: list[dict] | None = None,
+) -> str:
+    """生成统一 seat/rerank/判分口径后的 E1 复核报告。"""
+    grouped = [
+        {
+            **record,
+            "group_key": f"{record['matrix_setting']}::{record['condition']}",
+        }
+        for record in records
+    ]
+    summaries = summarize_records(grouped, group_field="group_key")
+    settings = [
+        name
+        for name in ("seat_on_rerank_on", "seat_off_rerank_on", "seat_off_rerank_off")
+        if any(row["matrix_setting"] == name for row in grouped)
+    ]
+    conditions = ("vector", "bm25", "keyword", "hybrid")
+
+    lines = [
+        "# E1 复核报告：统一席位、重排与判分口径",
+        "",
+        "## 实验设置",
+        "",
+        f"- 题库：`{golden_path}`（75 条，5 领域 ×15）",
+        f"- 代码提交：`{metadata['code_commit']}`",
+        f"- 分支：`{metadata['branch']}`",
+        f"- 数据版本：{metadata['data_version']}",
+        f"- Embedding：`{metadata['embedding_model']}`",
+        f"- Reranker：`{metadata['reranker_model']}`",
+        f"- LLM：未调用（配置值 `{metadata['configured_llm_model']}` 仅作环境记录）",
+        f"- RRF：k={metadata['rrf_k']}，vector k={metadata['vector_top_k']}，"
+        f"keyword k={metadata['keyword_top_k']}，fusion top={metadata['fusion_top_n']}，"
+        f"rerank top={metadata['rerank_top_n']}，返回 {metadata['returned_top_k']}",
+        f"- 切块：chunk_size={metadata['chunk_size']}，overlap={metadata['chunk_overlap']}，"
+        f"证据字符上限={metadata['evidence_max_chars']}",
+        f"- 融合去重键：`{metadata['fused_dedup_key']}`；返回去重键："
+        f"`{metadata['returned_dedup_key']}`",
+        f"- 运行命令：`{command}`",
+        "",
+        "## 判分口径",
+        "",
+        "- **Gold File Hit/MRR（文档级主判据）**：源文件 `filename` 是否等于 Golden Set 的 "
+        "`source_file`。当前 Golden Set 没有 gold doc_id/chunk_id，因此只能做到文件级。",
+        "- **Evidence Text Hit/MRR（辅助）**：`answer_must_contain` 是否出现在展开后的 `text`。",
+        "- **Matched Chunk Hit/MRR（chunk 代理）**：`answer_must_contain` 是否出现在原始命中 "
+        "`matched_text`；不是官方 chunk 级金标准。",
+        "- **Candidate Answer Coverage**：答案是否出现在重排前融合候选中；不再称为 Recall@30，"
+        "因为候选是去重后的 `(doc_id, start_line)` 集，数量可能少于 30。",
+        "",
+        "## 表 R-1 Gold File（文档级主判据）",
+        "",
+        "| 设置 | 条件 | 有效/总数 | Gold File Hit@5 | Gold File MRR@5 |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for setting in settings:
+        for condition in conditions:
+            key = f"{setting}::{condition}"
+            if key not in summaries:
+                continue
+            stats = summaries[key]
+            lines.append(
+                f"| {SETTING_LABELS[setting]} | {CONDITION_LABELS[condition]} | "
+                f"{stats['valid']}/{stats['total']} | "
+                f"{_pct(stats['gold_file_hit_rate'])} | {_num(stats['gold_file_mrr'])} |"
+            )
+
+    lines += [
+        "",
+        "## 表 R-2 Matched Chunk（chunk 代理口径）",
+        "",
+        "| 设置 | 条件 | Matched Hit@5 | Matched MRR@5 | Only-expand 题数 |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for setting in settings:
+        for condition in conditions:
+            key = f"{setting}::{condition}"
+            if key not in summaries:
+                continue
+            stats = summaries[key]
+            lines.append(
+                f"| {SETTING_LABELS[setting]} | {CONDITION_LABELS[condition]} | "
+                f"{_pct(stats['answer_matched_hit_rate'])} | "
+                f"{_num(stats['answer_matched_mrr'])} | "
+                f"{stats['only_expand_count']} |"
+            )
+
+    lines += [
+        "",
+        "## 表 R-3 Evidence Text 与融合候选覆盖",
+        "",
+        "| 设置 | 条件 | Text Hit@5 | Text MRR@5 | Candidate Answer Coverage | "
+        "候选数 min/P50/max | 候选<30 | 返回<5 |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for setting in settings:
+        for condition in conditions:
+            key = f"{setting}::{condition}"
+            if key not in summaries:
+                continue
+            stats = summaries[key]
+            dist = (
+                f"{stats['candidate_count_min']}/"
+                f"{_num(stats['candidate_count_p50']).rstrip('0').rstrip('.')}/"
+                f"{stats['candidate_count_max']}"
+            )
+            lines.append(
+                f"| {SETTING_LABELS[setting]} | {CONDITION_LABELS[condition]} | "
+                f"{_pct(stats['answer_text_hit_rate'])} | "
+                f"{_num(stats['answer_text_mrr'])} | "
+                f"{_pct(stats['candidate_answer_rate'])} | {dist} | "
+                f"{stats['candidate_count_lt_30']} | {stats['returned_lt_5_count']} |"
+            )
+
+    lines += [
+        "",
+        "## 表 R-4 关键词席位实际效果",
+        "",
+        "| 设置 | 条件 | 生效题数 | 返回中含席位题数 | inserted 分布 | retained 分布 |",
+        "| --- | --- | ---: | ---: | --- | --- |",
+    ]
+    for setting in settings:
+        for condition in conditions:
+            cell_rows = [
+                row
+                for row in grouped
+                if row["matrix_setting"] == setting and row["condition"] == condition
+            ]
+            if not cell_rows:
+                continue
+            inserted = sorted(
+                int((row.get("seat_info") or {}).get("inserted_count") or 0)
+                for row in cell_rows
+                if not row.get("error")
+            )
+            retained = sorted(
+                int((row.get("seat_info") or {}).get("retained_count") or 0)
+                for row in cell_rows
+                if not row.get("error")
+            )
+            lines.append(
+                f"| {SETTING_LABELS[setting]} | {CONDITION_LABELS[condition]} | "
+                f"{sum(1 for row in cell_rows if row.get('keyword_seat_effective'))} | "
+                f"{sum(1 for row in cell_rows if row.get('seat_present'))} | "
+                f"{_distribution(inserted)} | {_distribution(retained)} |"
+            )
+
+    comparisons = _recheck_comparisons(grouped)
+    lines += [
+        "",
+        "## 表 R-5 配对比较（胜/负/平按二值 Hit，不再按 RR 排名）",
+        "",
+        "| 设置 | 比较 | 判分 | A Hit | B Hit | Hit Δpp | Hit 胜/负/平 | McNemar p | MRR Δ [95% CI] |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for comparison in comparisons:
+        if comparison["rr_supported"]:
+            mrr_text = (
+                f"{comparison['mrr_delta']:+.4f} "
+                f"[{comparison['ci_low']:+.4f}, {comparison['ci_high']:+.4f}]"
+            )
+        else:
+            mrr_text = "—"
+        lines.append(
+            f"| {SETTING_LABELS.get(comparison['setting'], comparison['setting'])} | "
+            f"{comparison['comparison']} | {comparison['metric_label']} | "
+            f"{_pct(comparison['a_rate'])} | {_pct(comparison['b_rate'])} | "
+            f"{comparison['hit_delta_pp']:+.2f} | "
+            f"{comparison['wins']}/{comparison['losses']}/{comparison['ties']} | "
+            f"{_p_value(comparison['p_value'])} | "
+            f"{mrr_text} |"
+        )
+
+    diff_rows = _binary_difference_rows(
+        [
+            row
+            for row in grouped
+            if row["matrix_setting"] == "seat_off_rerank_on"
+            and row["condition"] == "hybrid"
+        ],
+        [
+            row
+            for row in grouped
+            if row["matrix_setting"] == "seat_off_rerank_on"
+            and row["condition"] == "vector"
+        ],
+        hit_key="answer_matched_hit",
+        rank_key="answer_matched_rank",
+        a_label="C4",
+        b_label="C1",
+    )
+    lines += [
+        "",
+        "## 表 R-6 受控条件 `seat=off + rerank=on` 下 C4 与 C1 的逐题差异",
+        "",
+        "| 题号 | 领域 | 问题 | C4 matched 排名 | C1 matched 排名 | 差异 |",
+        "| --- | --- | --- | ---: | ---: | --- |",
+    ]
+    for row in diff_rows:
+        lines.append(
+            f"| {row['question_id']} | {row['domain']} | {row['question']} | "
+            f"{_rank(row['a_rank'])} | {_rank(row['b_rank'])} | {row['direction']} |"
+        )
+
+    if old_records:
+        old_summary = summarize_records(old_records)
+        lines += [
+            "",
+            "## 表 R-7 旧归档与修正后 `seat=on + rerank=on` 对照",
+            "",
+            "| 版本 | C1 Text Hit/MRR | C4 Text Hit/MRR | 说明 |",
+            "| --- | ---: | ---: | --- |",
+            f"| 旧归档 `a6f6a79` | {_pct(old_summary['vector']['hit_rate'])} / "
+            f"{_num(old_summary['vector']['mrr'])} | "
+            f"{_pct(old_summary['hybrid']['hit_rate'])} / "
+            f"{_num(old_summary['hybrid']['mrr'])} | "
+            "旧代码 `matched_term` 丢失，实际仅插入 1 个席位 |",
+        ]
+        fixed_key = "seat_on_rerank_on::hybrid"
+        fixed_vector_key = "seat_on_rerank_on::vector"
+        if fixed_key in summaries and fixed_vector_key in summaries:
+            lines.append(
+                f"| 本次修正后 | {_pct(summaries[fixed_vector_key]['answer_text_hit_rate'])} / "
+                f"{_num(summaries[fixed_vector_key]['answer_text_mrr'])} | "
+                f"{_pct(summaries[fixed_key]['answer_text_hit_rate'])} / "
+                f"{_num(summaries[fixed_key]['answer_text_mrr'])} | "
+                "保留 `matched_term`，按配置最多插入 2 个不同词的关键词席位 |"
+            )
+
+    lines += [
+        "",
+        "## 修正后的结论",
+        "",
+    ]
+    controlled = [
+        item
+        for item in comparisons
+        if item["setting"] == "seat_off_rerank_on"
+        and item["comparison"] == "C4 vs C1"
+    ]
+    for item in controlled:
+        if item["metric_key"] == "answer_in_fused_candidates":
+            continue
+        significance = (
+            "差异不显著" if item["p_value"] >= 0.05 else "差异达到 0.05 显著水平"
+        )
+        lines.append(
+            f"- `{item['metric_label']}`：C4 {_pct(item['a_rate'])} vs C1 "
+            f"{_pct(item['b_rate'])}，差 {item['hit_delta_pp']:+.2f} 个百分点；"
+            f"McNemar p={_p_value(item['p_value'])}，{significance}；"
+            f"C4−C1 MRR 差 {item['mrr_delta']:+.4f}，95% CI "
+            f"[{item['ci_low']:+.4f}, {item['ci_high']:+.4f}]。"
+        )
+    candidate_comp = next(
+        (
+            item
+            for item in controlled
+            if item["metric_key"] == "answer_in_fused_candidates"
+        ),
+        None,
+    )
+    if candidate_comp:
+        lines.append(
+            f"- 融合候选答案覆盖率：C4 {_pct(candidate_comp['a_rate'])} vs C1 "
+            f"{_pct(candidate_comp['b_rate'])}，差 "
+            f"{candidate_comp['hit_delta_pp']:+.2f} 个百分点。该指标是去重后的融合"
+            "候选覆盖，不是严格的 chunk 级 Recall@30。"
+        )
+    lines += [
+        "- 以上 p 值与置信区间基于 75 条配对样本；小样本下应结合逐题差异和效应量解释。",
+        "- 延迟为单轮诊断记录，本报告不据此下性能结论。",
         "",
         "## 原始结果",
         "",
@@ -314,6 +612,221 @@ def write_report(path: str | Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def _recheck_comparisons(records: list[dict]) -> list[dict]:
+    """生成受控比较矩阵：C4 vs C1/C2/C3、seat 对照与 rerank 对照。"""
+    by_cell: dict[tuple[str, str], list[dict]] = {}
+    for row in records:
+        by_cell.setdefault(
+            (row["matrix_setting"], row["condition"]), []
+        ).append(row)
+
+    definitions = [
+        (
+            "gold_file_hit",
+            "Gold File",
+            "gold_file_rr",
+        ),
+        (
+            "answer_matched_hit",
+            "Matched Chunk",
+            "answer_matched_rr",
+        ),
+        (
+            "answer_text_hit",
+            "Evidence Text",
+            "answer_text_rr",
+        ),
+        (
+            "answer_in_fused_candidates",
+            "Candidate Coverage",
+            None,
+        ),
+    ]
+    comparisons: list[dict] = []
+
+    def add(
+        setting: str,
+        label: str,
+        records_a: list[dict],
+        records_b: list[dict],
+        metric_key: str,
+        metric_label: str,
+        rr_key: str | None,
+    ) -> None:
+        if not records_a or not records_b:
+            return
+        comparisons.append(
+            _binary_comparison(
+                setting,
+                label,
+                records_a,
+                records_b,
+                hit_key=metric_key,
+                rr_key=rr_key,
+                metric_key=metric_key,
+                metric_label=metric_label,
+            )
+        )
+
+    for setting in ("seat_on_rerank_on", "seat_off_rerank_on", "seat_off_rerank_off"):
+        hybrid = by_cell.get((setting, "hybrid"), [])
+        for peer, label in (
+            ("vector", "C4 vs C1"),
+            ("bm25", "C4 vs C2"),
+            ("keyword", "C4 vs C3"),
+        ):
+            if setting != "seat_off_rerank_on" and peer != "vector":
+                continue
+            peer_records = by_cell.get((setting, peer), [])
+            for metric_key, metric_label, rr_key in definitions:
+                add(
+                    setting,
+                    label,
+                    hybrid,
+                    peer_records,
+                    metric_key,
+                    metric_label,
+                    rr_key,
+                )
+
+    # 席位效果：固定 rerank=on，仅切换 seat。
+    for condition, label in (
+        ("hybrid", "C4 seat=on vs seat=off"),
+        ("keyword", "C3 seat=on vs seat=off"),
+    ):
+        for metric_key, metric_label, rr_key in definitions[:3]:
+            add(
+                "rerank_on_seat_effect",
+                label,
+                by_cell.get(("seat_on_rerank_on", condition), []),
+                by_cell.get(("seat_off_rerank_on", condition), []),
+                metric_key,
+                metric_label,
+                rr_key,
+            )
+
+    # 重排效果：固定 seat=off，仅切换 rerank。
+    for metric_key, metric_label, rr_key in definitions:
+        add(
+            "seat_off_rerank_effect",
+            "C4 rerank=on vs off",
+            by_cell.get(("seat_off_rerank_on", "hybrid"), []),
+            by_cell.get(("seat_off_rerank_off", "hybrid"), []),
+            metric_key,
+            metric_label,
+            rr_key,
+        )
+    return comparisons
+
+
+def _binary_comparison(
+    setting: str,
+    comparison: str,
+    records_a: list[dict],
+    records_b: list[dict],
+    *,
+    hit_key: str,
+    rr_key: str | None,
+    metric_key: str,
+    metric_label: str,
+) -> dict:
+    """按二值 Hit 计算胜负/平、McNemar 与 MRR 配对 bootstrap。"""
+    outcomes = paired_binary_outcomes(
+        records_a,
+        records_b,
+        hit_key=hit_key,
+        rr_key=rr_key or "answer_text_rr",
+    )
+    a_rate = _mean_bool(records_a, hit_key)
+    b_rate = _mean_bool(records_b, hit_key)
+    test = mcnemar_test(outcomes["hit_pairs"])
+    if rr_key:
+        ci_low, ci_high = bootstrap_mean_ci(outcomes["rr_diff"])
+    else:
+        ci_low, ci_high = 0.0, 0.0
+    if rr_key:
+        mrr_a = sum(float(row.get(rr_key) or 0.0) for row in records_a) / len(records_a)
+        mrr_b = sum(float(row.get(rr_key) or 0.0) for row in records_b) / len(records_b)
+        mrr_delta = mrr_a - mrr_b
+    else:
+        mrr_delta = 0.0
+    return {
+        "setting": setting,
+        "comparison": comparison,
+        "metric_key": metric_key,
+        "metric_label": metric_label,
+        "a_rate": a_rate,
+        "b_rate": b_rate,
+        "hit_delta_pp": (a_rate - b_rate) * 100,
+        "wins": outcomes["wins"],
+        "losses": outcomes["losses"],
+        "ties": outcomes["ties"],
+        "p_value": test["p_value"],
+        "mrr_delta": mrr_delta,
+        "ci_low": ci_low or 0.0,
+        "ci_high": ci_high or 0.0,
+        "rr_supported": rr_key is not None,
+    }
+
+
+def _binary_difference_rows(
+    records_a: list[dict],
+    records_b: list[dict],
+    *,
+    hit_key: str,
+    rank_key: str,
+    a_label: str,
+    b_label: str,
+) -> list[dict]:
+    by_a = {row["question_id"]: row for row in records_a}
+    by_b = {row["question_id"]: row for row in records_b}
+    rows = []
+    for question_id in sorted(set(by_a) & set(by_b)):
+        row_a = by_a[question_id]
+        row_b = by_b[question_id]
+        hit_a = bool(row_a.get(hit_key))
+        hit_b = bool(row_b.get(hit_key))
+        if hit_a == hit_b:
+            continue
+        rows.append(
+            {
+                "question_id": question_id,
+                "domain": row_a.get("domain"),
+                "question": row_a.get("question"),
+                "a_rank": row_a.get(rank_key),
+                "b_rank": row_b.get(rank_key),
+                "direction": f"{a_label} 命中" if hit_a else f"{b_label} 命中",
+            }
+        )
+    return rows
+
+
+def _seat_distribution(records: list[dict], key: str) -> str:
+    values = sorted(
+        int((row.get("seat_info") or {}).get(key) or 0)
+        for row in records
+        if not row.get("error")
+    )
+    return _distribution(values)
+
+
+def _distribution(values: list[int]) -> str:
+    if not values:
+        return "—"
+    counts: dict[int, int] = {}
+    for value in values:
+        counts[value] = counts.get(value, 0) + 1
+    return ", ".join(
+        f"{value}×{count}" for value, count in sorted(counts.items())
+    )
+
+
+def _mean_bool(records: list[dict], key: str) -> float:
+    if not records:
+        return 0.0
+    return sum(1 for row in records if row.get(key)) / len(records)
+
+
 def _comparison_stats(records_a: list[dict], records_b: list[dict]) -> dict:
     outcomes = paired_outcomes(records_a, records_b)
     test = mcnemar_test(outcomes["hit_pairs"])
@@ -366,3 +879,9 @@ def _ms(value) -> str:
 
 def _rank(value) -> str:
     return "未命中" if value is None else str(value)
+
+
+def _p_value(value: float) -> str:
+    if value < 1e-4:
+        return f"{value:.3e}"
+    return f"{value:.6f}"

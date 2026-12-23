@@ -2,12 +2,15 @@
 
 import math
 
+import experiments.runner as runner
 from experiments.metrics import (
     first_relevant_rank,
+    paired_binary_outcomes,
     paired_outcomes,
     percentile,
     summarize_records,
 )
+from experiments.report import build_e1_recheck_report
 from experiments.stats import bootstrap_mean_ci, mcnemar_test
 
 
@@ -78,3 +81,262 @@ def test_bootstrap_mean_ci_is_deterministic_and_bounded():
     second = bootstrap_mean_ci([0.0, 0.5, 1.0], iterations=200)
     assert first == second
     assert 0.0 <= first[0] <= first[1] <= 1.0
+
+
+def _explicit_record(
+    setting,
+    condition,
+    qid,
+    *,
+    gold=False,
+    text=False,
+    matched=False,
+    candidate=False,
+    domain="finance",
+):
+    rr = 1.0 if matched else 0.0
+    return {
+        "matrix_setting": setting,
+        "group_key": f"{setting}::{condition}",
+        "condition": condition,
+        "question_id": qid,
+        "domain": domain,
+        "question": f"q-{qid}",
+        "gold_file_hit": gold,
+        "gold_file_rr": 1.0 if gold else 0.0,
+        "answer_text_hit": text,
+        "answer_text_rr": 1.0 if text else 0.0,
+        "answer_matched_hit": matched,
+        "answer_matched_rr": rr,
+        "only_expand": text and not matched,
+        "answer_in_fused_candidates": candidate,
+        "fused_candidate_count": 30,
+        "returned_count": 5,
+        "seat_present": False,
+        "keyword_seat_effective": False,
+        "seat_info": {"inserted_count": 0, "retained_count": 0},
+        "timings": {"retrieval_ms": 10.0},
+        "error": None,
+    }
+
+
+def test_summarize_explicit_period_and_binary_hit_outcomes():
+    records = [
+        _explicit_record(
+            "seat_off_rerank_on", "hybrid", "1",
+            gold=True, text=True, matched=False, candidate=False,
+        ),
+        _explicit_record(
+            "seat_off_rerank_on", "hybrid", "2",
+            gold=True, text=True, matched=True, candidate=True,
+            domain="product",
+        ),
+    ]
+    summary = summarize_records(records, group_field="group_key")
+    stats = summary["seat_off_rerank_on::hybrid"]
+    assert stats["gold_file_hit_rate"] == 1.0
+    assert stats["answer_text_hit_rate"] == 1.0
+    assert stats["answer_matched_hit_rate"] == 0.5
+    assert stats["only_expand_count"] == 1
+    assert stats["candidate_answer_rate"] == 0.5
+    assert stats["candidate_count_lt_30"] == 0
+
+    a = [
+        _explicit_record("s", "hybrid", "1", matched=True),
+        _explicit_record("s", "hybrid", "2", matched=False),
+        _explicit_record("s", "hybrid", "3", matched=True),
+    ]
+    b = [
+        _explicit_record("s", "vector", "1", matched=False),
+        _explicit_record("s", "vector", "2", matched=True),
+        _explicit_record("s", "vector", "3", matched=True),
+    ]
+    outcomes = paired_binary_outcomes(a, b)
+    assert (outcomes["wins"], outcomes["losses"], outcomes["ties"]) == (1, 1, 1)
+
+
+def test_stratified_limit_covers_all_domains_and_keeps_original_ids():
+    golden = []
+    for domain in ("a", "b", "c", "d", "e"):
+        for index in range(3):
+            golden.append({"domain": domain, "question": f"{domain}-{index}"})
+    sampled = runner.stratified_limit(golden, 10)
+    assert len(sampled) == 10
+    assert {item["domain"] for item in sampled} == {"a", "b", "c", "d", "e"}
+    assert len({item["_experiment_id"] for item in sampled}) == 10
+    assert sampled[0]["_experiment_id"] == "gs-001"
+    assert sampled[1]["domain"] == "b"
+
+
+def test_runner_records_explicit_scoring_and_raw_channels(monkeypatch):
+    """source_file 是主判据，text/matched/candidate 分别记录且可区分 only-expand。"""
+    result = {
+        "items": [
+            {
+                "doc_id": 1,
+                "chunk_id": 0,
+                "filename": "a.md",
+                "domain": "finance",
+                "start_line": 1,
+                "parent_start_line": 1,
+                "parent_end_line": 2,
+                "matched_text": "没有答案",
+                "text": "展开后包含 A",
+                "matched_term": "A",
+                "source_channels": ["vector"],
+                "rrf_score": 0.02,
+                "keyword_seat": False,
+            }
+        ],
+        "candidates": [
+            {
+                "doc_id": 1,
+                "chunk_id": 0,
+                "filename": "a.md",
+                "domain": "finance",
+                "start_line": 1,
+                "matched_text": "没有答案",
+                "source_channels": ["vector"],
+                "rrf_score": 0.02,
+                "rrf_key": {"doc_id": 1, "start_line": 1},
+            }
+        ],
+        "raw_channels": {
+            "vector": [
+                {
+                    "doc_id": 1,
+                    "chunk_id": 0,
+                    "filename": "a.md",
+                    "domain": "finance",
+                    "start_line": 1,
+                    "matched_text": "没有答案",
+                    "channel_rank": 1,
+                }
+            ]
+        },
+        "seat_info": {"inserted_count": 0, "retained_count": 0},
+        "retrieval": {
+            "keyword_seat_effective": False,
+            "vector_hits": 1,
+            "keyword_hits": 0,
+            "fused": 1,
+        },
+    }
+    monkeypatch.setattr(
+        runner.rag,
+        "hybrid_retrieve_with_permission",
+        lambda *args, **kwargs: result,
+    )
+    metadata = {
+        "model_id": None,
+        "llm_called": False,
+        "configured_llm_model": "deepseek-flash",
+        "embedding_model": "BAAI/bge-m3",
+        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "temperature": None,
+        "code_commit": "abc",
+        "data_version": "v",
+    }
+    records = runner.run_condition(
+        [
+            {
+                "domain": "finance",
+                "question": "问题",
+                "answer_must_contain": ["A"],
+                "source_file": "a.md",
+            }
+        ],
+        experiment="T",
+        condition="vector",
+        metadata=metadata,
+        progress_every=0,
+    )
+    record = records[0]
+    assert record["gold_file_hit"] is True
+    assert record["answer_text_hit"] is True
+    assert record["answer_matched_hit"] is False
+    assert record["only_expand"] is True
+    assert record["answer_in_fused_candidates"] is False
+    assert record["candidate_counts"]["raw_vector"] == 1
+    assert record["raw_channels"]["vector"][0]["gold_file_match"] is True
+    assert record["llm_called"] is False
+
+
+def test_runner_error_record_is_returned_not_lost(monkeypatch):
+    def boom(*args, **kwargs):
+        raise RuntimeError("network down")
+
+    monkeypatch.setattr(runner.rag, "hybrid_retrieve_with_permission", boom)
+    metadata = {
+        "model_id": None,
+        "llm_called": False,
+        "configured_llm_model": "deepseek-flash",
+        "embedding_model": "BAAI/bge-m3",
+        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "temperature": None,
+        "code_commit": "abc",
+        "data_version": "v",
+    }
+    records = runner.run_condition(
+        [
+            {
+                "domain": "finance",
+                "question": "问题",
+                "answer_must_contain": ["A"],
+                "source_file": "a.md",
+            }
+        ],
+        experiment="T",
+        condition="vector",
+        metadata=metadata,
+        progress_every=0,
+    )
+    assert len(records) == 1
+    assert "network down" in records[0]["error"]
+
+
+def test_e1_recheck_report_builds_with_explicit_metrics():
+    records = []
+    for setting in ("seat_on_rerank_on", "seat_off_rerank_on", "seat_off_rerank_off"):
+        for condition in ("vector", "bm25", "keyword", "hybrid"):
+            records.append(
+                _explicit_record(
+                    setting,
+                    condition,
+                    f"{setting}-{condition}",
+                    gold=True,
+                    text=True,
+                    matched=condition != "bm25",
+                    candidate=condition != "bm25",
+                )
+            )
+    metadata = {
+        "code_commit": "abc",
+        "branch": "exp/harness",
+        "data_version": "22 docs / 865 chunks",
+        "embedding_model": "BAAI/bge-m3",
+        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "configured_llm_model": "deepseek-flash",
+        "rrf_k": 60,
+        "vector_top_k": 30,
+        "keyword_top_k": 80,
+        "fusion_top_n": 30,
+        "rerank_top_n": 12,
+        "returned_top_k": 5,
+        "chunk_size": 1024,
+        "chunk_overlap": 50,
+        "evidence_max_chars": 3000,
+        "fused_dedup_key": ["doc_id", "start_line"],
+        "returned_dedup_key": ["doc_id", "parent_start_line"],
+    }
+    report = build_e1_recheck_report(
+        records,
+        metadata,
+        golden_path="docs/golden_set.json",
+        output_path="results.jsonl",
+        command="cmd",
+    )
+    assert "Gold File Hit@5" in report
+    assert "Matched Chunk" in report
+    assert "McNemar p" in report
+    assert "seat=off + rerank=on" in report

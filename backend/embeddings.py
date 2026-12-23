@@ -14,6 +14,7 @@ MAX_INPUT_CHARS = 8192  # bge-m3 最大输入 8192 token，按字符数粗略截
 BATCH_SIZE = 32
 RETRY_TIMES = 3
 RETRY_BACKOFF_SECONDS = 1.0
+EMBEDDING_MODEL = "BAAI/bge-m3"
 
 
 class SiliconFlowEmbeddings(Embeddings):
@@ -46,7 +47,7 @@ def _embed_batch(texts: list[str]) -> list[list[float]]:
     返回结果按 API 的 index 字段排序，保证与入参顺序一致（否则向量会错配到文本上）。
     """
     url = Config.SILICONFLOW_BASE_URL.rstrip("/") + "/embeddings"
-    payload = {"model": "BAAI/bge-m3", "input": texts}
+    payload = {"model": EMBEDDING_MODEL, "input": texts}
     headers = {"Authorization": f"Bearer {Config.SILICONFLOW_API_KEY}"}
 
     last_exc: Exception | None = None

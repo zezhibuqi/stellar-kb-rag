@@ -21,7 +21,9 @@ import llm  # noqa: E402
 import models  # noqa: E402
 import rag  # noqa: E402
 from config import Config  # noqa: E402
+from embeddings import EMBEDDING_MODEL  # noqa: E402
 from experiments.metrics import contains_any, first_relevant_rank, summarize_records  # noqa: E402
+from reranker import RERANKER_MODEL  # noqa: E402
 
 CHANNELS = {
     "vector": "vector",
@@ -71,6 +73,29 @@ def file_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def stratified_limit(golden_set: list[dict], limit: int | None) -> list[dict]:
+    """按领域轮转抽样，避免 `[:limit]` 在按领域排序的题库上只取到第一个领域。"""
+    indexed = []
+    for original_index, item in enumerate(golden_set, start=1):
+        enriched = dict(item)
+        enriched["_experiment_id"] = item.get("id") or f"gs-{original_index:03d}"
+        indexed.append(enriched)
+    if not limit or limit >= len(indexed):
+        return indexed
+    groups: dict[str, list[dict]] = {}
+    for item in indexed:
+        groups.setdefault(item.get("domain", "unknown"), []).append(item)
+    queues = [list(items) for items in groups.values()]
+    sampled: list[dict] = []
+    while len(sampled) < limit and any(queues):
+        for queue in queues:
+            if len(sampled) >= limit:
+                break
+            if queue:
+                sampled.append(queue.pop(0))
+    return sampled
+
+
 def collect_metadata() -> dict:
     """记录可复现性所需的环境、索引与模型信息。"""
     conn = models.get_connection()
@@ -101,10 +126,30 @@ def collect_metadata() -> dict:
         ).stdout.strip(),
         "python": platform.python_version(),
         "platform": platform.platform(),
-        "model_id": provider.id,
-        "model": provider.model,
-        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "llm_called": False,
+        "configured_llm_model": provider.id,
+        "model_id": None,
+        "model": None,
+        "embedding_model": EMBEDDING_MODEL,
+        "reranker_model": RERANKER_MODEL,
         "temperature": None,
+        "rrf_k": Config.AGENT_RRF_K,
+        "vector_top_k": Config.AGENT_RETRIEVE_K,
+        "keyword_top_k": Config.AGENT_KEYWORD_TOP_K,
+        "fusion_top_n": Config.AGENT_FUSION_TOP_N,
+        "rerank_top_n": Config.AGENT_RERANK_TOP_N,
+        "returned_top_k": Config.AGENT_SEARCH_CANDIDATES,
+        "keyword_reserved": Config.AGENT_KEYWORD_RESERVED,
+        "chunk_size": Config.MAX_CHUNK_SIZE,
+        "chunk_overlap": Config.MAX_CHUNK_OVERLAP,
+        "evidence_max_chars": Config.AGENT_EVIDENCE_MAX_CHARS,
+        "fused_dedup_key": ["doc_id", "start_line"],
+        "returned_dedup_key": [
+            "doc_id",
+            "parent_start_line",
+            "parent_end_line",
+            "chunk_id_if_oversized",
+        ],
         "documents": documents,
         "chunks": chunks,
         "chroma_collection": chroma_store.COLLECTION_NAME,
@@ -125,16 +170,22 @@ def run_condition(
     experiment: str,
     condition: str,
     rerank: bool = True,
+    keyword_seat: bool = True,
     limit: int | None = None,
     metadata: dict | None = None,
     progress_every: int = 5,
+    stop_on_error: bool = True,
 ) -> list[dict]:
-    """顺序运行一个检索条件；逐题记录 Top-5、Top-30 候选与耗时。"""
+    """顺序运行一个检索条件；逐题记录显式判分、通道原始行与席位归因。
+
+    单题异常会写入 error 字段并在 stop_on_error=True 时停止当前条件；已经完成的
+    记录仍会返回给调用方落盘，不再在 append 后抛异常丢失。
+    """
     metadata = metadata or collect_metadata()
-    rows = golden_set[:limit] if limit else golden_set
+    rows = stratified_limit(golden_set, limit)
     records: list[dict] = []
     for index, item in enumerate(rows, start=1):
-        question_id = item.get("id") or f"gs-{index:03d}"
+        question_id = item.get("_experiment_id") or item.get("id") or f"gs-{index:03d}"
         started = time.perf_counter()
         error = None
         result: dict = {}
@@ -144,6 +195,7 @@ def run_condition(
                 "admin",
                 retrieval_mode=condition,
                 rerank=rerank,
+                keyword_seat=keyword_seat,
                 include_candidates=True,
             )
         except Exception as exc:  # noqa: BLE001 - 原始结果需保留错误
@@ -152,17 +204,64 @@ def run_condition(
 
         returned = result.get("items") or []
         candidates = result.get("candidates") or []
-        rank = first_relevant_rank(
+        raw_channels = result.get("raw_channels") or {}
+        seat_info = result.get("seat_info") or {}
+        needles = item["answer_must_contain"]
+        source_file = item.get("source_file")
+
+        gold_rank = _rank_by_source_file(returned, source_file)
+        text_rank = first_relevant_rank(
             returned,
-            item["answer_must_contain"],
+            needles,
             prefer_matched_text=False,
         )
-        recall_hit = first_relevant_rank(
-            candidates,
-            item["answer_must_contain"],
+        matched_rank = first_relevant_rank(
+            returned,
+            needles,
             prefer_matched_text=True,
-        ) is not None
+        )
+        candidate_answer_rank = first_relevant_rank(
+            candidates,
+            needles,
+            prefer_matched_text=True,
+        )
+        candidate_gold_rank = _rank_by_source_file(candidates, source_file)
         retrieval = result.get("retrieval") or {}
+        compact_candidates = [
+            _compact_candidate(
+                candidate,
+                rank,
+                needles=needles,
+                source_file=source_file,
+            )
+            for rank, candidate in enumerate(candidates, start=1)
+        ]
+        compact_raw_channels = {
+            name: [
+                _compact_candidate(
+                    row,
+                    rank,
+                    needles=needles,
+                    source_file=source_file,
+                )
+                for rank, row in enumerate(rows_in_channel, start=1)
+            ]
+            for name, rows_in_channel in raw_channels.items()
+        }
+        candidate_counts = {
+            **retrieval,
+            "raw_vector": len(raw_channels.get("vector") or []),
+            "raw_keyword": len(
+                raw_channels.get("project_keyword")
+                or raw_channels.get("classic_bm25")
+                or []
+            ),
+            "fused_unique": len(candidates),
+            "returned": len(returned),
+        }
+        seat_present = any(bool(row.get("keyword_seat")) for row in returned)
+        answer_text_hit = text_rank is not None
+        answer_matched_hit = matched_rank is not None
 
         records.append(
             {
@@ -175,16 +274,43 @@ def run_condition(
                 "source_file": item.get("source_file"),
                 "retrieval_mode": condition,
                 "rerank": rerank,
+                "keyword_seat": keyword_seat,
+                "keyword_seat_effective": retrieval.get(
+                    "keyword_seat_effective", False
+                ),
+                "seat_info": seat_info,
+                "seat_present": seat_present,
                 "returned": [_serialize_item(row) for row in returned],
-                "candidates": [_serialize_item(row) for row in candidates],
-                "hit": rank is not None,
-                "first_relevant_rank": rank,
-                "reciprocal_rank": (1 / rank) if rank else 0.0,
-                "recall_at_30": recall_hit,
-                "candidate_counts": retrieval,
+                "candidates": compact_candidates,
+                "raw_channels": compact_raw_channels,
+                "candidate_counts": candidate_counts,
+                "fused_candidate_count": len(candidates),
+                "returned_count": len(returned),
+                "gold_file_hit": gold_rank is not None,
+                "gold_file_rank": gold_rank,
+                "gold_file_rr": _reciprocal(gold_rank),
+                "answer_text_hit": answer_text_hit,
+                "answer_text_rank": text_rank,
+                "answer_text_rr": _reciprocal(text_rank),
+                "answer_matched_hit": answer_matched_hit,
+                "answer_matched_rank": matched_rank,
+                "answer_matched_rr": _reciprocal(matched_rank),
+                "only_expand": answer_text_hit and not answer_matched_hit,
+                "answer_in_fused_candidates": candidate_answer_rank is not None,
+                "candidate_answer_rank": candidate_answer_rank,
+                "gold_file_in_fused_candidates": candidate_gold_rank is not None,
+                "candidate_gold_file_rank": candidate_gold_rank,
+                "dedup_keys": {
+                    "fused": "rrf:(doc_id,start_line)",
+                    "returned": "evidence_unit_key",
+                },
                 "timings": {"retrieval_ms": elapsed_ms},
                 "usage": {},
                 "model": metadata["model_id"],
+                "llm_called": metadata["llm_called"],
+                "configured_llm_model": metadata["configured_llm_model"],
+                "embedding_model": metadata["embedding_model"],
+                "reranker_model": metadata["reranker_model"],
                 "temperature": metadata["temperature"],
                 "code_commit": metadata["code_commit"],
                 "data_version": metadata["data_version"],
@@ -195,14 +321,13 @@ def run_condition(
         if progress_every and (index % progress_every == 0 or index == len(rows)):
             print(
                 f"[{experiment}] {condition}: {index}/{len(rows)} "
-                f"hit={sum(1 for row in records if row['hit'])} "
+                f"text_hit={sum(1 for row in records if row.get('answer_text_hit'))} "
+                f"matched_hit={sum(1 for row in records if row.get('answer_matched_hit'))} "
                 f"error={sum(1 for row in records if row['error'])}",
                 flush=True,
             )
-        if error:
-            raise RuntimeError(
-                f"{experiment}/{condition} 在 {question_id} 失败：{error}"
-            )
+        if error and stop_on_error:
+            break
     return records
 
 
@@ -237,4 +362,60 @@ def _serialize_item(item: dict) -> dict:
         "parent_end_line": item.get("parent_end_line"),
         "matched_text": item.get("matched_text") or item.get("text") or "",
         "text": item.get("text") or item.get("matched_text") or "",
+        "matched_term": item.get("matched_term", ""),
+        "source_channel": item.get("source_channel", ""),
+        "source_channels": item.get("source_channels", []),
+        "channel_rank": item.get("channel_rank"),
+        "rrf_score": item.get("rrf_score"),
+        "rrf_key": item.get("rrf_key"),
+        "keyword_seat": bool(item.get("keyword_seat")),
+        "keyword_seat_order": item.get("keyword_seat_order"),
     }
+
+
+def _compact_candidate(
+    item: dict,
+    rank: int,
+    *,
+    needles: list[str],
+    source_file: str | None,
+) -> dict:
+    """候选的审计快照：保留排序/通道/席位信息与命中布尔值，不重复存全文。"""
+    matched_text = item.get("matched_text") or item.get("text") or ""
+    return {
+        "rank": rank,
+        "doc_id": item.get("doc_id"),
+        "chunk_id": item.get("chunk_id"),
+        "filename": item.get("filename"),
+        "domain": item.get("domain"),
+        "chunk_type": item.get("chunk_type"),
+        "start_line": item.get("start_line"),
+        "parent_type": item.get("parent_type"),
+        "parent_start_line": item.get("parent_start_line"),
+        "parent_end_line": item.get("parent_end_line"),
+        "matched_term": item.get("matched_term", ""),
+        "source_channel": item.get("source_channel", ""),
+        "source_channels": item.get("source_channels", []),
+        "channel_rank": item.get("channel_rank"),
+        "rrf_score": item.get("rrf_score"),
+        "rrf_key": item.get("rrf_key"),
+        "keyword_seat": bool(item.get("keyword_seat")),
+        "answer_contains": contains_any(matched_text, needles),
+        "gold_file_match": bool(
+            source_file and item.get("filename") == source_file
+        ),
+        "matched_text_preview": matched_text[:200],
+    }
+
+
+def _rank_by_source_file(items: list[dict], source_file: str | None) -> int | None:
+    if not source_file:
+        return None
+    for rank, item in enumerate(items, start=1):
+        if item.get("filename") == source_file:
+            return rank
+    return None
+
+
+def _reciprocal(rank: int | None) -> float:
+    return (1.0 / rank) if rank else 0.0

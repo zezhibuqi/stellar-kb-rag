@@ -32,6 +32,7 @@ def main() -> None:
         help="逗号分隔的检索条件",
     )
     parser.add_argument("--rerank", choices=("on", "off"), default="on")
+    parser.add_argument("--keyword-seat", choices=("on", "off"), default="on")
     parser.add_argument("--limit", type=int, default=None, help="仅运行前 N 题（冒烟）")
     args = parser.parse_args()
 
@@ -43,10 +44,9 @@ def main() -> None:
         parser.error("E1 报告需要 hybrid 条件作为主对照")
 
     golden = load_json(args.golden)
-    if args.limit:
-        golden = golden[: args.limit]
     metadata = collect_metadata()
     rerank = args.rerank == "on"
+    keyword_seat = args.keyword_seat == "on"
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     results_path = out_dir / "results.jsonl"
@@ -58,6 +58,8 @@ def main() -> None:
             experiment="E1",
             condition=condition,
             rerank=rerank,
+            keyword_seat=keyword_seat,
+            limit=args.limit,
             metadata=metadata,
         )
         all_records.extend(records)

@@ -117,12 +117,15 @@ def test_eval_pipeline_forwards_non_default_retrieval_mode(monkeypatch):
         return []
 
     monkeypatch.setattr(rag, "hybrid_search_with_permission", fake_search)
-    RAGPipelineForEval(retrieval_mode="vector", rerank=False).retrieve("q")
+    RAGPipelineForEval(
+        retrieval_mode="vector", rerank=False, keyword_seat=False
+    ).retrieve("q")
     assert captured == {
         "question": "q",
         "user_role": "admin",
         "retrieval_mode": "vector",
         "rerank": False,
+        "keyword_seat": False,
     }
 
 
