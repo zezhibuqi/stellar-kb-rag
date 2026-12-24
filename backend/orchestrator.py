@@ -962,6 +962,7 @@ def build_trace(
                 "evidence": [
                     {
                         "doc_id": evidence.get("doc_id"),
+                        "chunk_id": evidence.get("chunk_id"),
                         "parent_start_line": evidence.get("parent_start_line"),
                         "parent_end_line": evidence.get("parent_end_line"),
                     }

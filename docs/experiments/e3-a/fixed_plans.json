@@ -1,0 +1,347 @@
+{
+  "version": "e3-a-fixed-plans-v1",
+  "frozen": true,
+  "corpus": "enterprise_knowledge / qa_v2.1-clean 22 docs / 865 chunks",
+  "plans": [
+    {
+      "id": "A-D01",
+      "kind": "sequential_dependency",
+      "question": "备件名录配套的运维手册中，液冷系统检查周期是多少？",
+      "intermediate_entity": "储能系统运维与检修手册",
+      "reference_answer": ["每季度"],
+      "required_all": ["每季度"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "售后服务网点与备件供应名录 引用 储能系统运维与检修手册",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "储能系统运维与检修手册",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["储能系统运维与检修手册"],
+          "gold_evidence": [{"doc_id": 54, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "{1} 液冷系统检查周期",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "储能系统运维与检修手册 液冷系统检查周期",
+          "gold_evidence": [{"doc_id": 52, "chunk_id": 3}]
+        }
+      ]
+    },
+    {
+      "id": "A-D02",
+      "kind": "sequential_dependency",
+      "question": "备件名录配套的运维手册中，BMS/PCS 校验周期是多少？",
+      "intermediate_entity": "储能系统运维与检修手册",
+      "reference_answer": ["每半年"],
+      "required_all": ["每半年"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "售后服务网点与备件供应名录 引用 储能系统运维与检修手册",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "储能系统运维与检修手册",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["储能系统运维与检修手册"],
+          "gold_evidence": [{"doc_id": 54, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "{1} BMS/PCS 校验周期",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "储能系统运维与检修手册 BMS/PCS 校验周期",
+          "gold_evidence": [{"doc_id": 52, "chunk_id": 3}]
+        }
+      ]
+    },
+    {
+      "id": "A-D03",
+      "kind": "sequential_dependency",
+      "question": "备件名录配套的运维手册对一级（紧急）故障的响应要求是什么？",
+      "intermediate_entity": "储能系统运维与检修手册",
+      "reference_answer": ["立即启动应急预案，30 分钟内联系客户，24 小时内到场"],
+      "required_all": ["30 分钟内联系客户", "24 小时内到场"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "售后服务网点与备件供应名录 引用 储能系统运维与检修手册",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "储能系统运维与检修手册",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["储能系统运维与检修手册"],
+          "gold_evidence": [{"doc_id": 54, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "{1} 一级故障 响应要求",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "储能系统运维与检修手册 一级故障 响应要求",
+          "gold_evidence": [{"doc_id": 52, "chunk_id": 5}]
+        }
+      ]
+    },
+    {
+      "id": "A-D04",
+      "kind": "sequential_dependency",
+      "question": "备件名录配套的运维手册规定远程诊断时限是多少？",
+      "intermediate_entity": "储能系统运维与检修手册",
+      "reference_answer": ["2 小时内"],
+      "required_all": ["2 小时内"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "售后服务网点与备件供应名录 引用 储能系统运维与检修手册",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "储能系统运维与检修手册",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["储能系统运维与检修手册"],
+          "gold_evidence": [{"doc_id": 54, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "{1} 远程诊断 客服运维 时限",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "储能系统运维与检修手册 远程诊断 客服运维 时限",
+          "gold_evidence": [{"doc_id": 52, "chunk_id": 6}]
+        }
+      ]
+    },
+    {
+      "id": "A-D05",
+      "kind": "sequential_dependency",
+      "question": "运维手册所配套的售后政策中，三包有效期从何时起算？",
+      "intermediate_entity": "售后服务政策与保修条款",
+      "reference_answer": ["自开具发票之日起计算"],
+      "required_all": ["自开具发票之日起计算"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "储能系统运维与检修手册 质保期内 运维与保修责任 依据",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "售后服务政策与保修条款",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["售后服务政策与保修条款"],
+          "gold_evidence": [{"doc_id": 52, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "{1} 三包有效期 起算时间",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "售后服务政策与保修条款 三包有效期 起算",
+          "gold_evidence": [{"doc_id": 53, "chunk_id": 0}]
+        }
+      ]
+    },
+    {
+      "id": "A-D06",
+      "kind": "sequential_dependency",
+      "question": "运维手册所配套的售后政策中，三包有效期最后一天遇法定休假日如何处理？",
+      "intermediate_entity": "售后服务政策与保修条款",
+      "reference_answer": ["以休假日的次日为最后一天"],
+      "required_all": ["以休假日的次日为最后一天"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "储能系统运维与检修手册 质保期内 运维与保修责任 依据",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "售后服务政策与保修条款",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["售后服务政策与保修条款"],
+          "gold_evidence": [{"doc_id": 52, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "{1} 三包有效期最后一天 法定休假日",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "售后服务政策与保修条款 三包有效期最后一天 法定休假日",
+          "gold_evidence": [{"doc_id": 53, "chunk_id": 0}]
+        }
+      ]
+    },
+    {
+      "id": "A-D07",
+      "kind": "sequential_dependency",
+      "question": "《信息安全管理规定》的发布部门还负责哪项 IT 基础设施职责？",
+      "intermediate_entity": "信息安全部",
+      "reference_answer": ["IT 基础设施运维"],
+      "required_all": ["IT 基础设施运维"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "信息安全部 发布 信息安全管理规定 V2.3",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "信息安全部",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["信息安全部"],
+          "gold_evidence": [{"doc_id": 55, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "{1} 核心职能 IT基础设施运维",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "信息安全部 核心职能 IT基础设施运维",
+          "gold_evidence": [{"doc_id": 61, "chunk_id": 3}]
+        }
+      ]
+    },
+    {
+      "id": "A-D08",
+      "kind": "sequential_dependency",
+      "question": "负责解释《员工手册》的部门要求考勤员在多长时间内汇总本部门考勤数据？",
+      "intermediate_entity": "人力资源部",
+      "reference_answer": ["次月 3 个工作日内"],
+      "required_all": ["3 个工作日内"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "员工手册 由哪个部门负责解释",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "人力资源部",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": ["人力资源部"],
+          "gold_evidence": [{"doc_id": 43, "chunk_id": 20}]
+        },
+        {
+          "id": 2,
+          "query": "{1} 考勤员 汇总本部门考勤数据 时限",
+          "source": "knowledge",
+          "depends_on": 1,
+          "filled_query": "人力资源部 考勤员 汇总本部门考勤数据 时限",
+          "gold_evidence": [{"doc_id": 62, "chunk_id": 4}]
+        }
+      ]
+    },
+    {
+      "id": "A-P01",
+      "kind": "multi_fact_parallel",
+      "question": "SC-200 的 4C 快充时间与 SC-500 的 PCS 充放电转换时间分别是多少？",
+      "reference_answer": ["4C：12 min", "PCS：≤20 ms"],
+      "required_all": ["12 min", "≤20 ms"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "SC-200 4C 快充 10%→80% SOC 时间",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "12 min",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 48, "chunk_id": 5}]
+        },
+        {
+          "id": 2,
+          "query": "SC-500 PCS 充放电转换时间",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "≤20 ms",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 51, "chunk_id": 5}]
+        }
+      ]
+    },
+    {
+      "id": "A-P02",
+      "kind": "multi_fact_parallel",
+      "question": "2025 年营业收入与研发人员数量占比分别是多少？",
+      "reference_answer": ["423,701,834 千元", "12.32%"],
+      "required_all": ["423,701,834 千元", "12.32%"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "2025年 营业收入 主要会计数据 合并 千元",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "423,701,834 千元",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 44, "chunk_id": 1}]
+        },
+        {
+          "id": 2,
+          "query": "2025年 研发人员数量占比",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "12.32%",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 44, "chunk_id": 9}]
+        }
+      ]
+    },
+    {
+      "id": "A-P03",
+      "kind": "multi_fact_parallel",
+      "question": "SC-300 电芯能量效率与 SC-400 单体质量能量密度分别是多少？",
+      "reference_answer": ["≥96.5%", "≥420 Wh/kg"],
+      "required_all": ["96.5%", "420 Wh/kg"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "SC-300 规格书 电芯能量效率 RTE 0.25C 充放",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "≥96.5%",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 49, "chunk_id": 1}, {"doc_id": 52, "chunk_id": 1}]
+        },
+        {
+          "id": 2,
+          "query": "SC-400 规格书 能量密度 质量 技术参数",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "≥420 Wh/kg",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 50, "chunk_id": 1}, {"doc_id": 50, "chunk_id": 0}]
+        }
+      ]
+    },
+    {
+      "id": "A-P04",
+      "kind": "multi_fact_parallel",
+      "question": "公司的企业愿景与 H 股上市年份分别是什么？",
+      "reference_answer": ["创世界一流的民族品牌，做永续经营的高成长型企业", "2025 年"],
+      "required_all": ["创世界一流的民族品牌", "2025 年"],
+      "sub_questions": [
+        {
+          "id": 1,
+          "query": "公司 企业愿景",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "创世界一流的民族品牌，做永续经营的高成长型企业",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 41, "chunk_id": 0}]
+        },
+        {
+          "id": 2,
+          "query": "公司 H股 上市年份",
+          "source": "knowledge",
+          "depends_on": null,
+          "fixed_answer": "2025 年",
+          "fixed_coverage": "sufficient",
+          "fixed_key_entities": [],
+          "gold_evidence": [{"doc_id": 42, "chunk_id": 0}]
+        }
+      ]
+    }
+  ]
+}
