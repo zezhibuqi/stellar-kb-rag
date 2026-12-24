@@ -171,6 +171,7 @@ def run_condition(
     condition: str,
     rerank: bool = True,
     keyword_seat: bool = True,
+    seat_strategy: str | None = None,
     limit: int | None = None,
     metadata: dict | None = None,
     progress_every: int = 5,
@@ -196,6 +197,7 @@ def run_condition(
                 retrieval_mode=condition,
                 rerank=rerank,
                 keyword_seat=keyword_seat,
+                seat_strategy=seat_strategy,
                 include_candidates=True,
             )
         except Exception as exc:  # noqa: BLE001 - 原始结果需保留错误

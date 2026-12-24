@@ -74,7 +74,8 @@ def main() -> None:
             experiment="E0",
             condition=condition,
             rerank=True,
-            keyword_seat=True,
+            keyword_seat=False,
+            seat_strategy="off",
             metadata=metadata,
         )
         all_records.extend(records)

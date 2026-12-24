@@ -646,6 +646,7 @@ def build_clean_e0_report(
         f"- Reranker：`{metadata['reranker_model']}`",
         f"- LLM：未调用（配置值 `{metadata.get('configured_llm_model')}`）",
         f"- 主判据：Gold Chunk，按 `(doc_id, chunk_id)` 精确匹配 `gold_chunks`",
+        "- 检索基线：`hybrid + rerank=on + seat_strategy=off`（生产默认基线）",
         f"- 运行命令：`{command}`",
         "",
         "## 表 E0-1 官方脚本与共享 harness 对账",
