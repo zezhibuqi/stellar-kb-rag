@@ -90,10 +90,10 @@
     {
       "id": "A-D04",
       "kind": "sequential_dependency",
-      "question": "备件名录配套的运维手册规定远程诊断时限是多少？",
+      "question": "备件名录配套的运维手册规定，长期高温运行的场站应缩短哪些周期？",
       "intermediate_entity": "储能系统运维与检修手册",
-      "reference_answer": ["2 小时内"],
-      "required_all": ["2 小时内"],
+      "reference_answer": ["液冷系统与 SOH 标定周期"],
+      "required_all": ["液冷系统", "SOH 标定周期"],
       "sub_questions": [
         {
           "id": 1,
@@ -107,11 +107,11 @@
         },
         {
           "id": 2,
-          "query": "{1} 远程诊断 客服运维 时限",
+          "query": "{1} 长期高温运行 场站 缩短 周期",
           "source": "knowledge",
           "depends_on": 1,
-          "filled_query": "储能系统运维与检修手册 远程诊断 客服运维 时限",
-          "gold_evidence": [{"doc_id": 52, "chunk_id": 6}]
+          "filled_query": "储能系统运维与检修手册 长期高温运行 场站 缩短 周期",
+          "gold_evidence": [{"doc_id": 52, "chunk_id": 4}]
         }
       ]
     },
@@ -138,7 +138,7 @@
           "query": "{1} 三包有效期 起算时间",
           "source": "knowledge",
           "depends_on": 1,
-          "filled_query": "售后服务政策与保修条款 三包有效期 起算",
+          "filled_query": "售后服务政策与保修条款 三包有效期 起算时间",
           "gold_evidence": [{"doc_id": 53, "chunk_id": 0}]
         }
       ]
