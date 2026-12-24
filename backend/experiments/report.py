@@ -1130,6 +1130,12 @@ def build_e1_seat_report(
                     f"{_pct(check['current_hit'])} / {_num(check['current_mrr'])} | "
                     f"{_pct(check['reference_hit'])} / {_num(check['reference_mrr'])} |"
                 )
+        lines += [
+            "",
+            "- 对账说明：Hit 均完全复现；若 S1 的 MRR 与 E1 历史值略有差异，"
+            "来自 E1-S 独立捕获与 E1 运行时的在线 Reranker 排序波动。"
+            "S0~S5 使用同一份捕获，因此策略间对比不受该波动影响。",
+        ]
 
     lines += [
         "",

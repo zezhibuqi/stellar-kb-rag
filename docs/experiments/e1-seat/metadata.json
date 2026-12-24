@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-12-24T21:14:58.500797+08:00",
+  "code_commit": "67527d35a5ce74de6eb3d4bff079a09c67f954e0",
+  "branch": "exp/e1-seat",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "llm_called": false,
+  "configured_llm_model": "deepseek-flash",
+  "model_id": null,
+  "model": null,
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "temperature": null,
+  "rrf_k": 60,
+  "vector_top_k": 30,
+  "keyword_top_k": 80,
+  "fusion_top_n": 30,
+  "rerank_top_n": 12,
+  "returned_top_k": 5,
+  "keyword_reserved": 2,
+  "chunk_size": 1024,
+  "chunk_overlap": 50,
+  "evidence_max_chars": 3000,
+  "fused_dedup_key": [
+    "doc_id",
+    "start_line"
+  ],
+  "returned_dedup_key": [
+    "doc_id",
+    "parent_start_line",
+    "parent_end_line",
+    "chunk_id_if_oversized"
+  ],
+  "documents": 22,
+  "chunks": 865,
+  "chroma_collection": "enterprise_knowledge",
+  "chroma_count": 865,
+  "keyword_rows": 865,
+  "missing_keyword": 0,
+  "database_bytes": 7577600,
+  "data_version": "22 docs / 865 chunks / keyword 865 / missing 0",
+  "test_dataset": "docs\\experiments\\datasets\\qa_v2_clean_e1.json",
+  "dev_dataset": "docs/golden_set.json",
+  "seat_gate_version": "seat-gate-v1",
+  "gate_calibration_dev": {
+    "dataset": "docs/golden_set.json",
+    "questions": 75,
+    "gate_version": "seat-gate-v1",
+    "idf_df_max": 8,
+    "broad_terms": [
+      "2025",
+      "2026",
+      "一体",
+      "产品",
+      "公司",
+      "多少",
+      "年度",
+      "标称",
+      "电池"
+    ],
+    "unique_keyword_terms": 87,
+    "eligible_unique_terms": 15,
+    "eligible_examples": [
+      "1",
+      "10",
+      "2035",
+      "25",
+      "ESG",
+      "SC-100",
+      "SC-200",
+      "SC-300",
+      "SC-400",
+      "SC-500",
+      "兼备",
+      "因生产者未供应零配件",
+      "年不满",
+      "德才",
+      "德才兼备"
+    ],
+    "reason_counts": {
+      "broad_or_empty": 46,
+      "high_idf": 3,
+      "model_code": 15,
+      "not_protected": 93,
+      "numeric_unit": 4,
+      "quoted_term": 3
+    }
+  },
+  "strategies": [
+    {
+      "id": "S0",
+      "strategy": "off",
+      "position": "关闭",
+      "gate": "—"
+    },
+    {
+      "id": "S1",
+      "strategy": "legacy_early",
+      "position": "第 2、4 位",
+      "gate": "无门槛"
+    },
+    {
+      "id": "S2",
+      "strategy": "gated_early",
+      "position": "第 2、4 位",
+      "gate": "有门槛"
+    },
+    {
+      "id": "S3",
+      "strategy": "ungated_last",
+      "position": "第 5 位",
+      "gate": "无门槛"
+    },
+    {
+      "id": "S4",
+      "strategy": "gated_last",
+      "position": "第 5 位",
+      "gate": "有门槛"
+    },
+    {
+      "id": "S5",
+      "strategy": "extra_context",
+      "position": "第 6 条额外上下文",
+      "gate": "有门槛"
+    }
+  ],
+  "conditions": [
+    {
+      "label": "C4",
+      "retrieval_mode": "hybrid"
+    },
+    {
+      "label": "C3",
+      "retrieval_mode": "keyword"
+    }
+  ],
+  "protocol": "每个条件×90 题只调用一次 Reranker，S0~S5 离线回放。",
+  "reproduction": {
+    "C4_S0": {
+      "current_hit": 0.9555555555555556,
+      "current_mrr": 0.7933333333333334,
+      "reference_hit": 0.9555555555555556,
+      "reference_mrr": 0.7933333333333334
+    },
+    "C4_S1": {
+      "current_hit": 0.9222222222222223,
+      "current_mrr": 0.7724074074074074,
+      "reference_hit": 0.9222222222222223,
+      "reference_mrr": 0.7594444444444444
+    },
+    "C3_S0": {
+      "current_hit": 0.8888888888888888,
+      "current_mrr": 0.7661111111111112,
+      "reference_hit": 0.8888888888888888,
+      "reference_mrr": 0.7661111111111112
+    },
+    "C3_S1": {
+      "current_hit": 0.8666666666666667,
+      "current_mrr": 0.7525925925925926,
+      "reference_hit": 0.8666666666666667,
+      "reference_mrr": 0.7525925925925926
+    }
+  }
+}

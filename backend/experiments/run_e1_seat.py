@@ -405,7 +405,8 @@ def main() -> None:
     # 记录 S0/S1 与既有 E1 clean 结果的对照。
     metadata["reproduction"] = (
         _reproduction_checks(all_results)
-        if args.test_dataset == TEST_DATASET and not args.limit
+        if Path(args.test_dataset).as_posix() == Path(TEST_DATASET).as_posix()
+        and not args.limit
         else {}
     )
     (out_dir / "metadata.json").write_text(
