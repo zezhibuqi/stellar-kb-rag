@@ -1,8 +1,9 @@
 # 论文实验交接文档
 
-> 更新时间：2026-12-24  
-> 交接状态：E0、E1、E1-S 已完成并推送；E3 已完成并归档在
-> `exp/e3-trigger`（未合并、未推送）。下一步按清单进入 **E2**，开始前请确认。
+> 更新时间：2026-12-25
+> 交接状态：E0、E1、E1-S、E3（pilot）、E3-R（附录工程诊断）、E3-A、E3-B
+> 均已完成；`exp/e3-trigger` 已合并并推送 main。下一步直接新开
+> `exp/e2-mode-compare` 进入 **E2**。
 
 ## 1. 新会话的第一件事
 
@@ -20,18 +21,19 @@
 E0 → E1 → E1-S → E3 → E2 → E4 → E5
 ```
 
-前三项以及 E3 已经完成。后续按 **E2 → E4 → E5（可选）** 推进；E3 尚在独立
-实验分支，未合并回 main。开始 E2 前请确认是否先合并 E3，或直接从 main 新开
-`exp/e2-mode-compare`。
+前三项以及完整 E3 系列已经完成并合并 main。后续按 **E2 → E4 → E5（可选）**
+推进；新会话直接从当前 main 新开独立实验分支 `exp/e2-mode-compare`，不要再重跑
+或“修复”冻结 E3 来制造显式依赖。
 
 ## 2. 当前仓库状态
 
 - 工作目录：`D:\Code_Maven\Project\stellar-kb-rag`
 - 分支：`main`
-- 实验代码与结果基线提交：`81697cf`
-- 新增本交接文档后的 HEAD：`b3fe07f`（新会话以 `git rev-parse HEAD` 和远端同步状态为准）
+- E3 合并提交：`8dd9ac0`（`--no-ff` 合并 `exp/e3-trigger`，已推送 origin/main）
+- 交接时 main 应包含本文件后续的文档提交；新会话以 `git rev-parse HEAD` 和
+  `git status --short --branch` 为准
 - 工作区：干净，已推送远端
-- 测试基线：`280 passed`
+- 测试基线：`300 passed`
 
 常用验证：
 
@@ -45,11 +47,15 @@ Git 提交信息沿用中文风格。实验在独立分支进行，命名如 `ex
 ### 推送注意
 
 本机 Git 配置了 `http://127.0.0.1:7897` 代理，GitHub TLS 有时会握手失败。
-已验证可用的推送方式：
+本次实测：清空代理的 `-c http.proxy= -c https.proxy=` 方式遇到 Connection reset，
+随后使用本地代理直接 `git push origin main` 成功。可先尝试：
 
 ```powershell
-git -c http.proxy= -c https.proxy= push origin main
+git push origin main
 ```
+
+若代理方式 TLS 失败，再在命令进程临时清空代理并重试；不要把重置后的代理或密钥写入
+仓库/全局配置。
 
 不要修改全局代理配置，也不要把 `.env`、API Key 打印到终端或文档。
 
@@ -204,7 +210,44 @@ C4 结果：
   必须先捕获一次再离线回放；不要为每个策略重复调用 Reranker。
 - LLM/Embedding/Reranker 实际调用前确认 `/api/health` 与 API 配额。
 
-## 6. E3（已完成，归档于 `exp/e3-trigger`）
+## 6. E3 系列（已完成、已合并并推送）
+
+### 6.0 最终有效结论（新会话优先阅读）
+
+原始 E3 是 **pilot / manipulation-check failed**，不是显式依赖的论文证据：
+
+- 24 条 `chain` 都是多事实并行或并行取数后计算；规划器 `depends_on=0`、chain 池 0。
+- Before/After 实际都只走 coverage→gap；原 F1/准确率差异来自独立 LLM 波动。
+- 原始 E3 不得用于写“After 提升”“显式依赖无效”或“触发能力差”。
+
+有效证据来自重新设计后的两段实验：
+
+1. **E3-A 固定 plan 机制实验（PASS）**
+   - `docs/experiments/e3-a`；8 真依赖 +4 并行，固定首轮 fixture；无规划 LLM、gap、
+     算术修复、LLM 响应缓存，第二跳与合成真实调用。
+   - ChainOn 24/24（8 plan ×3）填实并命中第二跳证据、答案全 4 分；ChainOff 0/24；
+     并行 chain 误触 0/12。门槛≥7/8，通过。
+   - 成本：ChainOff 1.00 调用/1,933 tokens，ChainOn 1.67/4,936。
+2. **E3-B controlled bridge corpus 正式实验**
+   - `docs/experiments/e3-b-bridge`；独立诊断 collection
+     `e3_b_bridge_diagnostic_v1`（46 docs/58 chunks），不写主库、不参与 E1/E2/E4/E5。
+   - 14 真顺序依赖+12 并行+10 单跳；dev 108 次真实规划：稳定依赖 13/14、并行误建 0、
+     单跳直答 10/10、首轮目标泄漏 0/14；达标后冻结并只跑一次 formal。
+   - Formal 固定真实 plan 配对：真依赖 Before chain 0/14、gap 4 题、答案 4 分 2/14；
+     After chain 14/14、答案 4 分 14/14。并行/单跳 chain 误触均 0；并行 gap 两条件相同。
+   - 真依赖成本：Before 2.57 调用/3,623 tokens，After 3.71/5,726。
+   - 只能作为 **controlled bridge corpus** 诊断结果，不与主 22 篇混表、不声称生产泛化。
+
+其他处理：
+
+- `docs/experiments/e3-replay`：`confirmatory=false` 的附录工程诊断；100% 来自缺口回退+
+  算术修复+响应回放，不能归因于 chain，不作为主表。
+- `docs/experiments/e3-validity-note.md`：总边界说明；语料审计在 `e3-a-review`。
+- 主库保留的 3 条真实候选 C10/C11/C18 仅在审计中，不混入 controlled bridge 指标。
+- 主 `enterprise_knowledge` 仍为 22 docs/865 chunks；冻结 clean 数据未改动。
+- 合并 main 后全量测试 `300 passed`。
+
+### 6.0.1 原始 E3 pilot 完成记录（已被 6.0 最终结论取代）
 
 ### 6.0 完成记录
 
@@ -308,12 +351,13 @@ docs/experiments/e<编号>/
 
 ## 9. 推荐的新会话起手式
 
-当前直接以如下指令开始：
+新会话直接以如下目标开始：
 
 ```text
 请先阅读 docs/experiments/HANDOFF.md 和实验清单，检查本地分支、main 基线与测试；
-确认 E3 在 exp/e3-trigger 的归档状态及 clean test 约束后，按清单开始 E2。
-不要改动 qa_v2.1-clean，不要跳步。
+确认 E3 系列已合并、E3 仅作 pilot、E3-R 仅附录且 clean test 冻结后，
+从当前 main 新开 exp/e2-mode-compare，直接接手并实施 E2 标准 vs 增强实验。
+不要重跑 E3、不要改动 qa_v2.1-clean、不要跳步。
 ```
 
-当前 E3 已完成，下一步是 **E2（等待用户确认后开始）**。
+当前下一步是 **E2（已授权新会话直接开始）**。
