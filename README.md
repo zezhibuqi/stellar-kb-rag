@@ -260,7 +260,8 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
   --report docs\experiments\e0\legacy_eval_report.md `
   --out docs\experiments\e0\legacy_eval_results.jsonl `
   --data-version "qa_v2.1-clean" `
-  --retrieval-mode hybrid --rerank on --keyword-seat on --scoring gold_chunk
+  --retrieval-mode hybrid --rerank on --keyword-seat off --seat-strategy off `
+  --scoring gold_chunk
 .\.venv\Scripts\python.exe backend\experiments\run_e0.py `
   --golden docs\experiments\datasets\qa_v2_clean_e1.json `
   --legacy-results docs\experiments\e0\legacy_eval_results.jsonl `
@@ -279,7 +280,7 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 
 当前评测结果（报告均在 `docs/` 下，各自标注评测日期）：
 
-- 检索质量（qa_v2.1-clean test，90 条，Gold Chunk）：E0 hybrid Hit@5 92.22%、MRR@5 0.7594（官方 `eval.py` 为 92.22% / 0.7669）；E1 受控 `seat=off + rerank=on` 下 C1 93.33% / 0.7800，C4 95.56% / 0.7933（C4 vs C1 McNemar p=0.50）。旧 75 题 `docs/golden_set.json` 与 `docs/eval_report.md` 仅作 dev/regression 历史基线，不再作为 test 结论。
+- 检索质量（qa_v2.1-clean test，90 条，Gold Chunk，seat off）：E0 hybrid Hit@5 95.56%、MRR@5 0.7822（官方 `eval.py` 为 95.56% / 0.7933）；E1 受控 `seat=off + rerank=on` 下 C1 93.33% / 0.7800，C4 95.56% / 0.7933（C4 vs C1 McNemar p=0.50）。旧 75 题 `docs/golden_set.json` 与 `docs/eval_report.md` 仅作 dev/regression 历史基线，不再作为 test 结论。
 - E1-S 席位消融：C4 上 S0/S4 均为 95.56%，S1 legacy 为 92.22%，S2/S3 为 94.44%；S5 不改变 Hit@5，将 C4 Gold Chunk in Context 提升至 96.67%。当前生产默认保持 `keyword_seat=False / seat_strategy="off"`。
 - 订单结构化问答：答案正确率 95.24%、路由准确率 100%（2026-08-20，`docs/eval_orders_report.md`）。
 - 多模型对比：订单答案正确率 90.48%~100%、路由准确率 95.24%~100%、平均首 token 延迟 0.74s~14.84s（2026-08-26，`docs/model_comparison_report.md`）。
