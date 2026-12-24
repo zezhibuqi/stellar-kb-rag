@@ -42,6 +42,7 @@ from experiments.stats import bootstrap_mean_ci, mcnemar_test  # noqa: E402
 DATASET_PATH = "docs/experiments/datasets/qa_v2_clean_e3.json"
 MANIFEST_PATH = "docs/experiments/datasets/manifest_clean.json"
 OUT_DIR = "docs/experiments/e3"
+REPORT_FILENAME = "实验报告.md"
 EXPERIMENT_TEMPERATURE = 0.0
 GRADING_RUBRIC_VERSION = "e3-answer-rubric-v1"
 
@@ -1207,7 +1208,7 @@ def build_e3_report(
     )
     negative_total = evaluated_total - positive_total
     lines = [
-        "# E3 第二轮触发决策实验报告",
+        "# E3 第二轮触发决策对照实验报告",
         "",
         "## 实验问题与受控条件",
         "",
@@ -1577,7 +1578,7 @@ def main() -> None:
     judgments_path = out_dir / "judgments.json"
     review_overrides_path = out_dir / "manual_review.json"
     metadata_path = out_dir / "metadata.json"
-    report_path = out_dir / "report.md"
+    report_path = out_dir / REPORT_FILENAME
 
     dataset_sha = file_sha256(args.dataset)
     manifest_sha = file_sha256(MANIFEST_PATH)

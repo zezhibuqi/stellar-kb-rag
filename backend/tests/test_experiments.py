@@ -1,8 +1,10 @@
 """共享实验框架的指标与统计单测（不调用外部 API）。"""
 
 import math
+from pathlib import Path
 
 import experiments.runner as runner
+from experiments import run_e0, run_e1, run_e1_seat, run_e3
 from experiments.metrics import (
     first_relevant_rank,
     paired_binary_outcomes,
@@ -12,6 +14,22 @@ from experiments.metrics import (
 )
 from experiments.report import build_clean_e1_report, build_e1_recheck_report
 from experiments.stats import bootstrap_mean_ci, mcnemar_test
+
+
+def test_experiment_report_filenames_are_chinese_and_synchronized():
+    """E0/E1/E1-S/E3 主报告统一为中文文件名，脚本与归档路径一致。"""
+    expected = {
+        run_e0: "docs/experiments/e0/实验报告.md",
+        run_e1: "docs/experiments/e1/实验报告.md",
+        run_e1_seat: "docs/experiments/e1-seat/实验报告.md",
+        run_e3: "docs/experiments/e3/实验报告.md",
+    }
+    for module, archived in expected.items():
+        assert module.REPORT_FILENAME == "实验报告.md"
+        assert Path(archived).is_file()
+        assert not Path(archived).with_name("report.md").exists()
+    assert Path("docs/experiments/e0/旧版评测报告.md").is_file()
+    assert not Path("docs/experiments/e0/legacy_eval_report.md").exists()
 
 
 def _record(condition, qid, rr, hit, recall, ms=10.0, domain="finance"):

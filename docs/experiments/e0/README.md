@@ -20,7 +20,7 @@
 ```powershell
 .\.venv\Scripts\python.exe backend\eval.py `
   --golden docs\experiments\datasets\qa_v2_clean_e1.json `
-  --report docs\experiments\e0\legacy_eval_report.md `
+  --report docs\experiments\e0\旧版评测报告.md `
   --out docs\experiments\e0\legacy_eval_results.jsonl `
   --data-version "qa_v2.1-clean" `
   --retrieval-mode hybrid --rerank on --keyword-seat off --seat-strategy off `
@@ -43,6 +43,7 @@
 ## 产物
 
 - `legacy_eval_results.jsonl`：官方逐题结果（90 条）。
+- `旧版评测报告.md`：官方 `eval.py` 生成的旧版评测报告。
 - `results.jsonl`：harness hybrid 与 vector（180 条）。
 - `metadata.json`：代码、数据与检索配置。
-- `report.md`：对账、基线和分领域表。
+- `实验报告.md`：对账、基线和分领域表。

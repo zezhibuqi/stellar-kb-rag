@@ -32,23 +32,34 @@
 docs/experiments/e0/
 ├── README.md
 ├── metadata.json
-├── legacy_eval_report.md
+├── 旧版评测报告.md
 ├── legacy_eval_results.jsonl
 ├── results.jsonl
-└── report.md
+└── 实验报告.md
 
 docs/experiments/e1/
 ├── README.md
 ├── metadata.json
 ├── results.jsonl
-└── report.md
+└── 实验报告.md
 
 docs/experiments/e1-seat/
 ├── README.md
 ├── metadata.json
 ├── results.jsonl
-└── report.md
+└── 实验报告.md
+
+docs/experiments/e3/
+├── README.md
+├── metadata.json
+├── results.jsonl
+├── judgments.json
+├── manual_review.json
+└── 实验报告.md
 ```
+
+实验主报告文件名统一为中文 `实验报告.md`；E0 另外保留的官方 `eval.py`
+输出统一命名为 `旧版评测报告.md`。
 
 ## 判分
 

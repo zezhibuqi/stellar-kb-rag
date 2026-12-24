@@ -96,7 +96,7 @@ git -c http.proxy= -c https.proxy= push origin main
 
 ### 4.1 E0（已完成）
 
-文件：`docs/experiments/e0/report.md`、`results.jsonl`、`legacy_eval_results.jsonl`
+文件：`docs/experiments/e0/实验报告.md`、`results.jsonl`、`legacy_eval_results.jsonl`
 
 现行生产基线为 `hybrid + rerank=on + seat_strategy=off`，90 题 Gold Chunk：
 
@@ -113,7 +113,7 @@ git -c http.proxy= -c https.proxy= push origin main
 
 ### 4.2 E1（已完成）
 
-文件：`docs/experiments/e1/report.md`、`results.jsonl`、`metadata.json`
+文件：`docs/experiments/e1/实验报告.md`、`results.jsonl`、`metadata.json`
 
 主判据为 **Gold Chunk Hit@5/MRR@5**：
 
@@ -138,7 +138,7 @@ git -c http.proxy= -c https.proxy= push origin main
 
 ### 4.3 E1-S（已完成）
 
-文件：`docs/experiments/e1-seat/report.md`、`results.jsonl`、`metadata.json`
+文件：`docs/experiments/e1-seat/实验报告.md`、`results.jsonl`、`metadata.json`
 
 - 执行方式：C4/C3 ×90 题各捕获一次 Reranker Top-12，S0–S5 离线纯函数回放。
 - 门槛 `seat-gate-v1` 只在旧 75 题 dev 上校准：
@@ -211,7 +211,7 @@ C4 结果：
 - 运行代码提交：`b4bbefc`；归档提交：`27f2362`。
 - 分支：`exp/e3-trigger`（未合并、未推送）；`main` 仍为 `663ae18`。
 - 产物：`docs/experiments/e3/README.md`、`metadata.json`、`results.jsonl`、
-  `report.md`、`judgments.json`、`manual_review.json`。
+  `实验报告.md`、`judgments.json`、`manual_review.json`。
 - 真实运行 34 题 × Before/After（`deepseek-flash`、温度 0、无历史、admin），
   68/68 有效，0 异常、0 回退、0 限流重试；267 次 LLM 调用、620,195 tokens。
 - 触发混淆矩阵：Before TP/FN/FP/TN = 5/19/0/10；After = 7/17/0/10。
@@ -288,7 +288,7 @@ docs/experiments/e<编号>/
 ├── README.md
 ├── metadata.json
 ├── results.jsonl
-├── report.md
+├── 实验报告.md
 └── figures/（可选）
 ```
 

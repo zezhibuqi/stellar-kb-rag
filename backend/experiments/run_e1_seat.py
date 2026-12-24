@@ -42,6 +42,7 @@ from reranker import RERANKER_MODEL  # noqa: E402
 TEST_DATASET = "docs/experiments/datasets/qa_v2_clean_e1.json"
 DEV_DATASET = "docs/golden_set.json"
 OUT_DIR = "docs/experiments/e1-seat"
+REPORT_FILENAME = "实验报告.md"
 
 STRATEGIES = (
     ("S0", "off", "关闭", "—"),
@@ -424,7 +425,7 @@ def main() -> None:
         output_path=results_path.as_posix(),
         command=command,
     )
-    report_path = out_dir / "report.md"
+    report_path = out_dir / REPORT_FILENAME
     write_report(report_path, report)
     print(
         json.dumps(
