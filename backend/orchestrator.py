@@ -39,6 +39,11 @@ COVERAGE_PARTIAL = "partial"
 COVERAGE_MISSING = "missing"
 COVERAGES = (COVERAGE_SUFFICIENT, COVERAGE_PARTIAL, COVERAGE_MISSING)
 
+# 第二轮触发规则（E3 实验开关；默认保持现行显式依赖行为）。
+TRIGGER_RULE_EXPLICIT = "explicit"
+TRIGGER_RULE_COVERAGE_ONLY = "coverage_only"
+TRIGGER_RULES = (TRIGGER_RULE_EXPLICIT, TRIGGER_RULE_COVERAGE_ONLY)
+
 # 单次子答案调用的 token 预算。同样要给足：推理型模型会先花掉大量预算再输出
 # JSON，实测 800 在证据较长（如年报片段）时会被耗尽并抛错，表现为子答案
 # 空空如也、覆盖状态为缺失。取值走配置，便于按实际用量调整。
@@ -867,6 +872,7 @@ def build_trace(
     budgets: dict | None = None,
     fallback_reason: str | None = None,
     extra: dict | None = None,
+    trigger_decision: dict | None = None,
 ) -> dict:
     """组装落库用 trace：短路/回退标记、轮次、预算池用量、逐子问题的答案与检索归因。
 
@@ -881,6 +887,24 @@ def build_trace(
         "rounds": 2 if round_two_count else 1,
         "round_two_sub_questions": round_two_count,
         "budgets": budgets or {},
+        "trigger_decision": trigger_decision
+        or {
+            "rule": TRIGGER_RULE_EXPLICIT,
+            "configured": {
+                "trigger_rule": TRIGGER_RULE_EXPLICIT,
+                "enable_chain_pool": True,
+                "enable_gap_pool": True,
+            },
+            "effective": {"chain_pool": True, "gap_pool": True},
+            "triggered": bool(round_two_count),
+            "reasons": ["explicit_dependency"] if round_two_count else [],
+            "matched_pools": [],
+            "pending_dependency_ids": [],
+            "ignored_dependency_ids": [],
+            "unresolved_coverage_ids": [],
+            "unresolved_dependency_ids": [],
+            "skipped_reason": None,
+        },
         "sub_questions": [
             {
                 "id": item["id"],
@@ -911,11 +935,46 @@ def build_trace(
     return trace
 
 
+def _new_trigger_decision(
+    trigger_rule: str,
+    enable_chain_pool: bool,
+    enable_gap_pool: bool,
+) -> dict:
+    """E3 trace 的触发决策骨架：配置、实际生效范围与判定结果分开记录。"""
+    chain_effective = bool(
+        trigger_rule == TRIGGER_RULE_EXPLICIT and enable_chain_pool
+    )
+    return {
+        "rule": trigger_rule,
+        "configured": {
+            "trigger_rule": trigger_rule,
+            "enable_chain_pool": bool(enable_chain_pool),
+            "enable_gap_pool": bool(enable_gap_pool),
+        },
+        "effective": {
+            "chain_pool": chain_effective,
+            "gap_pool": bool(enable_gap_pool),
+        },
+        "triggered": False,
+        "reasons": [],
+        "matched_pools": [],
+        "pending_dependency_ids": [],
+        "ignored_dependency_ids": [],
+        "unresolved_coverage_ids": [],
+        "unresolved_dependency_ids": [],
+        "skipped_reason": None,
+    }
+
+
 def run_enhanced(
     question: str,
     user_role: str,
     history: list | None = None,
     trace_out: dict | None = None,
+    *,
+    trigger_rule: str = TRIGGER_RULE_EXPLICIT,
+    enable_chain_pool: bool = True,
+    enable_gap_pool: bool = True,
 ):
     """编排入口：产出 JSON 事件字符串（stage / token / done）。
 
@@ -926,11 +985,17 @@ def run_enhanced(
     退回标准模式单跳；第二轮开始前耗尽则跳过补充检索（缺项显式写入结果）；
     合成始终执行——否则用户拿不到任何回答。
     """
+    if trigger_rule not in TRIGGER_RULES:
+        raise ValueError(f"未知 trigger_rule：{trigger_rule}")
+
     started = time.monotonic()
     deadline = started + Config.AGENT_TOTAL_BUDGET
     usage: dict = {"plan": {}, "sub_answers": [], "synthesis": {}}
     round_two_ms: int | None = None
     budget_exhausted = False
+    trigger_decision = _new_trigger_decision(
+        trigger_rule, enable_chain_pool, enable_gap_pool
+    )
 
     def remaining() -> float:
         """整轮预算剩余秒数；每批子答案与第二轮开始前都要过这道闸。"""
@@ -967,6 +1032,7 @@ def run_enhanced(
                     synthesis_ms,
                     budget_exhausted,
                 ),
+                trigger_decision=trigger_decision,
             )
         )
 
@@ -992,6 +1058,7 @@ def run_enhanced(
 
     if plan["fallback"]:
         # 规划失败：退回标准模式单跳，并显式告诉用户（故障不静默）
+        trigger_decision["reasons"] = ["planner_failed"]
         write_trace(plan, [], single_hop=True, fallback=True, reason="planner_failed")
         yield from standard_fallback(PLANNER_FALLBACK_PREFIX)
         return
@@ -999,12 +1066,14 @@ def run_enhanced(
     if remaining() <= 0:
         # 规划就吃光了整轮预算：不再进入拆解循环
         budget_exhausted = True
+        trigger_decision["reasons"] = ["total_budget_exhausted"]
         write_trace(plan, [], single_hop=True, fallback=True, reason="budget_exhausted")
         yield from standard_fallback(BUDGET_FALLBACK_PREFIX)
         return
 
     if not plan["needs_decomposition"]:
         # 单跳短路：界面不做任何提示，只在 trace 里留痕
+        trigger_decision["reasons"] = ["single_hop"]
         write_trace(plan, [], single_hop=True)
         yield from standard_fallback("")
         return
@@ -1012,6 +1081,7 @@ def run_enhanced(
     if not plan["sub_questions"]:
         # 声称要拆解却没给出子问题（模型异常输出）：按规划失败处理，
         # 否则会带着空证据进入合成，等于给模型自由发挥的机会
+        trigger_decision["reasons"] = ["planner_failed"]
         write_trace(plan, [], single_hop=True, fallback=True, reason="planner_failed")
         yield from standard_fallback(PLANNER_FALLBACK_PREFIX)
         return
@@ -1066,12 +1136,42 @@ def run_enhanced(
 
     round_two_count = 0
     unresolved = unresolved_sub_questions(results)
+    pending_ids = [item["id"] for item in pending]
+    trigger_decision["pending_dependency_ids"] = pending_ids
+    trigger_decision["unresolved_coverage_ids"] = list(unresolved)
+    chain_enabled = trigger_decision["effective"]["chain_pool"]
+    gap_enabled = trigger_decision["effective"]["gap_pool"]
+    if not chain_enabled:
+        trigger_decision["ignored_dependency_ids"] = list(pending_ids)
     round_two_plan = build_round_two_plan(
         results,
-        unresolved,
-        pending=pending,
+        unresolved if gap_enabled else [],
+        pending=pending if chain_enabled else [],
         limit=Config.AGENT_MAX_SUB_QUESTIONS,
         question=question,
+    )
+    planned_round_two = round_two_plan["sub_questions"]
+    matched_pools = list(
+        dict.fromkeys(
+            item.get("pool") or POOL_GAP for item in planned_round_two
+        )
+    )
+    trigger_decision.update(
+        {
+            "triggered": bool(planned_round_two),
+            "reasons": [
+                *(
+                    ["explicit_dependency"]
+                    if POOL_CHAIN in matched_pools
+                    else []
+                ),
+                *(["coverage_gap"] if POOL_GAP in matched_pools else []),
+            ],
+            "matched_pools": matched_pools,
+            "unresolved_dependency_ids": [
+                item["id"] for item in round_two_plan["unresolved_pending"]
+            ],
+        }
     )
     # 连原问题回退都没能展开的待定项：按证据缺失写入结果，并发事件告知前端，
     # 避免出现「无声消失的子问题」
@@ -1093,6 +1193,7 @@ def run_enhanced(
         if remaining() <= 0:
             # 整轮预算已耗尽：补充检索不再执行，缺项按「证据缺失」显式写入结果
             budget_exhausted = True
+            trigger_decision["skipped_reason"] = "total_budget_exhausted"
             for item in round_two_plan["sub_questions"]:
                 skipped = _base_result(item)
                 skipped["error"] = "超出整轮时间预算，未执行补充检索"
