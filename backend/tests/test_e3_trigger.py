@@ -84,6 +84,8 @@ def test_default_explicit_rule_runs_pending_chain_and_records_trace(monkeypatch)
     assert decision["matched_pools"] == [orchestrator.POOL_CHAIN]
     assert decision["pending_dependency_ids"] == [2]
     assert decision["ignored_dependency_ids"] == []
+    assert decision["scheduled_sub_questions"] == 1
+    assert decision["executed_sub_questions"] == 1
     assert any(event.get("follow_up") for event in events)
 
 
@@ -169,4 +171,33 @@ def test_unknown_trigger_rule_is_rejected(monkeypatch):
         assert "trigger_rule" in str(exc)
     else:
         raise AssertionError("未知 trigger_rule 必须抛错")
+
+
+def test_arithmetic_switch_reaches_runtime_synthesis_prompt(monkeypatch):
+    """run_enhanced 的实验开关必须真正进入流式合成提示词。"""
+    captured = {}
+
+    def fake_stream(prompt, **kwargs):
+        captured["prompt"] = prompt
+        return iter(["答"])
+
+    monkeypatch.setattr(orchestrator, "plan_question", lambda *a, **k: _plan(pending=False))
+    monkeypatch.setattr(
+        orchestrator,
+        "answer_sub_questions",
+        lambda *a, **k: [
+            dict(
+                orchestrator._base_result(_plan(pending=False)["sub_questions"][0]),
+                answer="原值",
+                coverage="sufficient",
+            )
+        ],
+    )
+    monkeypatch.setattr(orchestrator.llm, "stream", fake_stream)
+    list(
+        orchestrator.run_enhanced(
+            "差值是多少？", "admin", allow_derived_arithmetic=True
+        )
+    )
+    assert "基本算术并给出结果" in captured["prompt"]
 

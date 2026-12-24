@@ -439,3 +439,21 @@ def test_pending_intent_duplicates_are_skipped():
     )
     assert len(plan["sub_questions"]) == 1
     assert plan["sub_questions"][0]["query"].startswith("SC-300")
+
+
+def test_gap_retry_falls_back_to_subquestion_query_without_key_entities():
+    """coverage 已报缺口但模型没给 key_entities 时，仍必须生成缺口补查。"""
+    result = _round_one_result([])
+    result["coverage"] = "partial"
+    result["query"] = "2024 年研发投入金额"
+
+    plan = orchestrator.build_round_two_plan(
+        [result], [1], question="2025 年研发投入比 2024 年增加多少？"
+    )
+
+    assert len(plan["sub_questions"]) == 1
+    retry = plan["sub_questions"][0]
+    assert retry["pool"] == orchestrator.POOL_GAP
+    assert retry["query"] == "2024 年研发投入金额"
+    assert retry["alt_query"] == "2025 年研发投入比 2024 年增加多少？"
+    assert retry["follow_up_of"] == 1

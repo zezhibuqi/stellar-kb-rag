@@ -574,7 +574,11 @@ def unresolved_sub_questions(sub_results: list[dict]) -> list[int]:
 
 
 def build_synthesis_prompt(
-    question: str, sub_results: list[dict], history: list | None = None
+    question: str,
+    sub_results: list[dict],
+    history: list | None = None,
+    *,
+    allow_derived_arithmetic: bool = False,
 ) -> str:
     """合成提示词：按子问题逐项落位，缺项显式写「未在知识库中找到依据」。
 
@@ -598,6 +602,14 @@ def build_synthesis_prompt(
             block.append("依据：" + order_qa.format_order_context(item["order"]))
         blocks.append("\n".join(block))
 
+    calculation_rule = (
+        "3. 若问题要求比较、差值、合计、占比等计算，必须依据上述原值完成基本算术并"
+        "给出结果；参与运算的原值必须逐字来自依据，运算结果无需在原文中逐字出现，"
+        "但应同时给出算式，不得引入依据外的数值或擅自换算单位。\n"
+        "4. 不要罗列子问题编号，用自然的表达组织答案。\n\n"
+        if allow_derived_arithmetic
+        else "3. 不要罗列子问题编号，用自然的表达组织答案。\n\n"
+    )
     return (
         "你是星辰科技集团的内部知识助手。下面是系统对同一个问题的分项调查结果，"
         "请据此给出最终回答。\n"
@@ -606,7 +618,7 @@ def build_synthesis_prompt(
         f"必须写明「{NO_EVIDENCE_NOTE}」，不得猜测、不得用常识补全。\n"
         "2. 子答案只是线索，事实以「依据」中的原文为准；回答里出现的数值必须能在依据中"
         "逐字找到，不要四舍五入或换算单位。\n"
-        "3. 不要罗列子问题编号，用自然的表达组织答案。\n\n"
+        f"{calculation_rule}"
         f"{order_qa._format_history(history)}"
         f"用户问题：{question}\n\n分项调查结果：\n"
         + "\n\n".join(blocks)
@@ -614,10 +626,21 @@ def build_synthesis_prompt(
 
 
 def synthesize(
-    question: str, sub_results: list[dict], history: list | None = None
+    question: str,
+    sub_results: list[dict],
+    history: list | None = None,
+    *,
+    allow_derived_arithmetic: bool = False,
 ) -> str:
     """非流式合成；流式输出在接口层用同一份 prompt 走 llm.stream。"""
-    return llm.invoke(build_synthesis_prompt(question, sub_results, history))
+    return llm.invoke(
+        build_synthesis_prompt(
+            question,
+            sub_results,
+            history,
+            allow_derived_arithmetic=allow_derived_arithmetic,
+        )
+    )
 
 
 # ── 有界第二轮与编排入口 ──────────────────────────────────────────────────
@@ -758,7 +781,25 @@ def build_round_two_plan(
     for item in sub_results:
         if item["id"] not in unresolved_ids:
             continue
-        for entity in item["key_entities"][:2]:
+        entities = item["key_entities"][:2]
+        if not entities:
+            # coverage 已明确报告缺口，但模型没留下可复用实体时，不能静默放弃
+            # 补查：退回该子问题的检索式，并把用户原问题作为备用查询。
+            fallback_query = (item.get("query") or question or "").strip()
+            if not fallback_query or _is_redundant(
+                fallback_query, added_queries
+            ):
+                continue
+            if limit is not None and len(sub_questions) >= limit:
+                break
+            add(
+                fallback_query,
+                item["id"],
+                alt_query=question,
+                pool=POOL_GAP,
+            )
+            continue
+        for entity in entities:
             if limit is not None and len(sub_questions) >= limit:
                 return {
                     "sub_questions": sub_questions,
@@ -962,6 +1003,10 @@ def _new_trigger_decision(
         "ignored_dependency_ids": [],
         "unresolved_coverage_ids": [],
         "unresolved_dependency_ids": [],
+        "scheduled_sub_questions": 0,
+        "executed_sub_questions": 0,
+        "evidence_sub_questions": 0,
+        "llm_sub_questions": 0,
         "skipped_reason": None,
     }
 
@@ -975,6 +1020,7 @@ def run_enhanced(
     trigger_rule: str = TRIGGER_RULE_EXPLICIT,
     enable_chain_pool: bool = True,
     enable_gap_pool: bool = True,
+    allow_derived_arithmetic: bool = False,
 ):
     """编排入口：产出 JSON 事件字符串（stage / token / done）。
 
@@ -993,6 +1039,7 @@ def run_enhanced(
     usage: dict = {"plan": {}, "sub_answers": [], "synthesis": {}}
     round_two_ms: int | None = None
     budget_exhausted = False
+    executed_round_two_results: list[dict] = []
     trigger_decision = _new_trigger_decision(
         trigger_rule, enable_chain_pool, enable_gap_pool
     )
@@ -1171,6 +1218,7 @@ def run_enhanced(
             "unresolved_dependency_ids": [
                 item["id"] for item in round_two_plan["unresolved_pending"]
             ],
+            "scheduled_sub_questions": len(planned_round_two),
         }
     )
     # 连原问题回退都没能展开的待定项：按证据缺失写入结果，并发事件告知前端，
@@ -1231,6 +1279,7 @@ def run_enhanced(
                         timeout=min(Config.AGENT_SUB_TIMEOUT, max(1.0, remaining())),
                     )
                 )
+            executed_round_two_results = extra_results
             results.extend(extra_results)
             for item in extra_results:
                 yield _event(
@@ -1244,6 +1293,20 @@ def run_enhanced(
                     }
                 )
         round_two_ms = int((time.monotonic() - round_two_started) * 1000)
+
+    trigger_decision.update(
+        {
+            "executed_sub_questions": len(executed_round_two_results),
+            "evidence_sub_questions": sum(
+                bool(item.get("evidence"))
+                for item in executed_round_two_results
+            ),
+            "llm_sub_questions": sum(
+                bool(item.get("usage"))
+                for item in executed_round_two_results
+            ),
+        }
+    )
 
     usage["sub_answers"] = [
         {
@@ -1280,7 +1343,12 @@ def run_enhanced(
     write_trace(plan, results, round_two_count=round_two_count, state=state)
 
     yield _event({"stage": "synthesizing"})
-    prompt = build_synthesis_prompt(question, results, history)
+    prompt = build_synthesis_prompt(
+        question,
+        results,
+        history,
+        allow_derived_arithmetic=allow_derived_arithmetic,
+    )
     synthesis_started = time.monotonic()
     synthesis_usage: dict = {}
     emitted = False
