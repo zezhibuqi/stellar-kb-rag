@@ -1,5 +1,7 @@
 # 实验目录
 
+> 新会话继续实验前请先阅读 [HANDOFF.md](HANDOFF.md)。
+
 当前 E0/E1 全部基于冻结的 `qa_v2.1-clean` test 集；旧 75 题
 `docs/golden_set.json` 仅作为 dev/regression，不参与本文档中的 test 指标。
 早期基于旧 75 题得到的 E0/E1 结论和归档已废弃，只保留在 Git 历史中。
