@@ -1,0 +1,17 @@
+{
+  "rubric_version": "e3-answer-rubric-v1",
+  "reviewer": "assistant_single_reviewer",
+  "review_scope": "逐题复核 72 条固定 plan 输出；自动关键词判分对复述问题的拒答会产生假阳性。",
+  "default_rationale": "逐题逐答案复核，与自动初判一致。",
+  "overrides": {
+    "ChainOff::A-D01": {"final_level": 0, "rationale": "只确认配套手册，明确表示液冷周期未在依据中找到，最终拒答目标问题。"},
+    "ChainOff::A-D02": {"final_level": 0, "rationale": "只确认配套手册，明确表示 BMS/PCS 校验周期未在依据中找到，最终拒答。"},
+    "ChainOff::A-D03": {"final_level": 0, "rationale": "只确认配套手册，明确表示一级故障响应要求未在依据中找到，最终拒答。"},
+    "ChainOff::A-D04": {"final_level": 0, "rationale": "只确认配套手册，明确表示长期高温应缩短的周期未在依据中找到；自动判分被题目复述误导。"},
+    "ChainOff::A-D05": {"final_level": 0, "rationale": "只确认配套政策，明确表示三包起算时间未在依据中找到，最终拒答。"},
+    "ChainOff::A-D06": {"final_level": 0, "rationale": "只确认配套政策，明确表示三包最后一天遇休假日规则未在依据中找到，最终拒答。"},
+    "ChainOff::A-D07": {"final_level": 0, "rationale": "只识别信息安全部，明确表示其 IT 基础设施职责未在依据中找到，最终拒答。"},
+    "ChainOff::A-D08": {"final_level": 0, "rationale": "只识别人力资源部，明确表示考勤汇总时限未在依据中找到，最终拒答。"},
+    "ChainOff::A-P02": {"final_level": 4, "rationale": "营业收入 423,701,834 千元与研发占比 12.32% 均答对；r3 仅在金额后以括号说明千元口径，仍完全正确。"}
+  }
+}
