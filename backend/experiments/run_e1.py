@@ -22,7 +22,6 @@ from experiments.runner import (
 
 DEFAULT_DATASET = "docs/experiments/datasets/qa_v2_clean_e1.json"
 DEFAULT_OUT_DIR = "docs/experiments/e1"
-REPORT_FILENAME = "实验报告.md"
 CONDITIONS = ("vector", "bm25", "keyword", "hybrid")
 MATRIX = (
     ("seat_on_rerank_on", True, True),
@@ -85,7 +84,7 @@ def main() -> None:
         output_path=results_path.as_posix(),
         command=command,
     )
-    report_path = out_dir / REPORT_FILENAME
+    report_path = out_dir / "report.md"
     write_report(report_path, report)
     print(f"E1 clean 完成：{results_path}；{report_path}", flush=True)
 

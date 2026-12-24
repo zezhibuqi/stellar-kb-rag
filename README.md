@@ -257,7 +257,7 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 # E0：qa_v2.1-clean test 集上的官方 Gold Chunk 基线 + harness hybrid/vector
 .\.venv\Scripts\python.exe backend\eval.py `
   --golden docs\experiments\datasets\qa_v2_clean_e1.json `
-  --report docs\experiments\e0\旧版评测报告.md `
+  --report docs\experiments\e0\legacy_eval_report.md `
   --out docs\experiments\e0\legacy_eval_results.jsonl `
   --data-version "qa_v2.1-clean" `
   --retrieval-mode hybrid --rerank on --keyword-seat off --seat-strategy off `
@@ -296,7 +296,7 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 - `docs/adr/`：架构决策记录（单一 Chroma Collection、增强模式、证据单元、双通道检索等）
 - `docs/golden_set.json` / `docs/eval_report.md`：旧 75 题 dev/regression 集与历史基线
 - `docs/experiments/datasets/manifest_clean.json`：qa_v2.1-clean test 集冻结清单
-- `docs/experiments/e0/实验报告.md` / `docs/experiments/e1/实验报告.md` / `docs/experiments/e1-seat/实验报告.md` / `docs/experiments/e3/实验报告.md`：现行实验报告
+- `docs/experiments/e0/report.md` / `docs/experiments/e1/report.md`：现行 clean test E0/E1 报告
 - `docs/eval_report_2026-08-07.md`：上一版检索评测报告存档（年报清洗前的索引，头部已加注数据/索引版本与可比性提示）
 - `docs/eval_orders_report.md` / `docs/model_comparison_report.md`：订单问答与多模型对比评测报告
 - `docs/stage8-local-e2e.md`：本地全流程联调报告

@@ -96,4 +96,4 @@
 - `judgments.json`：68 条最终判分、自动档、理由与复核状态。
 - `manual_review.json`：复核覆盖项与逐题理由。
 - `metadata.json`：代码/数据版本、模型/温度、索引计数、协议、成本与缓存统计。
-- `实验报告.md`：混淆矩阵、触发来源操纵检查、答案/成本表、McNemar/bootstrap、配对逐题表、错误与边界案例。
+- `report.md`：混淆矩阵、触发来源操纵检查、答案/成本表、McNemar/bootstrap、配对逐题表、错误与边界案例。

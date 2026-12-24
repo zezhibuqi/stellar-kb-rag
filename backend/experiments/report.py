@@ -633,7 +633,7 @@ def build_clean_e0_report(
     mrr_diff = hybrid["gold_chunk_mrr"] - legacy["mrr"]
 
     lines = [
-        "# E0 基线复现实验报告（qa_v2.1-clean）",
+        "# E0 基线复现报告（qa_v2.1-clean）",
         "",
         "## 数据与运行条件",
         "",
@@ -755,7 +755,7 @@ def build_clean_e1_report(
     conditions = ("vector", "bm25", "keyword", "hybrid")
 
     lines = [
-        "# E1 检索通道对比实验报告（qa_v2.1-clean）",
+        "# E1 检索通道对比报告（qa_v2.1-clean）",
         "",
         "## 数据与实验设置",
         "",
@@ -1085,7 +1085,7 @@ def build_e1_seat_report(
     conditions = [("C4", "hybrid"), ("C3", "keyword")]
 
     lines = [
-        "# E1-S 关键词席位策略消融实验报告",
+        "# E1-S 关键词席位策略消融报告",
         "",
         "## 数据与协议",
         "",
