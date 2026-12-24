@@ -1,0 +1,38 @@
+{
+  "version": "e3-b-bridge-frozen-v1",
+  "frozen_at": "2026-12-25T01:30:40.4499914+08:00",
+  "diagnostic_only": true,
+  "confirmatory_for_production": false,
+  "collection": {
+    "name": "e3_b_bridge_diagnostic_v1",
+    "persist_dir": "backend/data/e3-b-bridge-v1/chroma",
+    "database": "backend/data/e3-b-bridge-v1/app.db",
+    "documents": 46,
+    "chunks": 58,
+    "keyword_rows": 58,
+    "embedding_model": "BAAI/bge-m3",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "chunk_size": 1024,
+    "chunk_overlap": 50
+  },
+  "questions": {
+    "total": 36,
+    "sequential_dependency": 14,
+    "multi_fact_parallel": 12,
+    "single_hop": 10,
+    "sha256": "866df791cafbfd1fabeff4bc8faf8504337bc1c35a65099579acfb3698cc74b6"
+  },
+  "corpus_documents_sha256": "9654ac7ec2b2450712b4773ea638a6c07363d0349eabceec0382a98237cc0843",
+  "dev_gate": {
+    "passed": true,
+    "planning_runs": 108,
+    "planning_runs_sha256": "4afdac93c846ad74a5c1adb67858acbe32470e6ed3f6e5aa37257ea2209ff74c",
+    "stable_sequential_count": 13,
+    "misbuilt_parallel_count": 0,
+    "single_hop_non_shortcut_count": 0,
+    "first_round_leak_count": 0,
+    "intermediate_missing_count": 0,
+    "leak_audit_sha256": "752f16f060f613ca080e738a02ab9081d1344e26559949432ef9f2990b279739"
+  },
+  "formal_policy": "冻结后只运行一次；不回写题目、标签、corpus、prompt 或检索参数。"
+}

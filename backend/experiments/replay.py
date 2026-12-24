@@ -55,8 +55,9 @@ class LLMResponseCache:
 class ReplayInstrumentation:
     """记录逻辑调用与真实网络调用；重复请求回放首次结果。"""
 
-    def __init__(self, cache: LLMResponseCache):
+    def __init__(self, cache: LLMResponseCache, *, cache_stream: bool = True):
         self.cache = cache
+        self.cache_stream = cache_stream
         self.calls: list[dict] = []
         self._lock = threading.Lock()
         self._originals: dict[str, object] = {}
@@ -203,6 +204,36 @@ class ReplayInstrumentation:
                 "cache_hit": False,
                 "synthetic": False,
             }
+            if not self.cache_stream:
+                try:
+                    bound = signature.bind(*args, **kwargs)
+                    bound.apply_defaults()
+                    caller_usage = bound.arguments.get("usage")
+                    bound.arguments["usage"] = local_usage
+                    temperature = bound.arguments.get("temperature")
+                    record["temperature"] = (
+                        Config.LLM_TEMPERATURE if temperature is None else temperature
+                    )
+                    record["max_tokens"] = bound.arguments.get("max_tokens")
+                    for token in original(*bound.args, **bound.kwargs):
+                        yield token
+                except Exception as exc:  # noqa: BLE001
+                    record.update(
+                        status="error",
+                        error_type=type(exc).__name__,
+                        error=_safe_error(exc),
+                    )
+                    raise
+                finally:
+                    record["usage"] = _usage_copy(local_usage)
+                    if caller_usage is not None:
+                        caller_usage.clear()
+                        caller_usage.update(local_usage)
+                    record["elapsed_ms"] = round(
+                        (time.perf_counter() - started) * 1000, 1
+                    )
+                    self._record(record)
+                return
             try:
                 bound = signature.bind(*args, **kwargs)
                 bound.apply_defaults()
