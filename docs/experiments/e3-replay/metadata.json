@@ -1,0 +1,153 @@
+{
+  "generated_at": "2026-12-25T00:08:24.304913+08:00",
+  "code_commit": "c429be844727d8bfc1ccd66540daf319607e55ec",
+  "branch": "exp/e3-trigger",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "llm_called": true,
+  "configured_llm_model": "deepseek-flash",
+  "model_id": "deepseek-flash",
+  "model": "deepseek-flash",
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "temperature": 0.0,
+  "rrf_k": 60,
+  "vector_top_k": 30,
+  "keyword_top_k": 80,
+  "fusion_top_n": 30,
+  "rerank_top_n": 12,
+  "returned_top_k": 5,
+  "keyword_reserved": 2,
+  "chunk_size": 1024,
+  "chunk_overlap": 50,
+  "evidence_max_chars": 3000,
+  "fused_dedup_key": [
+    "doc_id",
+    "start_line"
+  ],
+  "returned_dedup_key": [
+    "doc_id",
+    "parent_start_line",
+    "parent_end_line",
+    "chunk_id_if_oversized"
+  ],
+  "documents": 22,
+  "chunks": 865,
+  "chroma_collection": "enterprise_knowledge",
+  "chroma_count": 865,
+  "keyword_rows": 865,
+  "missing_keyword": 0,
+  "database_bytes": 7577600,
+  "data_version": "22 docs / 865 chunks / keyword 865 / missing 0",
+  "experiment": "E3-R",
+  "title": "E3 修复后的受控回放（探索性诊断）",
+  "model_provider": {
+    "id": "deepseek-flash",
+    "name": "DeepSeek-Flash",
+    "platform": "DeepSeek 开放平台",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "agent_capable": true
+  },
+  "temperature_note": "实验进程将 Config.LLM_TEMPERATURE 固定为 0.0；invoke_json 默认 0.0。",
+  "dataset": "docs/experiments/datasets/qa_v2_clean_e3.json",
+  "dataset_sha256": "bdcad6ec7814423b96f43172ecb06f6e15e366160bf14da2dd9fc3219c6d7ccd",
+  "manifest": "docs/experiments/datasets/manifest_clean.json",
+  "manifest_sha256": "dd760c03ec63aef7682c8c2bd3319f99eeb2bd3c6e3006f7581374addc7491d0",
+  "dataset_counts": {
+    "total": 34,
+    "by_type": {
+      "chain": 24,
+      "single_hop": 10
+    },
+    "by_domain": {
+      "aftersale": 7,
+      "common": 6,
+      "finance": 5,
+      "product": 9,
+      "regulation": 7
+    },
+    "needs_round2_true": 24,
+    "needs_round2_false": 10
+  },
+  "query_role": "admin",
+  "history": null,
+  "conditions": [
+    {
+      "name": "Before",
+      "trigger_rule": "coverage_only",
+      "enable_chain_pool": false,
+      "enable_gap_pool": true
+    },
+    {
+      "name": "After",
+      "trigger_rule": "explicit",
+      "enable_chain_pool": true,
+      "enable_gap_pool": true
+    }
+  ],
+  "before_definition": "trigger_rule=coverage_only；仅 coverage=partial/missing 进入缺口池，依赖型待定子问题被记录为 ignored，不进入链式池。",
+  "after_definition": "trigger_rule=explicit + enable_chain_pool + enable_gap_pool；显式 depends_on 与 coverage 缺口均可触发第二轮。",
+  "protocol": "同题共享首次真实规划、首轮子答案与逐字相同提示词的合成响应；不同提示词仍真实调用。Before/After 差异只来自触发规则导致的证据组合变化。",
+  "run_command": "python.exe backend/experiments/run_e3_replay.py --out-dir 'docs\\experiments\\e3-replay' --reuse-results",
+  "retrieval_protocol": "实验进程内串行限速；相同角色/配置/查询的检索结果跨条件复用，首次未命中才真实调用 Embedding + Reranker；限流/网络错误指数退避重试。",
+  "grading_rubric_version": "e3-answer-rubric-v1",
+  "grading_rubric": {
+    "4": "完全正确：required_all 归一化后完整出现且无实质错误",
+    "3": "基本正确：关键数值/要点齐全，仅措辞或格式不同",
+    "2": "部分正确：只答对部分要点或仅列出部分来源数值",
+    "1": "错误：有实质作答但未命中正确要点",
+    "0": "拒答、空答或系统错误（特殊状态，不属于 1~4 的实质质量档）"
+  },
+  "run": {
+    "rows": 68,
+    "conditions": {
+      "Before": 34,
+      "After": 34
+    },
+    "errors": 0,
+    "transient_retry_rows": 0,
+    "fallbacks": 0,
+    "single_hop_standard_paths": 24,
+    "llm_calls_total": 274,
+    "tokens_total": 628566,
+    "usage_missing_calls": 0,
+    "trigger_pool_task_counts": {
+      "gap": 16
+    },
+    "pending_dependencies_detected": 0,
+    "logical_llm_calls_total": 274,
+    "network_llm_calls_total": 137,
+    "replayed_llm_calls_total": 137
+  },
+  "retrieval_cache": {
+    "unique_network_queries": 79,
+    "network_calls": 79,
+    "cache_hits": 91,
+    "retry_attempts": 0,
+    "final_errors": 0,
+    "pace_seconds": 0.8,
+    "max_retries": 6,
+    "retry_backoff_seconds": 10.0
+  },
+  "parent_experiment": "docs/experiments/e3",
+  "experimental": true,
+  "confirmatory": false,
+  "llm_replay_protocol": "按 (接口类型, prompt, temperature, max_tokens) 缓存成功响应；命中回放首次值/流式 token，并按首次 usage 计作一次逻辑调用；新增 synthetic 调用记录，可区分逻辑成本与真实网络成本。",
+  "repairs": {
+    "gap_fallback_without_entities": "coverage=partial/missing 且 key_entities 为空时，回退重查该子问题查询式。",
+    "allow_derived_arithmetic": "仅本实验开启合成算术规则：参与运算原值须逐字来自依据，允许由原值计算差值/合计/占比并给出结果与算式。生产默认关闭。",
+    "paired_replay": "相同 LLM 请求在 Before/After 间只真实调用一次，回放以避免独立运行噪声。"
+  },
+  "llm_response_cache": {
+    "entries": 137,
+    "hits": 137,
+    "misses": 137
+  },
+  "grading_review": {
+    "reviewed": 68,
+    "total": 68,
+    "status": "all_reviewed"
+  },
+  "analysis_generated_at": "2026-12-25T00:09:23.332679+08:00"
+}

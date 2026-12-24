@@ -229,6 +229,8 @@ def _addendum(records: list[dict], metadata: dict) -> str:
         "因此两条件成本按同口径比较。",
         "- `triggered` 仍定义为“安排了二轮检索入口”；另列已执行子题、检到证据与真正"
         "进入子答案 LLM 的数量，避免把空检索误写成有效补查。",
+        "- 回放命中时没有真实网络延迟，因此表中的墙钟耗时只用于确认执行完成，"
+        "不能作为生产 TTFT/总延迟或 After 更快/更慢的证据。",
         "- 本回放没有修改冻结题目、标签、gold_chunks、门槛或索引；"
         "合成算术开关只在本次实验显式开启，生产默认仍关闭。",
         "",
@@ -265,6 +267,28 @@ def _write_outputs(
         metadata,
         output_path=results_path.as_posix(),
         command=metadata.get("run_command") or command,
+    )
+    report_lines = report.splitlines()
+    if report_lines and report_lines[0].startswith("# E3 "):
+        report_lines[0] = "# E3 修复后的受控回放报告（探索性诊断）"
+    report = "\n".join(report_lines) + "\n"
+    report = report.replace(
+        "该开销包含两条件独立规划/coverage 波动，不只是链式池成本。",
+        "受控回放中相同提示词共享首次真实响应，因此该成本差只反映规则导致的"
+        "证据组合差异；本次为 0，说明 E3 视图上两条规则没有产生不同执行路径。",
+    )
+    report = report.replace(
+        "`docs/experiments/e3/judgments.json`",
+        f"`{(out_dir / 'judgments.json').as_posix()}`",
+    )
+    report = report.replace(
+        "`docs/experiments/e3/metadata.json`",
+        f"`{(out_dir / 'metadata.json').as_posix()}`",
+    )
+    report = report.replace(
+        "LLM 调用均为真实请求。缓存用于控制配额与检索波动，不改变 orchestrator 决策逻辑。",
+        "LLM首次出现的提示词真实调用，逐字相同的后续请求回放首次成功结果，"
+        "并按首次 usage 记为逻辑调用；不同提示词仍真实调用。",
     )
     report += _addendum(records, metadata)
     (out_dir / "report.md").write_text(report, encoding="utf-8")
