@@ -722,9 +722,16 @@ def run_question(
 def _base_metadata(rows: list[dict], args, retrieval_stats: dict | None) -> dict:
     metadata = collect_metadata()
     provider = llm.get_active_provider()
-    counts_by_type = Counter(row.get("type") for row in rows)
-    counts_by_domain = Counter(row.get("domain") for row in rows)
     result_rows = [row for row in rows if "condition" in row]
+    if result_rows:
+        unique_questions = {}
+        for row in result_rows:
+            unique_questions.setdefault(row["question_id"], row)
+        dataset_rows = list(unique_questions.values())
+    else:
+        dataset_rows = rows
+    counts_by_type = Counter(row.get("type") for row in dataset_rows)
+    counts_by_domain = Counter(row.get("domain") for row in dataset_rows)
     metadata.update(
         {
             "experiment": "E3",
@@ -747,17 +754,17 @@ def _base_metadata(rows: list[dict], args, retrieval_stats: dict | None) -> dict
             "manifest": MANIFEST_PATH,
             "manifest_sha256": file_sha256(MANIFEST_PATH),
             "dataset_counts": {
-                "total": len(rows),
+                "total": len(dataset_rows),
                 "by_type": dict(sorted(counts_by_type.items())),
                 "by_domain": dict(sorted(counts_by_domain.items())),
                 "needs_round2_true": sum(
                     1
-                    for row in rows
+                    for row in dataset_rows
                     if row.get("needs_round2", row.get("needs_round2_gold")) is True
                 ),
                 "needs_round2_false": sum(
                     1
-                    for row in rows
+                    for row in dataset_rows
                     if row.get("needs_round2", row.get("needs_round2_gold")) is False
                 ),
             },
@@ -813,6 +820,28 @@ def _base_metadata(rows: list[dict], args, retrieval_stats: dict | None) -> dict
                     for row in result_rows
                     if row.get("single_hop") and not row.get("fallback")
                 ),
+                "llm_calls_total": sum(
+                    int(row.get("llm_calls") or 0) for row in result_rows
+                ),
+                "tokens_total": sum(
+                    int((row.get("usage") or {}).get("total_tokens") or 0)
+                    for row in result_rows
+                ),
+                "usage_missing_calls": sum(
+                    int((row.get("usage") or {}).get("usage_missing_calls") or 0)
+                    for row in result_rows
+                ),
+                "trigger_pool_task_counts": dict(
+                    Counter(
+                        pool
+                        for row in result_rows
+                        for pool in ((row.get("trigger_decision") or {}).get("matched_pools") or [])
+                    )
+                ),
+                "pending_dependencies_detected": sum(
+                    bool((row.get("trigger_decision") or {}).get("pending_dependency_ids"))
+                    for row in result_rows
+                ),
             },
             "retrieval_cache": retrieval_stats or {},
         }
@@ -830,25 +859,60 @@ def _judgment_map(path: Path) -> dict[str, dict]:
     }
 
 
-def apply_judgments(records: list[dict], judgments_path: Path) -> list[dict]:
-    """把可审计的逐题复核结果写回内存记录；未复核项保留自动初判。"""
+def _review_overrides(path: Path | None) -> dict:
+    if path is None or not path.exists():
+        return {}
+    return load_json(path)
+
+
+def apply_judgments(
+    records: list[dict],
+    judgments_path: Path,
+    review_overrides_path: Path | None = None,
+) -> list[dict]:
+    """把可审计的逐题复核结果写回内存记录；未复核项保留自动初判。
+
+    review_overrides_path 存在时表示已完成全量助手复核：未单列覆盖的题沿用
+    自动档并标记 reviewed；单列项给最终档与复核理由。自动档始终保留。
+    """
     existing = _judgment_map(judgments_path)
+    review = _review_overrides(review_overrides_path)
+    overrides = review.get("overrides") or {}
+    full_review = bool(review)
+    default_reviewed_rationale = review.get(
+        "default_rationale", "逐题逐答案复核，与自动初判一致。"
+    )
     updated = []
     for row in records:
         key = f"{row['condition']}::{row['question_id']}"
         judgment = existing.get(key) or {}
-        final_level = judgment.get("final_level", row.get("grade_auto", row.get("grade", 0)))
+        override = overrides.get(key) or {}
+        if full_review:
+            final_level = override.get(
+                "final_level", row.get("grade_auto", 0)
+            )
+        else:
+            final_level = judgment.get(
+                "final_level", row.get("grade_auto", row.get("grade", 0))
+            )
         if not isinstance(final_level, int) or not 0 <= final_level <= 4:
             raise ValueError(f"非法判分：{key} -> {final_level}")
         row = dict(row)
         row["grade"] = final_level
-        row["reviewed"] = bool(judgment.get("reviewed", False))
+        row["reviewed"] = bool(
+            full_review or judgment.get("reviewed", False)
+        )
         row["grade_source"] = (
             "assistant_review" if row["reviewed"] else "auto_rubric_v1"
         )
-        row["grade_reason"] = judgment.get(
-            "rationale", row.get("grade_reason_auto", "")
-        )
+        if full_review:
+            row["grade_reason"] = override.get(
+                "rationale", default_reviewed_rationale
+            )
+        else:
+            row["grade_reason"] = judgment.get(
+                "rationale", row.get("grade_reason_auto", "")
+            )
         updated.append(row)
     return updated
 
@@ -859,9 +923,11 @@ def write_judgments(records: list[dict], path: Path) -> dict:
     for row in records:
         key = f"{row['condition']}::{row['question_id']}"
         previous = existing.get(key) or {}
-        reviewed = bool(previous.get("reviewed", row.get("reviewed", False)))
-        final_level = previous.get(
-            "final_level", row.get("grade", row.get("grade_auto", 0))
+        reviewed = bool(
+            row.get("reviewed", False) or previous.get("reviewed", False)
+        )
+        final_level = row.get(
+            "grade", previous.get("final_level", row.get("grade_auto", 0))
         )
         items.append(
             {
@@ -870,8 +936,9 @@ def write_judgments(records: list[dict], path: Path) -> dict:
                 "auto_level": row["grade_auto"],
                 "auto_reason": row["grade_reason_auto"],
                 "final_level": final_level,
-                "rationale": previous.get(
-                    "rationale", row.get("grade_reason", row["grade_reason_auto"])
+                "rationale": row.get(
+                    "grade_reason",
+                    previous.get("rationale", row["grade_reason_auto"]),
                 ),
                 "reviewed": reviewed,
             }
@@ -916,6 +983,18 @@ def summarize_e3(records: list[dict]) -> dict:
         )
         grades = Counter(int(row["grade"]) for row in rows)
         valid = [row for row in rows if not row.get("error")]
+        round_two_entries = [
+            entry
+            for row in rows
+            for entry in _round_two_entries(row.get("trace") or {})
+        ]
+        trigger_pool_tasks = Counter(
+            pool
+            for row in rows
+            for pool in (
+                (row.get("trigger_decision") or {}).get("matched_pools") or []
+            )
+        )
 
         def mean(key: str, source=valid) -> float | None:
             values = [float(row.get(key) or 0) for row in source]
@@ -988,6 +1067,30 @@ def summarize_e3(records: list[dict]) -> dict:
             "fallbacks": sum(bool(row.get("fallback")) for row in rows),
             "single_hop_standard_paths": sum(
                 bool(row.get("single_hop")) and not bool(row.get("fallback"))
+                for row in rows
+            ),
+            "trigger_pool_task_counts": dict(trigger_pool_tasks),
+            "round_two_scheduled_total": len(round_two_entries),
+            "round_two_scheduled_by_pool": dict(
+                Counter(entry.get("pool") for entry in round_two_entries)
+            ),
+            "round_two_with_usage_total": sum(
+                bool(entry.get("usage")) for entry in round_two_entries
+            ),
+            "pending_dependencies_detected": sum(
+                bool(
+                    (row.get("trigger_decision") or {}).get(
+                        "pending_dependency_ids"
+                    )
+                )
+                for row in rows
+            ),
+            "ignored_dependencies_detected": sum(
+                bool(
+                    (row.get("trigger_decision") or {}).get(
+                        "ignored_dependency_ids"
+                    )
+                )
                 for row in rows
             ),
             "by_type": by_type,
@@ -1170,6 +1273,28 @@ def build_e3_report(
 
     lines += [
         "",
+        "## 表 E3-2b 触发来源与操纵检查",
+        "",
+        "| 条件 | 触发题数（gap/chain） | gap 二轮子题 | chain 二轮子题 | 二轮子题中有 LLM usage | 规划产出的待定依赖题 | 被规则忽略的依赖题 | 规划为单跳标准模式 |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for condition in CONDITION_ORDER:
+        if condition not in summary:
+            continue
+        stats = summary[condition]
+        pools = stats["trigger_pool_task_counts"]
+        scheduled = stats["round_two_scheduled_by_pool"]
+        lines.append(
+            f"| {condition} | {pools.get('gap', 0)}/{pools.get('chain', 0)} | "
+            f"{scheduled.get('gap', 0)} | {scheduled.get('chain', 0)} | "
+            f"{stats['round_two_with_usage_total']} | "
+            f"{stats['pending_dependencies_detected']} | "
+            f"{stats['ignored_dependencies_detected']} | "
+            f"{stats['single_hop_standard_paths']} |"
+        )
+
+    lines += [
+        "",
         "## 表 E3-3 答案质量分档",
         "",
         "> 4~1 为四档实质质量；0 是拒答/空答/系统错误的特殊状态，单列以便审计。",
@@ -1287,8 +1412,9 @@ def build_e3_report(
             problem_rows.append(row)
     problem_rows.sort(
         key=lambda row: (
-            not (row["confusion_cell"] in ("FN", "FP")),
+            not (int(row["grade"]) <= 2 or bool(row.get("error"))),
             int(row["grade"]),
+            not (row["confusion_cell"] in ("FN", "FP")),
             row["condition"],
             row["question_id"],
         )
@@ -1310,6 +1436,60 @@ def build_e3_report(
             f"{'触发' if row['triggered_round2'] else '未触发'} | "
             f"{row['grade']} | {row.get('grade_reason') or row.get('error') or ''} | "
             f"{_answer_preview(row.get('answer', ''))} |"
+        )
+
+    lines += ["", "## 关键发现（按本次冻结结果生成）", ""]
+    for condition in CONDITION_ORDER:
+        if condition not in summary:
+            continue
+        stats = summary[condition]
+        fn_rows = [
+            row
+            for row in records
+            if row["condition"] == condition
+            and row["confusion_cell"] == "FN"
+        ]
+        fn_correct = sum(int(row["grade"]) == 4 for row in fn_rows)
+        pools = stats["trigger_pool_task_counts"]
+        lines.append(
+            f"- {condition}：漏触发率 {_pct(stats['miss_rate'])}、过度触发率 "
+            f"{_pct(stats['over_trigger_rate'])}、F1 {_pct(stats['f1'])}；"
+            f"触发 {pools.get('gap', 0) + pools.get('chain', 0)} 题，其中 gap 池 "
+            f"{pools.get('gap', 0)} 题、chain 池 {pools.get('chain', 0)} 题。"
+        )
+        if fn_rows:
+            lines.append(
+                f"  - {condition} 的 {len(fn_rows)} 条标签漏触发中，{fn_correct} 条最终答案"
+                "仍为 4 分；因此 `needs_round2=true` 的未触发不能直接等同于答错。"
+            )
+    chain_hits = sum(
+        stats["trigger_pool_task_counts"].get("chain", 0)
+        for stats in summary.values()
+    )
+    pending_detected = sum(
+        stats["pending_dependencies_detected"] for stats in summary.values()
+    )
+    if chain_hits == 0 and pending_detected == 0:
+        lines.append(
+            "- 操纵检查：两条件均未检测到规划器产出的 `depends_on`，chain 池命中为 0；"
+            "本次所有第二轮都由 coverage 缺口触发。故 Before/After 的观测差异不能归因于"
+            "显式依赖或链式池，二者在本数据上实际都走了 coverage→gap 路径。"
+        )
+    if comparison:
+        complete = comparison["complete_correct"]
+        lines.append(
+            f"- 配对答案：完全正确率 {complete['before_rate']:.2%}→"
+            f"{complete['after_rate']:.2%}（{complete['delta_pp']:+.2f} pp，"
+            f"McNemar p={complete['p_value']:.6f}）；平均分变化 "
+            f"{comparison['score_delta_after_minus_before']:+.4f}，bootstrap 95% CI "
+            f"[{comparison['score_delta_ci_low']:+.4f}, "
+            f"{comparison['score_delta_ci_high']:+.4f}]。"
+        )
+        lines.append(
+            f"- 成本：After 平均多 {comparison['token_delta_after_minus_before']:+.1f} "
+            f"tokens（95% CI [{comparison['token_delta_ci_low']:+.1f}, "
+            f"{comparison['token_delta_ci_high']:+.1f}]）；"
+            "该开销包含两条件独立规划/coverage 波动，不只是链式池成本。"
         )
 
     lines += [
@@ -1395,6 +1575,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     results_path = out_dir / "results.jsonl"
     judgments_path = out_dir / "judgments.json"
+    review_overrides_path = out_dir / "manual_review.json"
     metadata_path = out_dir / "metadata.json"
     report_path = out_dir / "report.md"
 
@@ -1423,11 +1604,26 @@ def main() -> None:
         if not results_path.exists():
             raise FileNotFoundError(results_path)
         records = load_jsonl(results_path)
-        records = apply_judgments(records, judgments_path)
+        records = apply_judgments(
+            records, judgments_path, review_overrides_path
+        )
         write_jsonl(results_path, records)
         write_judgments(records, judgments_path)
         existing_metadata = load_json(metadata_path) if metadata_path.exists() else {}
-        metadata = existing_metadata or _base_metadata(all_rows, args, {})
+        metadata = _base_metadata(
+            records,
+            args,
+            existing_metadata.get("retrieval_cache") or {},
+        )
+        for key in (
+            "generated_at",
+            "code_commit",
+            "model_provider",
+            "retrieval_cache",
+            "run_command",
+        ):
+            if key in existing_metadata:
+                metadata[key] = existing_metadata[key]
         metadata["analysis_generated_at"] = datetime.now().astimezone().isoformat()
         metadata["grading_review"] = {
             "reviewed": sum(bool(row.get("reviewed")) for row in records),
@@ -1550,7 +1746,9 @@ def main() -> None:
             condition_index.get(row["condition"], 10**9),
         )
     )
-    all_records = apply_judgments(all_records, judgments_path)
+    all_records = apply_judgments(
+        all_records, judgments_path, review_overrides_path
+    )
     write_jsonl(results_path, all_records)
     judgments = write_judgments(all_records, judgments_path)
     metadata = _base_metadata(all_records, args, retrieval_stats)

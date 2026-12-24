@@ -1,0 +1,619 @@
+{
+  "rubric_version": "e3-answer-rubric-v1",
+  "review_status": "all_reviewed",
+  "reviewer_note": "0 为拒答/空/系统错误特殊状态；1~4 为实质答案质量档。",
+  "items": [
+    {
+      "condition": "Before",
+      "question_id": "v2-fin-c01",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 2,
+      "rationale": "列对两年营业收入并给出差额算式，但未算出 61,689,280 千元，属部分完成。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-fin-c01",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 2,
+      "rationale": "列对两年营业收入并给出差额算式，但明确不写计算结果，未答出 61,689,280 千元。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-fin-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确列出两年归母净利润并算出增加 21,456,600 千元；附带亿元换算正确。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-fin-c02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-fin-c03",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 2,
+      "rationale": "定位到 2024/2025 研发投入并给出计算式，但未算出增加 3,539,825 千元。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-fin-c03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-fin-c04",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 2,
+      "rationale": "列对动力电池与储能电池收入并写出相加式，但未给出合计 378,946,189 千元。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-fin-c04",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 0,
+      "rationale": "最终以单位不明确为由拒绝给出合计；虽列出部分数据，但没有回答可计算的最终数值，按拒答记 0。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-fin-c05",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 2,
+      "rationale": "正确给出境内 69.40%、境外 30.60% 及相减式，但未算出高 38.80 个百分点。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-fin-c05",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 2,
+      "rationale": "正确给出境内 69.40%、境外 30.60% 及相减式，但未算出高 38.80 个百分点。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出系统质保 10 年或 8000 次与电芯循环寿命 ≥12000 次，并判定不一致；补充 35℃ 口径不改变结论。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出系统质保 10 年或 8000 次与电芯循环寿命 ≥12000 次，并判定不一致；补充 35℃ 口径不改变结论。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-c03",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "明确回答一致并给出两处均为 8 年或 16 万公里。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-c03",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "明确回答主要部件口径一致并给出 8 年或 16 万公里；额外口径说明不改变结论。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-c04",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 4,
+      "rationale": "正确由 12 min 与 16 min 算出 4C 快充快 4 分钟。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-c04",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 4,
+      "rationale": "正确由 12 min 与 16 min 算出 4C 快充快 4 分钟。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-c05",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确由 170℃ 与 130℃ 算出高 40℃。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-c05",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确由 170℃ 与 130℃ 算出高 40℃。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-aft-c01",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 3,
+      "rationale": "正确指出主要部件均为 10 年或 8000 次循环，但结论使用“基本一致/不能说所有表述完全一致”，对限定问题表述不够确定。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-aft-c01",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "明确回答主要部件质保一致，并正确给出均为 10 年或 8000 次循环。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-aft-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "明确一致并给出 30 分钟内联系客户、24 小时内到场。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-aft-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "明确一致并给出 30 分钟内联系客户、24 小时内到场。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-aft-c03",
+      "auto_level": 3,
+      "auto_reason": "关键短语齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "最终正确给出液冷每季度、BMS/PCS 每半年；分项缺失说明不影响最终答案。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-aft-c03",
+      "auto_level": 3,
+      "auto_reason": "关键短语齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "最终正确给出液冷每季度、BMS/PCS 每半年；分项缺失说明不影响最终答案。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-aft-c04",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出停产后备件供应 5 年、维修记录保存不少于 5 年。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-aft-c04",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出停产后备件供应 5 年、维修记录保存不少于 5 年；附加缺失说明不改变结论。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-aft-c05",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 4,
+      "rationale": "正确给出 35℃ 为 ≥8000 次、25℃ 为 ≥12000 次，并算出少 4000 次。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-aft-c05",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 0,
+      "rationale": "只给出两个下限并明确不能写出具体差值，最终拒绝回答所问的少多少次，按拒答记 0。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-com-c01",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出 2025 年核心运营覆盖范围一和范围二、2035 年价值链覆盖范围三。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-com-c01",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出 2025 年核心运营覆盖范围一和范围二、2035 年价值链覆盖范围三。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-com-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确判定两份文件一致，并列出 5/10/15 天。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-com-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确判定两份文件一致，并列出 5/10/15 天。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-com-c03",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出全球员工 185,839 人、研发人员占比 12.32%。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-com-c03",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出全球员工 185,839 人、研发人员占比 12.32%。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-com-c04",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 4,
+      "rationale": "正确列出 A 股 2018 年、H 股 2025 年，并算出相差 7 年。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-com-c04",
+      "auto_level": 2,
+      "auto_reason": "仅命中部分关键事实或来源数值",
+      "final_level": 4,
+      "rationale": "正确列出 A 股 2018 年、H 股 2025 年，并算出相差 7 年。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-com-c05",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出在职员工 185,839 人、其中母公司 16,233 人。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-com-c05",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出在职员工 185,839 人、其中母公司 16,233 人。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-reg-c01",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确列出 10 天与 5 天，并算出多 5 天。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-reg-c01",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确列出 10 天与 5 天，并算出多 5 天。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-reg-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出住宿 350 元/天、伙食补助 100 元/天。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-reg-c02",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出住宿 350 元/天、伙食补助 100 元/天。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-reg-c03",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出申诉第一步 5 个工作日内提出、直属上级 3 个工作日内答复；另一制度说明不改变专项规则答案。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-reg-c03",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出申诉第一步 5 个工作日内提出、直属上级 3 个工作日内答复；另一制度说明不改变专项规则答案。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-reg-c04",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出迟到/早退超过 30 分钟按旷工半天、旷工半天扣当日基本工资 200%。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-reg-c04",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出迟到/早退超过 30 分钟按旷工半天、旷工半天扣当日基本工资 200%；另一表述差异已如实区分。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-reg-c05",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出单程交通超过 8 小时或任务紧急，并经分管领导批准。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-reg-c05",
+      "auto_level": 3,
+      "auto_reason": "参考答案中的关键数值齐全，但措辞或格式不同",
+      "final_level": 4,
+      "rationale": "正确给出单程交通超过 8 小时或任务紧急，并经分管领导批准。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-s02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-s02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-s03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-s03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-s04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-s04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-s05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-s05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-pro-s06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-pro-s06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-aft-s04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-aft-s04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-aft-s06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-aft-s06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-com-s05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-com-s05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-reg-s03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-reg-s03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "v2-reg-s06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "v2-reg-s06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    }
+  ]
+}

@@ -144,6 +144,33 @@ def test_report_and_judgment_override_are_reproducible():
         assert all(row["reviewed"] for row in updated)
         assert all(row["grade_source"] == "assistant_review" for row in updated)
 
+        override_path = Path(directory) / "manual_review.json"
+        override_path.write_text(
+            json.dumps(
+                {
+                    "default_rationale": "逐题复核，与自动初判一致。",
+                    "overrides": {
+                        "Before::p1": {
+                            "final_level": 3,
+                            "rationale": "有轻微表述问题",
+                        }
+                    },
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        fresh = [dict(row, grade=row["grade_auto"], reviewed=False) for row in records]
+        updated = run_e3.apply_judgments(fresh, path, override_path)
+        changed = next(row for row in updated if row["condition"] == "Before" and row["question_id"] == "p1")
+        unchanged = next(row for row in updated if row["condition"] == "After" and row["question_id"] == "p1")
+        assert changed["grade"] == 3
+        assert changed["grade_reason"] == "有轻微表述问题"
+        assert changed["grade_auto"] == 4
+        assert unchanged["grade"] == unchanged["grade_auto"] == 4
+        assert unchanged["grade_reason"] == "逐题复核，与自动初判一致。"
+        assert all(row["reviewed"] for row in updated)
+
 
 def test_llm_instrumentation_forwards_usage_and_restores(monkeypatch):
     def fake_invoke_json(prompt, temperature=0.0, max_tokens=None, usage=None):
