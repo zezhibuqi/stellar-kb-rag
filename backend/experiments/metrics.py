@@ -101,6 +101,14 @@ def summarize_records(
             "gold_chunk_raw_any_rate": _rate_optional(
                 valid, "gold_chunk_raw_any_hit"
             ),
+            "gold_chunk_context_rate": _rate_optional(
+                valid, "gold_chunk_in_context"
+            ),
+            "injected_chars_avg": _mean_optional(valid, "injected_chars"),
+            "extra_context_chars_avg": _mean_optional(
+                valid, "extra_context_chars"
+            ),
+            "context_count_avg": _mean_optional(valid, "context_count"),
             "answer_text_hit_rate": _rate(
                 valid, "answer_text_hit", legacy="hit"
             ),
@@ -303,3 +311,8 @@ def _rr_mean_optional(rows: list[dict], key: str) -> float | None:
     if not rows or not any(key in row for row in rows):
         return None
     return _rr_mean(rows, key)
+
+
+def _mean_optional(rows: list[dict], key: str) -> float | None:
+    values = [float(row[key]) for row in rows if row.get(key) is not None]
+    return _mean(values)

@@ -126,8 +126,10 @@ def hybrid_retrieve_with_permission(
     user_role: str,
     retrieval_mode: str = "hybrid",
     rerank: bool = True,
-    keyword_seat: bool = True,
+    keyword_seat: bool = False,
     include_candidates: bool = False,
+    seat_strategy: str | None = None,
+    include_pre_seat: bool = False,
 ) -> dict:
     """标准模式、评测与实验共用的检索入口，返回工具完整结构。
 
@@ -143,6 +145,8 @@ def hybrid_retrieve_with_permission(
         rerank=rerank,
         keyword_seat=keyword_seat,
         include_candidates=include_candidates,
+        seat_strategy=seat_strategy,
+        include_pre_seat=include_pre_seat,
     )
     return search(query)
 
@@ -152,7 +156,8 @@ def hybrid_search_with_permission(
     user_role: str,
     retrieval_mode: str = "hybrid",
     rerank: bool = True,
-    keyword_seat: bool = True,
+    keyword_seat: bool = False,
+    seat_strategy: str | None = None,
 ) -> list[dict]:
     """保持既有调用契约的列表入口；默认仍为混合检索 + 重排。"""
     result = hybrid_retrieve_with_permission(
@@ -161,6 +166,7 @@ def hybrid_search_with_permission(
         retrieval_mode=retrieval_mode,
         rerank=rerank,
         keyword_seat=keyword_seat,
+        seat_strategy=seat_strategy,
     )
     return list(result.get("items") or [])
 

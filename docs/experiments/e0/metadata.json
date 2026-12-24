@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T22:34:38.912287+08:00",
-  "code_commit": "36dea871dce59209584a8022967cfcb7681fd298",
-  "branch": "exp/harness",
+  "generated_at": "2026-12-24T22:00:29.498671+08:00",
+  "code_commit": "0083a02f8d04f530f03965a761598149ebccdf3c",
+  "branch": "exp/e1-seat",
   "python": "3.12.16",
   "platform": "Windows-11-10.0.26100-SP0",
   "llm_called": false,

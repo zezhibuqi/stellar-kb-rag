@@ -7,6 +7,7 @@
 """
 
 import logging
+import math
 import re
 
 from config import Config
@@ -235,6 +236,53 @@ def search_bm25_global(
         )
     )
     return {"rows": rows, "mode": "match" if rows else "none"}
+
+
+def term_statistics(
+    terms: list[str], domains: list[str] | None = None
+) -> dict:
+    """统计关键词在可访问语料中的文档频率与 IDF，供席位门槛使用。"""
+    conn = get_connection()
+    corpus_params: list = []
+    corpus_where = ""
+    if domains:
+        placeholders = ", ".join("?" for _ in domains)
+        corpus_where = f" WHERE domain IN ({placeholders})"
+        corpus_params.extend(domains)
+    corpus_chunks = int(
+        conn.execute(
+            f"SELECT COUNT(*) FROM chunk_index{corpus_where}", corpus_params
+        ).fetchone()[0]
+    )
+    frequencies: dict[str, int] = {}
+    for term in dict.fromkeys(terms):
+        if not term:
+            continue
+        params: list = []
+        where = _domain_clause(domains, params)
+        if len(term) >= _MIN_MATCH_LEN:
+            match_query = build_match_query([term])
+            count = conn.execute(
+                f"SELECT COUNT(*) FROM chunk_index "
+                f"WHERE chunk_index MATCH ?{where}",
+                [match_query] + params,
+            ).fetchone()[0]
+        else:
+            like = f"%{_escape_like(term)}%"
+            count = conn.execute(
+                f"SELECT COUNT(*) FROM chunk_index "
+                f"WHERE content LIKE ? ESCAPE '\\'{where}",
+                [like] + params,
+            ).fetchone()[0]
+        frequencies[term] = int(count)
+    return {
+        "corpus_chunks": corpus_chunks,
+        "document_frequency": frequencies,
+        "idf": {
+            term: math.log((corpus_chunks + 1) / (df + 1)) + 1
+            for term, df in frequencies.items()
+        },
+    }
 
 
 def index_document(doc_id: int) -> int:

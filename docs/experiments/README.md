@@ -21,6 +21,8 @@
 - `backend/experiments/report.py`：E0/E1 Markdown 报告。
 - `backend/experiments/run_e0.py`：clean test 的 E0。
 - `backend/experiments/run_e1.py`：clean test 的 E1 受控矩阵。
+- `backend/seat_policy.py`：S0~S5 席位策略、门槛与纯函数回放。
+- `backend/experiments/run_e1_seat.py`：一次重排捕获 + S0~S5 离线回放。
 
 ## 目录约定
 
@@ -34,6 +36,12 @@ docs/experiments/e0/
 └── report.md
 
 docs/experiments/e1/
+├── README.md
+├── metadata.json
+├── results.jsonl
+└── report.md
+
+docs/experiments/e1-seat/
 ├── README.md
 ├── metadata.json
 ├── results.jsonl

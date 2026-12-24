@@ -23,7 +23,8 @@
   --report docs\experiments\e0\legacy_eval_report.md `
   --out docs\experiments\e0\legacy_eval_results.jsonl `
   --data-version "qa_v2.1-clean" `
-  --retrieval-mode hybrid --rerank on --keyword-seat on --scoring gold_chunk
+  --retrieval-mode hybrid --rerank on --keyword-seat off --seat-strategy off `
+  --scoring gold_chunk
 
 .\.venv\Scripts\python.exe backend\experiments\run_e0.py `
   --golden docs\experiments\datasets\qa_v2_clean_e1.json `
@@ -33,10 +34,10 @@
 
 ## 结果
 
-- 官方 `eval.py` gold_chunk：Hit@5 92.22%，MRR@5 0.7669。
-- 共享 harness hybrid：Hit@5 92.22%，MRR@5 0.7594。
-- Hit@5 逐题完全一致（0/0/90）；MRR 差 -0.0074，仅因 `v2-fin-c01`
-  在两次独立在线 Reranker 调用中由第 1 名变为第 3 名。
+- 官方 `eval.py` gold_chunk（seat off）：Hit@5 95.56%，MRR@5 0.7933。
+- 共享 harness hybrid（seat off）：Hit@5 95.56%，MRR@5 0.7822。
+- Hit@5 逐题完全一致（0/0/90）；MRR 差 -0.0111，仅因 `v2-fin-c01`、
+  `v2-reg-c01` 在两次独立在线 Reranker 调用中由第 1 名变为第 2 名。
 - C1 纯向量：Gold Chunk Hit@5 93.33%，MRR@5 0.7800。
 
 ## 产物
