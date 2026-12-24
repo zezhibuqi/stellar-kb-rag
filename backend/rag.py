@@ -176,46 +176,71 @@ def _join_prefix(*parts: str) -> str:
     return "\n\n".join(part for part in parts if part)
 
 
-def _fixed_answer(text: str, sources: list, stream: bool):
+def _fixed_answer(
+    text: str, sources: list, stream: bool, usage: dict | None = None
+):
     """固定话术（越权/无结果/无资料），不调用 LLM，保持流式格式一致。"""
     if stream:
         def generate():
             """按 SSE 事件序列输出固定话术与来源，形状与 LLM 生成路径完全一致。"""
             yield json.dumps({"token": text}, ensure_ascii=False)
-            yield json.dumps({"done": True, "sources": sources}, ensure_ascii=False)
+            done = {"done": True, "sources": sources}
+            if usage is not None:
+                done["usage"] = dict(usage)
+            yield json.dumps(done, ensure_ascii=False)
 
         return generate()
-    return {"answer": text, "sources": sources}
+    result = {"answer": text, "sources": sources}
+    if usage is not None:
+        result["usage"] = dict(usage)
+    return result
 
 
 def _prefixed_llm_answer(
-    prefix: str, prompt: str, sources: list, stream: bool, temperature=None
+    prefix: str,
+    prompt: str,
+    sources: list,
+    stream: bool,
+    temperature=None,
+    usage: dict | None = None,
 ):
-    """前缀 + LLM 生成（前缀先作为 token 输出）。"""
+    """前缀 + LLM 生成（前缀先作为 token 输出）。
+
+    usage 只由实验/评测调用方显式传入：流式路径把它透传给 ``llm.stream``，并随
+    done 事件回传；非流式路径随结果回传。默认调用不请求流式 usage，返回结构也不变。
+    """
     if stream:
         def generate():
             """先吐前缀（如越权提示），再逐 token 转发模型输出，最后发 done 事件。"""
             if prefix:
                 yield json.dumps({"token": prefix + "\n\n"}, ensure_ascii=False)
-            tokens = (
-                llm.stream(prompt, temperature=temperature)
-                if temperature is not None
-                else llm.stream(prompt)
-            )
+            stream_kwargs = {}
+            if temperature is not None:
+                stream_kwargs["temperature"] = temperature
+            if usage is not None:
+                stream_kwargs["usage"] = usage
+            tokens = llm.stream(prompt, **stream_kwargs)
             for token in tokens:
                 yield json.dumps({"token": token}, ensure_ascii=False)
-            yield json.dumps({"done": True, "sources": sources}, ensure_ascii=False)
+            done = {"done": True, "sources": sources}
+            if usage is not None:
+                done["usage"] = dict(usage)
+            yield json.dumps(done, ensure_ascii=False)
 
         return generate()
-    answer = (
-        llm.invoke(prompt, temperature=temperature)
-        if temperature is not None
-        else llm.invoke(prompt)
-    )
-    return {
+    invoke_kwargs = {}
+    if temperature is not None:
+        invoke_kwargs["temperature"] = temperature
+    if usage is not None:
+        invoke_kwargs["usage"] = usage
+    answer = llm.invoke(prompt, **invoke_kwargs)
+    result = {
         "answer": (prefix + "\n\n" + answer) if prefix else answer,
         "sources": sources,
     }
+    if usage is not None:
+        result["usage"] = dict(usage)
+    return result
 
 
 def answer_question(
@@ -223,8 +248,13 @@ def answer_question(
     history: list | None = None,
     user_role: str = "employee",
     stream: bool = False,
+    usage: dict | None = None,
 ):
-    """意图路由 → 订单查询 / 知识检索 → 合并上下文 → LLM 生成。"""
+    """意图路由 → 订单查询 / 知识检索 → 合并上下文 → LLM 生成。
+
+    usage：可选的调用方字典。显式传入时，生成步骤的 token 用量写入该字典，并随
+    非流式结果 / 流式 done 事件回传；默认 None 时请求与返回结构与生产路径一致。
+    """
     route = order_qa.route_question(question, history)
     intent = route["intent"]
 
@@ -240,7 +270,9 @@ def answer_question(
             if intent == "mixed":
                 refusal_prefix = order_qa.ORDER_FORBIDDEN_ANSWER
             else:
-                return _fixed_answer(order_qa.ORDER_FORBIDDEN_ANSWER, [], stream)
+                return _fixed_answer(
+                    order_qa.ORDER_FORBIDDEN_ANSWER, [], stream, usage=usage
+                )
         else:
             result = prep["result"]
             order_hit = bool(result.get("rows")) or (
@@ -266,31 +298,52 @@ def answer_question(
 
     if intent == "knowledge":
         if not vector_sources:
-            return _fixed_answer(_join_prefix(prefix, NO_ANSWER), [], stream)
+            return _fixed_answer(
+                _join_prefix(prefix, NO_ANSWER), [], stream, usage=usage
+            )
         prompt = build_prompt(question, history, knowledge_context)
         return _prefixed_llm_answer(
-            prefix, prompt, vector_sources, stream, answer_temperature
+            prefix,
+            prompt,
+            vector_sources,
+            stream,
+            answer_temperature,
+            usage=usage,
         )
 
     if intent == "order":
         if not order_hit:
-            return _fixed_answer(order_qa.NO_RESULT_ANSWER, db_sources, stream)
+            return _fixed_answer(
+                order_qa.NO_RESULT_ANSWER, db_sources, stream, usage=usage
+            )
         prompt = build_prompt(question, history, order_context)
         return _prefixed_llm_answer(
-            prefix, prompt, db_sources, stream, answer_temperature
+            prefix,
+            prompt,
+            db_sources,
+            stream,
+            answer_temperature,
+            usage=usage,
         )
 
     # intent == "mixed"
     if refusal_prefix:
         if not vector_sources:
-            return _fixed_answer(prefix, [], stream)
+            return _fixed_answer(prefix, [], stream, usage=usage)
         prompt = build_prompt(question, history, knowledge_context)
         return _prefixed_llm_answer(
-            prefix, prompt, vector_sources, stream, answer_temperature
+            prefix,
+            prompt,
+            vector_sources,
+            stream,
+            answer_temperature,
+            usage=usage,
         )
 
     if not order_hit and not vector_sources:
-        return _fixed_answer(order_qa.NO_RESULT_ANSWER, db_sources, stream)
+        return _fixed_answer(
+            order_qa.NO_RESULT_ANSWER, db_sources, stream, usage=usage
+        )
 
     if not order_hit:
         prompt = build_prompt(question, history, knowledge_context)
@@ -300,6 +353,7 @@ def answer_question(
             vector_sources + db_sources,
             stream,
             answer_temperature,
+            usage=usage,
         )
 
     context_parts = [order_context]
@@ -307,5 +361,10 @@ def answer_question(
         context_parts.append("【知识库检索结果】\n" + knowledge_context)
     prompt = build_prompt(question, history, "\n\n".join(context_parts))
     return _prefixed_llm_answer(
-        prefix, prompt, vector_sources + db_sources, stream, answer_temperature
+        prefix,
+        prompt,
+        vector_sources + db_sources,
+        stream,
+        answer_temperature,
+        usage=usage,
     )

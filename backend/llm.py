@@ -199,9 +199,15 @@ def _record_usage(target: dict | None, response) -> None:
 
 
 def invoke(
-    prompt: str, temperature: float | None = None, max_tokens: int | None = None
+    prompt: str,
+    temperature: float | None = None,
+    max_tokens: int | None = None,
+    usage: dict | None = None,
 ) -> str:
     """非流式生成；返回空内容时显式报错（多为思考型模型推理耗尽 max_tokens）。
+
+    usage：可选字典，调用方传入后由本函数填入本次调用的 token 用量（供 trace /
+    实验记录使用）；不传时不改变请求和返回契约。
 
     刻意不做「返回空字符串」的静默降级：空回答会被前端当成正常结果展示。
     """
@@ -216,6 +222,7 @@ def invoke(
         temperature=temperature,
         max_tokens=max_tokens,
     )
+    _record_usage(usage, response)
     content = response.choices[0].message.content
     if not content:
         raise RuntimeError("模型未返回内容（推理可能耗尽 max_tokens，请调大 LLM_MAX_TOKENS）")
