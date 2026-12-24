@@ -343,26 +343,21 @@ def test_interleave_keyword_hits_selects_two_rarest_terms():
 
 
 def test_keyword_seat_switch_controls_post_rerank_interleave(monkeypatch):
-    """实验开关关闭时不调用关键词席位，并记录 effective=False。"""
+    """默认关闭 seat；keyword_seat=True 兼容映射为 legacy_early。"""
     doc_id = _seed_table()
     keyword_index.index_document(doc_id)
-    calls = []
-    original = agent_tools.interleave_keyword_hits
+    default = agent_tools.build_knowledge_search("admin")("净利润")
+    assert default["retrieval"]["seat_strategy_effective"] == "off"
+    assert default["retrieval"]["keyword_seat_effective"] is False
 
-    def wrapped(ranked, keyword_rows):
-        calls.append(len(keyword_rows))
-        return original(ranked, keyword_rows)
-
-    monkeypatch.setattr(agent_tools, "interleave_keyword_hits", wrapped)
     on = agent_tools.build_knowledge_search(
         "admin", keyword_seat=True
     )("净利润")
-    assert calls == [1]
+    assert on["retrieval"]["seat_strategy_effective"] == "legacy_early"
     assert on["retrieval"]["keyword_seat_effective"] is True
 
-    calls.clear()
     off = agent_tools.build_knowledge_search(
         "admin", keyword_seat=False
     )("净利润")
-    assert calls == []
+    assert off["retrieval"]["seat_strategy_effective"] == "off"
     assert off["retrieval"]["keyword_seat_effective"] is False

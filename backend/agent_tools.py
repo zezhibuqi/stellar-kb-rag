@@ -13,6 +13,7 @@ import logging
 import chroma_store
 import keyword_index
 import order_qa
+import seat_policy
 from config import Config
 from langchain_core.documents import Document
 from models import get_allowed_domains
@@ -158,16 +159,22 @@ def build_knowledge_search(
     candidates: int | None = None,
     retrieval_mode: str = "hybrid",
     rerank: bool = True,
-    keyword_seat: bool = True,
+    keyword_seat: bool = False,
     include_candidates: bool = False,
+    seat_strategy: str | None = None,
+    include_pre_seat: bool = False,
 ):
     """知识检索工具：权限过滤 → 通道召回 → 融合/重排 → 证据展开与去重。
 
     retrieval_mode 仅供评测实验切换；默认 hybrid 与现行生产行为一致。
-    keyword_seat 控制重排后的关键词席位保护，默认开启；rerank=False 时无席位。
+    生产默认关闭席位；keyword_seat=True 兼容映射为 legacy_early。
+    seat_strategy 显式指定 S0~S5 策略；include_pre_seat 供离线回放捕获。
     include_candidates=True 时额外返回融合候选、各通道原始行与席位归因。
     """
     limit = candidates if candidates is not None else Config.AGENT_SEARCH_CANDIDATES
+    resolved_strategy = seat_policy.resolve_strategy(
+        seat_strategy, keyword_seat
+    )
     if retrieval_mode not in RETRIEVAL_MODES:
         raise ValueError(f"未知检索模式：{retrieval_mode}")
 
@@ -274,6 +281,41 @@ def build_knowledge_search(
             Config.AGENT_FUSION_TOP_N,
             channel_names=channel_names,
         )
+        fused_by_key = {
+            (row.get("doc_id"), row.get("start_line")): row for row in fused
+        }
+        for row in keyword_rows:
+            row["evidence_unit_key"] = list(
+                chroma_store.evidence_unit_key(
+                    row.get("doc_id"),
+                    row.get("parent_start_line"),
+                    row.get("parent_end_line"),
+                    row.get("chunk_id"),
+                )
+            )
+            fused_row = fused_by_key.get((row.get("doc_id"), row.get("start_line")))
+            if fused_row:
+                row["rrf_score"] = fused_row.get("rrf_score")
+                row["source_channels"] = list(
+                    fused_row.get("source_channels") or []
+                )
+                row["rrf_key"] = fused_row.get("rrf_key")
+
+        needs_term_stats = bool(
+            include_candidates
+            or include_pre_seat
+            or resolved_strategy in ("gated_early", "gated_last", "extra_context")
+        )
+        if needs_term_stats and keyword_rows:
+            terms = sorted(
+                {row.get("matched_term", "") for row in keyword_rows if row.get("matched_term")}
+            )
+            stats = keyword_index.term_statistics(terms, allowed_domains)
+            for row in keyword_rows:
+                term = row.get("matched_term", "")
+                row["term_df"] = stats["document_frequency"].get(term)
+                row["term_idf"] = stats["idf"].get(term)
+
         candidate_snapshot = [dict(row) for row in fused] if include_candidates else []
         raw_channels_snapshot = (
             {
@@ -308,54 +350,73 @@ def build_knowledge_search(
             )
             for row in fused
         ]
-        seat_effective = bool(
-            rerank
-            and keyword_seat
-            and retrieval_mode in ("hybrid", "keyword")
+        effective_strategy = (
+            resolved_strategy
+            if rerank and retrieval_mode in ("hybrid", "keyword")
+            else "off"
         )
+        seat_effective = effective_strategy != "off"
         if rerank:
             ranked = rerank_top_n(
                 documents, query, top_n=Config.AGENT_RERANK_TOP_N
             )
-            if seat_effective:
-                ordered = interleave_keyword_hits(ranked, keyword_rows)
-            else:
-                ordered = [_row_from_document(document) for document in ranked]
+            ranked_rows = []
+            for rank, document in enumerate(ranked, start=1):
+                row = _row_from_document(document)
+                row["pre_seat_rank"] = rank
+                row["evidence_unit_key"] = list(
+                    chroma_store.evidence_unit_key(
+                        row.get("doc_id"),
+                        row.get("parent_start_line"),
+                        row.get("parent_end_line"),
+                        row.get("chunk_id"),
+                    )
+                )
+                ranked_rows.append(row)
+            ranked_by_key = {
+                (row.get("doc_id"), row.get("start_line")): row
+                for row in ranked_rows
+            }
+            for row in keyword_rows:
+                reranked_row = ranked_by_key.get(
+                    (row.get("doc_id"), row.get("start_line"))
+                )
+                row["pre_seat_rank"] = (
+                    reranked_row.get("pre_seat_rank") if reranked_row else None
+                )
+            seat_result = seat_policy.apply_seat_strategy(
+                ranked_rows,
+                keyword_rows,
+                effective_strategy,
+                query,
+                limit=limit,
+                max_reserved=Config.AGENT_KEYWORD_RESERVED,
+            )
         else:
             ranked = []
-            ordered = documents
-
-        inserted_seats = []
-        for position, candidate in enumerate(ordered, start=1):
-            if isinstance(candidate, Document):
-                candidate = _row_from_document(candidate)
-            if candidate.get("keyword_seat"):
-                inserted_seats.append(
-                    {
-                        "position": position,
-                        "seat_order": candidate.get("keyword_seat_order"),
-                        "matched_term": candidate.get("matched_term", ""),
-                        "doc_id": candidate.get("doc_id"),
-                        "chunk_id": candidate.get("chunk_id"),
-                        "start_line": candidate.get("start_line"),
-                    }
+            ranked_rows = []
+            for rank, document in enumerate(documents, start=1):
+                row = _row_from_document(document)
+                row["pre_seat_rank"] = rank
+                row["evidence_unit_key"] = list(
+                    chroma_store.evidence_unit_key(
+                        row.get("doc_id"),
+                        row.get("parent_start_line"),
+                        row.get("parent_end_line"),
+                        row.get("chunk_id"),
+                    )
                 )
-
-        # 重排后为关键词字面命中保留席位（见 interleave_keyword_hits 的说明）
-        items: list[dict] = []
-        seen: set = set()
-        for candidate in ordered:
-            if isinstance(candidate, Document):
-                candidate = _row_from_document(candidate)
-            key = chroma_store.evidence_unit_key(
-                candidate.get("doc_id"),
-                candidate.get("parent_start_line"),
-                candidate.get("parent_end_line"),
-                candidate.get("chunk_id"),
+                ranked_rows.append(row)
+            seat_result = seat_policy.apply_seat_strategy(
+                ranked_rows,
+                [],
+                "off",
+                query,
+                limit=limit,
+                max_reserved=Config.AGENT_KEYWORD_RESERVED,
             )
-            if key in seen:
-                continue
-            seen.add(key)
+
+        def expand_row(candidate: dict) -> dict:
             text = chroma_store.expand_evidence_unit(
                 candidate.get("doc_id"),
                 candidate.get("parent_start_line"),
@@ -363,42 +424,59 @@ def build_knowledge_search(
                 candidate.get("start_line"),
                 matched_text=candidate.get("matched_text"),
             )
-            items.append(
-                {
-                    **candidate,
-                    "text": text or candidate.get("text", ""),
-                    "matched_text": candidate.get("matched_text")
-                    or candidate.get("text", ""),
-                }
-            )
-            if len(items) >= limit:
-                break
-        retained_seats = sum(1 for item in items if item.get("keyword_seat"))
+            return {
+                **candidate,
+                "text": text or candidate.get("text", ""),
+                "matched_text": candidate.get("matched_text")
+                or candidate.get("text", ""),
+            }
+
+        items = [expand_row(row) for row in seat_result["selected_rows"]]
+        extra_context = [expand_row(row) for row in seat_result["extra_rows"]]
+        seat_audit = seat_result["audit"]
         seat_info = {
-            "requested": keyword_seat,
+            **seat_audit,
+            "requested": resolved_strategy != "off",
             "effective": seat_effective,
             "configured_reserved": Config.AGENT_KEYWORD_RESERVED,
-            "inserted_count": len(inserted_seats),
-            "retained_count": retained_seats,
-            "inserted": inserted_seats,
+            "keyword_seat": seat_effective,
         }
+        pre_seat_snapshot = (
+            [dict(row) for row in ranked_rows] if include_pre_seat else []
+        )
+        seat_keyword_snapshot = (
+            [dict(row) for row in keyword_rows] if include_pre_seat else []
+        )
+        optional_payload = {}
+        if include_candidates:
+            optional_payload.update(
+                {
+                    "candidates": candidate_snapshot,
+                    "raw_channels": raw_channels_snapshot,
+                }
+            )
+        if include_candidates or include_pre_seat:
+            optional_payload["seat_info"] = seat_info
+        if include_pre_seat:
+            optional_payload["pre_seat_ranked"] = pre_seat_snapshot
+            optional_payload["seat_keyword_rows"] = seat_keyword_snapshot
 
         return {
             "status": STATUS_OK if items else STATUS_EMPTY,
             "items": items,
-            **(
-                {
-                    "candidates": candidate_snapshot,
-                    "raw_channels": raw_channels_snapshot,
-                    "seat_info": seat_info,
-                }
-                if include_candidates
-                else {}
-            ),
+            "extra_context": extra_context,
+            **optional_payload,
             "retrieval": {
                 "retrieval_mode": retrieval_mode,
                 "rerank": rerank,
-                "keyword_seat_requested": keyword_seat,
+                "seat_strategy": resolved_strategy,
+                "seat_strategy_effective": effective_strategy,
+                "seat_gate_version": (
+                    seat_policy.SEAT_GATE_VERSION
+                    if "gated" in effective_strategy or effective_strategy == "extra_context"
+                    else None
+                ),
+                "keyword_seat_requested": resolved_strategy != "off",
                 "keyword_seat_effective": seat_effective,
                 "keyword_seat_configured": Config.AGENT_KEYWORD_RESERVED,
                 "rrf_k": Config.AGENT_RRF_K,
@@ -409,6 +487,7 @@ def build_knowledge_search(
                 "fused": len(fused),
                 "reranked": len(ranked),
                 "injected": len(items),
+                "extra_context": len(extra_context),
             },
         }
 

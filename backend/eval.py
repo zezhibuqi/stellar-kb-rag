@@ -29,7 +29,8 @@ class RAGPipelineForEval:
         self,
         retrieval_mode: str = "hybrid",
         rerank: bool = True,
-        keyword_seat: bool = True,
+        keyword_seat: bool = False,
+        seat_strategy: str | None = None,
     ):
         """使用 admin 查询角色，等价于不做领域限制的全领域评测。
 
@@ -38,18 +39,29 @@ class RAGPipelineForEval:
         self.retrieval_mode = retrieval_mode
         self.rerank = rerank
         self.keyword_seat = keyword_seat
+        self.seat_strategy = seat_strategy
 
     def retrieve(self, question: str) -> list[Document]:
         """调用标准模式同一检索入口，并把证据单元转成评测所需 Document。"""
-        if self.retrieval_mode == "hybrid" and self.rerank and self.keyword_seat:
+        if (
+            self.retrieval_mode == "hybrid"
+            and self.rerank
+            and not self.keyword_seat
+            and self.seat_strategy is None
+        ):
             items = rag.hybrid_search_with_permission(question, "admin")
         else:
+            kwargs = {
+                "retrieval_mode": self.retrieval_mode,
+                "rerank": self.rerank,
+                "keyword_seat": self.keyword_seat,
+            }
+            if self.seat_strategy is not None:
+                kwargs["seat_strategy"] = self.seat_strategy
             items = rag.hybrid_search_with_permission(
                 question,
                 "admin",
-                retrieval_mode=self.retrieval_mode,
-                rerank=self.rerank,
-                keyword_seat=self.keyword_seat,
+                **kwargs,
             )
         return [
             Document(
@@ -263,8 +275,21 @@ def main() -> None:
     parser.add_argument(
         "--keyword-seat",
         choices=("on", "off"),
-        default="on",
-        help="是否启用重排后的关键词席位（默认 on；rerank=off 时无效）",
+        default="off",
+        help="兼容开关：on 等价 legacy_early（默认 off）",
+    )
+    parser.add_argument(
+        "--seat-strategy",
+        choices=(
+            "off",
+            "legacy_early",
+            "gated_early",
+            "ungated_last",
+            "gated_last",
+            "extra_context",
+        ),
+        default=None,
+        help="显式席位策略（优先于 --keyword-seat）",
     )
     parser.add_argument(
         "--scoring",
@@ -281,12 +306,14 @@ def main() -> None:
     golden = json.loads(Path(args.golden).read_text(encoding="utf-8"))
     rerank = args.rerank == "on"
     keyword_seat = args.keyword_seat == "on"
+    seat_strategy = args.seat_strategy
     overall, domain_stats, records = evaluate_detailed(
         golden,
         RAGPipelineForEval(
             retrieval_mode=args.retrieval_mode,
             rerank=rerank,
             keyword_seat=keyword_seat,
+            seat_strategy=seat_strategy,
         ),
         scoring=args.scoring,
     )

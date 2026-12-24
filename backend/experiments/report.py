@@ -1058,6 +1058,275 @@ def write_report(path: str | Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def build_e1_seat_report(
+    records: list[dict],
+    metadata: dict,
+    *,
+    test_dataset: str,
+    output_path: str | Path,
+    command: str,
+) -> str:
+    """E1-S：S0~S5 席位策略、位置×门槛、席位审计与逐题案例。"""
+    summaries = summarize_records(records, group_field="group_key")
+    strategy_meta = metadata.get("strategies") or [
+        {"id": f"S{i}", "strategy": name, "position": "", "gate": ""}
+        for i, name in enumerate(
+            (
+                "off",
+                "legacy_early",
+                "gated_early",
+                "ungated_last",
+                "gated_last",
+                "extra_context",
+            )
+        )
+    ]
+    conditions = [("C4", "hybrid"), ("C3", "keyword")]
+
+    lines = [
+        "# E1-S 关键词席位策略消融报告",
+        "",
+        "## 数据与协议",
+        "",
+        f"- 测试集：`{test_dataset}`（qa_v2.1-clean，90 题）",
+        "- 主通道：C4 混合检索；辅助通道：C3 项目关键词。",
+        f"- 门槛：`{metadata.get('seat_gate_version', 'seat-gate-v1')}`；"
+        f"高 IDF 门槛 `df <= {metadata.get('gate_calibration_dev', {}).get('idf_df_max', 8)}`。",
+        "- 门槛校准只使用旧 75 题 dev/regression；未使用 clean test 调门槛。",
+        "- 每个通道 × 每道题只调用一次 Reranker，捕获 `pre_seat_ranked` Top-12 后，"
+        "S0~S5 以纯函数离线回放；各策略严格同题、同一份重排结果。",
+        f"- 代码提交：`{metadata['code_commit']}`",
+        f"- 数据版本：{metadata['data_version']}",
+        f"- Embedding：`{metadata['embedding_model']}`；Reranker：`{metadata['reranker_model']}`；"
+        "LLM 未调用。",
+        f"- 运行命令：`{command}`",
+        "",
+        "## 表 E1S-1 条件定义",
+        "",
+        "| 条件 | 策略 | 位置 | 字面门槛 |",
+        "| --- | --- | --- | --- |",
+    ]
+    for item in strategy_meta:
+        lines.append(
+            f"| {item['id']} | `{item['strategy']}` | {item['position']} | {item['gate']} |"
+        )
+
+    reproduction = metadata.get("reproduction") or {}
+    if reproduction:
+        lines += [
+            "",
+            "## 表 E1S-2 S0/S1 与既有 E1 clean 结果对账",
+            "",
+            "| 条件 | 本次 Hit / MRR | E1 clean Hit / MRR |",
+            "| --- | ---: | ---: |",
+        ]
+        for condition_label, _ in conditions:
+            for sid in ("S0", "S1"):
+                check = reproduction.get(f"{condition_label}_{sid}")
+                if not check:
+                    continue
+                lines.append(
+                    f"| {condition_label} {sid} | "
+                    f"{_pct(check['current_hit'])} / {_num(check['current_mrr'])} | "
+                    f"{_pct(check['reference_hit'])} / {_num(check['reference_mrr'])} |"
+                )
+
+    lines += [
+        "",
+        "## 表 E1S-3 S0~S5 总体结果",
+        "",
+        "| 通道 | 条件 | Gold Chunk Hit@5 | MRR@5 | Gold Chunk in Context | "
+        "Fused Coverage | Matched Hit | Text Hit | 注入字符均值 |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for condition_label, _ in conditions:
+        for item in strategy_meta:
+            stats = summaries.get(f"{condition_label}::{item['id']}")
+            if not stats:
+                continue
+            lines.append(
+                f"| {condition_label} | {item['id']} {item['strategy']} | "
+                f"{_pct(stats['gold_chunk_hit_rate'])} | "
+                f"{_num(stats['gold_chunk_mrr'])} | "
+                f"{_pct(stats['gold_chunk_context_rate'])} | "
+                f"{_pct(stats['gold_chunk_fused_candidate_rate'])} | "
+                f"{_pct(stats['answer_matched_hit_rate'])} | "
+                f"{_pct(stats['answer_text_hit_rate'])} | "
+                f"{_num(stats.get('injected_chars_avg'))} |"
+            )
+
+    lines += [
+        "",
+        "## 表 E1S-4 C4 位置 × 门槛 2×2",
+        "",
+        "| 位置 | 门槛 | 条件 | Gold Chunk Hit@5 | MRR@5 | 相对 S0 Hit Δpp |",
+        "| --- | --- | --- | ---: | ---: | ---: |",
+    ]
+    s0_c4 = summaries.get("C4::S0", {})
+    for sid in ("S1", "S2", "S3", "S4"):
+        item = next((row for row in strategy_meta if row["id"] == sid), None)
+        stats = summaries.get(f"C4::{sid}")
+        if not item or not stats:
+            continue
+        delta = (stats["gold_chunk_hit_rate"] - s0_c4.get("gold_chunk_hit_rate", 0)) * 100
+        lines.append(
+            f"| {item['position']} | {item['gate']} | {sid} {item['strategy']} | "
+            f"{_pct(stats['gold_chunk_hit_rate'])} | {_num(stats['gold_chunk_mrr'])} | "
+            f"{delta:+.2f} |"
+        )
+
+    lines += [
+        "",
+        "## 表 E1S-5 相对 S0 的配对比较",
+        "",
+        "| 通道 | 策略 | Hit 胜/负/平 | McNemar p | MRR 差 [95% CI] | Context Coverage Δpp |",
+        "| --- | --- | ---: | ---: | --- | ---: |",
+    ]
+    for condition_label, _ in conditions:
+        s0_records = [
+            row
+            for row in records
+            if row["condition"] == condition_label and row["strategy_id"] == "S0"
+        ]
+        s0_context = _mean_bool(s0_records, "gold_chunk_in_context")
+        for sid in ("S1", "S2", "S3", "S4", "S5"):
+            current = [
+                row
+                for row in records
+                if row["condition"] == condition_label and row["strategy_id"] == sid
+            ]
+            if not current or not s0_records:
+                continue
+            comparison = _binary_comparison(
+                condition_label,
+                f"{sid} vs S0",
+                current,
+                s0_records,
+                hit_key="gold_chunk_hit",
+                rr_key="gold_chunk_rr",
+                metric_key="gold_chunk_hit",
+                metric_label="Gold Chunk",
+            )
+            context_delta = (
+                _mean_bool(current, "gold_chunk_in_context") - s0_context
+            ) * 100
+            lines.append(
+                f"| {condition_label} | {sid} | "
+                f"{comparison['wins']}/{comparison['losses']}/{comparison['ties']} | "
+                f"{_p_value(comparison['p_value'])} | "
+                f"{comparison['mrr_delta']:+.4f} "
+                f"[{comparison['ci_low']:+.4f}, {comparison['ci_high']:+.4f}] | "
+                f"{context_delta:+.2f} |"
+            )
+
+    lines += [
+        "",
+        "## 表 E1S-6 席位审计",
+        "",
+        "| 通道 | 策略 | 有席位题数 | 尝试插入总数 | 最终保留总数 | 重复跳过总数 | 有替换的题数 |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for condition_label, _ in conditions:
+        for sid in ("S0", "S1", "S2", "S3", "S4", "S5"):
+            rows = [
+                row
+                for row in records
+                if row["condition"] == condition_label and row["strategy_id"] == sid
+            ]
+            if not rows:
+                continue
+            infos = [row.get("seat_info") or {} for row in rows]
+            lines.append(
+                f"| {condition_label} | {sid} | "
+                f"{sum(1 for row in rows if row.get('seat_present') or row.get('extra_context_count'))} | "
+                f"{sum(len(info.get('attempted') or []) for info in infos)} | "
+                f"{sum(len(info.get('inserted') or []) for info in infos)} | "
+                f"{sum(len(info.get('duplicate_skipped') or []) for info in infos)} | "
+                f"{sum(1 for info in infos if info.get('replaced_items'))} |"
+            )
+
+    case_ids = ("v2-fin-m03", "v2-pro-s05", "v2-pro-m01", "v2-pro-m04")
+    case_rows = [
+        row
+        for row in records
+        if row["condition"] == "C4" and row["question_id"] in case_ids
+    ]
+    if case_rows:
+        lines += [
+            "",
+            "## 表 E1S-7 案例题（C4）",
+            "",
+            "| 题号 | 策略 | Gold Chunk 命中/排名 | 席位插入 | 最终前五 doc_id |",
+            "| --- | --- | ---: | --- | --- |",
+        ]
+        for qid in case_ids:
+            for sid in ("S0", "S1", "S2", "S3", "S4", "S5"):
+                row = next(
+                    (
+                        x
+                        for x in case_rows
+                        if x["question_id"] == qid and x["strategy_id"] == sid
+                    ),
+                    None,
+                )
+                if not row:
+                    continue
+                inserted = (row.get("seat_info") or {}).get("inserted") or []
+                terms = ", ".join(
+                    f"{item.get('matched_term')}@{item.get('position')}"
+                    for item in inserted
+                ) or "—"
+                lines.append(
+                    f"| {qid} | {sid} | "
+                    f"{'命中' if row.get('gold_chunk_hit') else '未命中'}/"
+                    f"{_rank(row.get('gold_chunk_rank'))} | {terms} | "
+                    f"{', '.join(str(item.get('doc_id')) for item in row.get('returned', []))} |"
+                )
+
+    lines += ["", "## 结论与生产默认建议", ""]
+    for condition_label, _ in conditions:
+        s0 = summaries.get(f"{condition_label}::S0", {})
+        s1 = summaries.get(f"{condition_label}::S1", {})
+        s4 = summaries.get(f"{condition_label}::S4", {})
+        s5 = summaries.get(f"{condition_label}::S5", {})
+        if s0 and s1:
+            lines.append(
+                f"- {condition_label}：S0 {_pct(s0['gold_chunk_hit_rate'])} / "
+                f"{_num(s0['gold_chunk_mrr'])}，S1 legacy "
+                f"{_pct(s1['gold_chunk_hit_rate'])} / {_num(s1['gold_chunk_mrr'])}，"
+                f"S4 门槛末位 {_pct(s4.get('gold_chunk_hit_rate'))} / "
+                f"{_num(s4.get('gold_chunk_mrr'))}，S5 Context Coverage "
+                f"{_pct(s5.get('gold_chunk_context_rate'))}。"
+            )
+    c4_s0 = summaries.get("C4::S0", {})
+    c4_s4 = summaries.get("C4::S4", {})
+    if c4_s0 and c4_s4:
+        if (
+            c4_s4["gold_chunk_hit_rate"] > c4_s0["gold_chunk_hit_rate"]
+            or (
+                c4_s4["gold_chunk_hit_rate"] == c4_s0["gold_chunk_hit_rate"]
+                and c4_s4["gold_chunk_mrr"] > c4_s0["gold_chunk_mrr"]
+            )
+        ):
+            recommendation = "S4 在 C4 上优于 S0，可作为候选生产策略，但需复跑与 E2 验证。"
+        else:
+            recommendation = (
+                "S4/S5 未在 C4 上超过 S0；当前语料与 Reranker 下生产默认保持 `off`。"
+                "席位设计意图合理，但不能据此宣称 seat 设计本身无效。"
+            )
+        lines.append(f"- 生产默认建议：{recommendation}")
+    lines += [
+        "- S5 不改变 `items` 与 Hit@5，只增加 `extra_context`；其价值需结合 Context Coverage、"
+        "注入字符与后续 E2 答案级实验判断。",
+        "- 90 题小样本，1~3 题差异不足以单独支撑显著性；以同题配对和效应量为准。",
+        "",
+        "## 原始结果",
+        "",
+        f"- JSONL：`{output_path}`",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def _clean_comparisons(records: list[dict]) -> list[dict]:
     """Clean E1 的配对比较：Gold Chunk 主判据 + 辅助判据 + 覆盖指标。"""
     by_cell: dict[tuple[str, str], list[dict]] = {}
