@@ -39,6 +39,11 @@ COVERAGE_PARTIAL = "partial"
 COVERAGE_MISSING = "missing"
 COVERAGES = (COVERAGE_SUFFICIENT, COVERAGE_PARTIAL, COVERAGE_MISSING)
 
+# 第二轮触发规则（E3 实验开关；默认保持现行显式依赖行为）。
+TRIGGER_RULE_EXPLICIT = "explicit"
+TRIGGER_RULE_COVERAGE_ONLY = "coverage_only"
+TRIGGER_RULES = (TRIGGER_RULE_EXPLICIT, TRIGGER_RULE_COVERAGE_ONLY)
+
 # 单次子答案调用的 token 预算。同样要给足：推理型模型会先花掉大量预算再输出
 # JSON，实测 800 在证据较长（如年报片段）时会被耗尽并抛错，表现为子答案
 # 空空如也、覆盖状态为缺失。取值走配置，便于按实际用量调整。
@@ -569,7 +574,11 @@ def unresolved_sub_questions(sub_results: list[dict]) -> list[int]:
 
 
 def build_synthesis_prompt(
-    question: str, sub_results: list[dict], history: list | None = None
+    question: str,
+    sub_results: list[dict],
+    history: list | None = None,
+    *,
+    allow_derived_arithmetic: bool = False,
 ) -> str:
     """合成提示词：按子问题逐项落位，缺项显式写「未在知识库中找到依据」。
 
@@ -593,6 +602,14 @@ def build_synthesis_prompt(
             block.append("依据：" + order_qa.format_order_context(item["order"]))
         blocks.append("\n".join(block))
 
+    calculation_rule = (
+        "3. 若问题要求比较、差值、合计、占比等计算，必须依据上述原值完成基本算术并"
+        "给出结果；参与运算的原值必须逐字来自依据，运算结果无需在原文中逐字出现，"
+        "但应同时给出算式，不得引入依据外的数值或擅自换算单位。\n"
+        "4. 不要罗列子问题编号，用自然的表达组织答案。\n\n"
+        if allow_derived_arithmetic
+        else "3. 不要罗列子问题编号，用自然的表达组织答案。\n\n"
+    )
     return (
         "你是星辰科技集团的内部知识助手。下面是系统对同一个问题的分项调查结果，"
         "请据此给出最终回答。\n"
@@ -601,7 +618,7 @@ def build_synthesis_prompt(
         f"必须写明「{NO_EVIDENCE_NOTE}」，不得猜测、不得用常识补全。\n"
         "2. 子答案只是线索，事实以「依据」中的原文为准；回答里出现的数值必须能在依据中"
         "逐字找到，不要四舍五入或换算单位。\n"
-        "3. 不要罗列子问题编号，用自然的表达组织答案。\n\n"
+        f"{calculation_rule}"
         f"{order_qa._format_history(history)}"
         f"用户问题：{question}\n\n分项调查结果：\n"
         + "\n\n".join(blocks)
@@ -609,10 +626,21 @@ def build_synthesis_prompt(
 
 
 def synthesize(
-    question: str, sub_results: list[dict], history: list | None = None
+    question: str,
+    sub_results: list[dict],
+    history: list | None = None,
+    *,
+    allow_derived_arithmetic: bool = False,
 ) -> str:
     """非流式合成；流式输出在接口层用同一份 prompt 走 llm.stream。"""
-    return llm.invoke(build_synthesis_prompt(question, sub_results, history))
+    return llm.invoke(
+        build_synthesis_prompt(
+            question,
+            sub_results,
+            history,
+            allow_derived_arithmetic=allow_derived_arithmetic,
+        )
+    )
 
 
 # ── 有界第二轮与编排入口 ──────────────────────────────────────────────────
@@ -753,7 +781,25 @@ def build_round_two_plan(
     for item in sub_results:
         if item["id"] not in unresolved_ids:
             continue
-        for entity in item["key_entities"][:2]:
+        entities = item["key_entities"][:2]
+        if not entities:
+            # coverage 已明确报告缺口，但模型没留下可复用实体时，不能静默放弃
+            # 补查：退回该子问题的检索式，并把用户原问题作为备用查询。
+            fallback_query = (item.get("query") or question or "").strip()
+            if not fallback_query or _is_redundant(
+                fallback_query, added_queries
+            ):
+                continue
+            if limit is not None and len(sub_questions) >= limit:
+                break
+            add(
+                fallback_query,
+                item["id"],
+                alt_query=question,
+                pool=POOL_GAP,
+            )
+            continue
+        for entity in entities:
             if limit is not None and len(sub_questions) >= limit:
                 return {
                     "sub_questions": sub_questions,
@@ -867,6 +913,7 @@ def build_trace(
     budgets: dict | None = None,
     fallback_reason: str | None = None,
     extra: dict | None = None,
+    trigger_decision: dict | None = None,
 ) -> dict:
     """组装落库用 trace：短路/回退标记、轮次、预算池用量、逐子问题的答案与检索归因。
 
@@ -881,6 +928,24 @@ def build_trace(
         "rounds": 2 if round_two_count else 1,
         "round_two_sub_questions": round_two_count,
         "budgets": budgets or {},
+        "trigger_decision": trigger_decision
+        or {
+            "rule": TRIGGER_RULE_EXPLICIT,
+            "configured": {
+                "trigger_rule": TRIGGER_RULE_EXPLICIT,
+                "enable_chain_pool": True,
+                "enable_gap_pool": True,
+            },
+            "effective": {"chain_pool": True, "gap_pool": True},
+            "triggered": bool(round_two_count),
+            "reasons": ["explicit_dependency"] if round_two_count else [],
+            "matched_pools": [],
+            "pending_dependency_ids": [],
+            "ignored_dependency_ids": [],
+            "unresolved_coverage_ids": [],
+            "unresolved_dependency_ids": [],
+            "skipped_reason": None,
+        },
         "sub_questions": [
             {
                 "id": item["id"],
@@ -897,6 +962,7 @@ def build_trace(
                 "evidence": [
                     {
                         "doc_id": evidence.get("doc_id"),
+                        "chunk_id": evidence.get("chunk_id"),
                         "parent_start_line": evidence.get("parent_start_line"),
                         "parent_end_line": evidence.get("parent_end_line"),
                     }
@@ -911,11 +977,51 @@ def build_trace(
     return trace
 
 
+def _new_trigger_decision(
+    trigger_rule: str,
+    enable_chain_pool: bool,
+    enable_gap_pool: bool,
+) -> dict:
+    """E3 trace 的触发决策骨架：配置、实际生效范围与判定结果分开记录。"""
+    chain_effective = bool(
+        trigger_rule == TRIGGER_RULE_EXPLICIT and enable_chain_pool
+    )
+    return {
+        "rule": trigger_rule,
+        "configured": {
+            "trigger_rule": trigger_rule,
+            "enable_chain_pool": bool(enable_chain_pool),
+            "enable_gap_pool": bool(enable_gap_pool),
+        },
+        "effective": {
+            "chain_pool": chain_effective,
+            "gap_pool": bool(enable_gap_pool),
+        },
+        "triggered": False,
+        "reasons": [],
+        "matched_pools": [],
+        "pending_dependency_ids": [],
+        "ignored_dependency_ids": [],
+        "unresolved_coverage_ids": [],
+        "unresolved_dependency_ids": [],
+        "scheduled_sub_questions": 0,
+        "executed_sub_questions": 0,
+        "evidence_sub_questions": 0,
+        "llm_sub_questions": 0,
+        "skipped_reason": None,
+    }
+
+
 def run_enhanced(
     question: str,
     user_role: str,
     history: list | None = None,
     trace_out: dict | None = None,
+    *,
+    trigger_rule: str = TRIGGER_RULE_EXPLICIT,
+    enable_chain_pool: bool = True,
+    enable_gap_pool: bool = True,
+    allow_derived_arithmetic: bool = False,
 ):
     """编排入口：产出 JSON 事件字符串（stage / token / done）。
 
@@ -926,11 +1032,18 @@ def run_enhanced(
     退回标准模式单跳；第二轮开始前耗尽则跳过补充检索（缺项显式写入结果）；
     合成始终执行——否则用户拿不到任何回答。
     """
+    if trigger_rule not in TRIGGER_RULES:
+        raise ValueError(f"未知 trigger_rule：{trigger_rule}")
+
     started = time.monotonic()
     deadline = started + Config.AGENT_TOTAL_BUDGET
     usage: dict = {"plan": {}, "sub_answers": [], "synthesis": {}}
     round_two_ms: int | None = None
     budget_exhausted = False
+    executed_round_two_results: list[dict] = []
+    trigger_decision = _new_trigger_decision(
+        trigger_rule, enable_chain_pool, enable_gap_pool
+    )
 
     def remaining() -> float:
         """整轮预算剩余秒数；每批子答案与第二轮开始前都要过这道闸。"""
@@ -967,6 +1080,7 @@ def run_enhanced(
                     synthesis_ms,
                     budget_exhausted,
                 ),
+                trigger_decision=trigger_decision,
             )
         )
 
@@ -992,6 +1106,7 @@ def run_enhanced(
 
     if plan["fallback"]:
         # 规划失败：退回标准模式单跳，并显式告诉用户（故障不静默）
+        trigger_decision["reasons"] = ["planner_failed"]
         write_trace(plan, [], single_hop=True, fallback=True, reason="planner_failed")
         yield from standard_fallback(PLANNER_FALLBACK_PREFIX)
         return
@@ -999,12 +1114,14 @@ def run_enhanced(
     if remaining() <= 0:
         # 规划就吃光了整轮预算：不再进入拆解循环
         budget_exhausted = True
+        trigger_decision["reasons"] = ["total_budget_exhausted"]
         write_trace(plan, [], single_hop=True, fallback=True, reason="budget_exhausted")
         yield from standard_fallback(BUDGET_FALLBACK_PREFIX)
         return
 
     if not plan["needs_decomposition"]:
         # 单跳短路：界面不做任何提示，只在 trace 里留痕
+        trigger_decision["reasons"] = ["single_hop"]
         write_trace(plan, [], single_hop=True)
         yield from standard_fallback("")
         return
@@ -1012,6 +1129,7 @@ def run_enhanced(
     if not plan["sub_questions"]:
         # 声称要拆解却没给出子问题（模型异常输出）：按规划失败处理，
         # 否则会带着空证据进入合成，等于给模型自由发挥的机会
+        trigger_decision["reasons"] = ["planner_failed"]
         write_trace(plan, [], single_hop=True, fallback=True, reason="planner_failed")
         yield from standard_fallback(PLANNER_FALLBACK_PREFIX)
         return
@@ -1066,12 +1184,43 @@ def run_enhanced(
 
     round_two_count = 0
     unresolved = unresolved_sub_questions(results)
+    pending_ids = [item["id"] for item in pending]
+    trigger_decision["pending_dependency_ids"] = pending_ids
+    trigger_decision["unresolved_coverage_ids"] = list(unresolved)
+    chain_enabled = trigger_decision["effective"]["chain_pool"]
+    gap_enabled = trigger_decision["effective"]["gap_pool"]
+    if not chain_enabled:
+        trigger_decision["ignored_dependency_ids"] = list(pending_ids)
     round_two_plan = build_round_two_plan(
         results,
-        unresolved,
-        pending=pending,
+        unresolved if gap_enabled else [],
+        pending=pending if chain_enabled else [],
         limit=Config.AGENT_MAX_SUB_QUESTIONS,
         question=question,
+    )
+    planned_round_two = round_two_plan["sub_questions"]
+    matched_pools = list(
+        dict.fromkeys(
+            item.get("pool") or POOL_GAP for item in planned_round_two
+        )
+    )
+    trigger_decision.update(
+        {
+            "triggered": bool(planned_round_two),
+            "reasons": [
+                *(
+                    ["explicit_dependency"]
+                    if POOL_CHAIN in matched_pools
+                    else []
+                ),
+                *(["coverage_gap"] if POOL_GAP in matched_pools else []),
+            ],
+            "matched_pools": matched_pools,
+            "unresolved_dependency_ids": [
+                item["id"] for item in round_two_plan["unresolved_pending"]
+            ],
+            "scheduled_sub_questions": len(planned_round_two),
+        }
     )
     # 连原问题回退都没能展开的待定项：按证据缺失写入结果，并发事件告知前端，
     # 避免出现「无声消失的子问题」
@@ -1093,6 +1242,7 @@ def run_enhanced(
         if remaining() <= 0:
             # 整轮预算已耗尽：补充检索不再执行，缺项按「证据缺失」显式写入结果
             budget_exhausted = True
+            trigger_decision["skipped_reason"] = "total_budget_exhausted"
             for item in round_two_plan["sub_questions"]:
                 skipped = _base_result(item)
                 skipped["error"] = "超出整轮时间预算，未执行补充检索"
@@ -1130,6 +1280,7 @@ def run_enhanced(
                         timeout=min(Config.AGENT_SUB_TIMEOUT, max(1.0, remaining())),
                     )
                 )
+            executed_round_two_results = extra_results
             results.extend(extra_results)
             for item in extra_results:
                 yield _event(
@@ -1143,6 +1294,20 @@ def run_enhanced(
                     }
                 )
         round_two_ms = int((time.monotonic() - round_two_started) * 1000)
+
+    trigger_decision.update(
+        {
+            "executed_sub_questions": len(executed_round_two_results),
+            "evidence_sub_questions": sum(
+                bool(item.get("evidence"))
+                for item in executed_round_two_results
+            ),
+            "llm_sub_questions": sum(
+                bool(item.get("usage"))
+                for item in executed_round_two_results
+            ),
+        }
+    )
 
     usage["sub_answers"] = [
         {
@@ -1179,7 +1344,12 @@ def run_enhanced(
     write_trace(plan, results, round_two_count=round_two_count, state=state)
 
     yield _event({"stage": "synthesizing"})
-    prompt = build_synthesis_prompt(question, results, history)
+    prompt = build_synthesis_prompt(
+        question,
+        results,
+        history,
+        allow_derived_arithmetic=allow_derived_arithmetic,
+    )
     synthesis_started = time.monotonic()
     synthesis_usage: dict = {}
     emitted = False

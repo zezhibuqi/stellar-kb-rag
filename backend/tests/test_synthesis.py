@@ -55,6 +55,22 @@ def test_prompt_reports_failed_sub_question_state():
     assert "作答失败（上游失败）" in prompt
 
 
+def test_arithmetic_rule_is_opt_in_and_default_prompt_is_unchanged():
+    """默认仍严格逐字；实验开关显式允许由已引用原值完成基本算术。"""
+    results = [_result(1, evidence=_evidence())]
+    default_prompt = orchestrator.build_synthesis_prompt("差值是多少？", results)
+    arithmetic_prompt = orchestrator.build_synthesis_prompt(
+        "差值是多少？",
+        results,
+        allow_derived_arithmetic=True,
+    )
+    assert "基本算术" not in default_prompt
+    assert "3. 不要罗列子问题编号" in default_prompt
+    assert "基本算术并给出结果" in arithmetic_prompt
+    assert "参与运算的原值必须逐字来自依据" in arithmetic_prompt
+    assert "4. 不要罗列子问题编号" in arithmetic_prompt
+
+
 def test_unresolved_sub_questions_lists_partial_missing_and_failed():
     """未解决集合 = coverage 非 sufficient 或发生错误的子问题（驱动第二轮补查）。"""
     results = [

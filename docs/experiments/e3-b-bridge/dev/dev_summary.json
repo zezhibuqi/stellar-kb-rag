@@ -1,0 +1,223 @@
+{
+  "version": "e3-b-bridge-dev-gate-v1",
+  "questions": {
+    "sequential_dependency": 14,
+    "multi_fact_parallel": 12,
+    "single_hop": 10
+  },
+  "planning_runs": 108,
+  "stable_sequential_dependency_ids": [
+    "B-S01",
+    "B-S02",
+    "B-S03",
+    "B-S04",
+    "B-S06",
+    "B-S07",
+    "B-S08",
+    "B-S09",
+    "B-S10",
+    "B-S11",
+    "B-S12",
+    "B-S13",
+    "B-S14"
+  ],
+  "stable_sequential_count": 13,
+  "misbuilt_parallel_ids": [],
+  "misbuilt_parallel_count": 0,
+  "single_hop_non_shortcut_ids": [],
+  "single_hop_non_shortcut_count": 0,
+  "first_round_leak_ids": [],
+  "first_round_leak_count": 0,
+  "intermediate_missing_ids": [],
+  "intermediate_missing_count": 0,
+  "per_question": {
+    "B-S01": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S02": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S03": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S04": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S05": {
+      "type": "sequential_dependency",
+      "dependency_runs": 2,
+      "stable_dependency": false
+    },
+    "B-S06": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S07": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S08": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S09": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S10": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S11": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S12": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S13": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-S14": {
+      "type": "sequential_dependency",
+      "dependency_runs": 3,
+      "stable_dependency": true
+    },
+    "B-P01": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P02": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P03": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P04": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P05": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P06": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P07": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P08": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P09": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P10": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P11": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-P12": {
+      "type": "multi_fact_parallel",
+      "dependency_runs": 0,
+      "misbuilt_dependency": false
+    },
+    "B-N01": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N02": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N03": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N04": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N05": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N06": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N07": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N08": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N09": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    },
+    "B-N10": {
+      "type": "single_hop",
+      "single_hop_plan_runs": 3,
+      "always_single_hop_plan": true
+    }
+  },
+  "gates": {
+    "sequential_at_least_10": true,
+    "parallel_misbuild_at_most_1": true,
+    "single_hop_all_direct": true,
+    "target_leak_zero": true,
+    "intermediate_visible_all": true
+  },
+  "passed": true
+}
