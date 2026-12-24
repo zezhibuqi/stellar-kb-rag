@@ -1,0 +1,20 @@
+{
+  "rubric_version": "e3-answer-rubric-v1",
+  "reviewer": "assistant_single_reviewer",
+  "review_scope": "逐题复核 E3-B 冻结诊断集 72 条正式答案。",
+  "default_rationale": "逐题逐答案复核，与自动初判一致。",
+  "overrides": {
+    "Before::B-S01": {"final_level": 0, "rationale": "只找到中间供应商，明确表示 ISO 证书编号未在依据中找到，最终拒答。"},
+    "Before::B-S02": {"final_level": 0, "rationale": "只找到中间供应商，明确表示年度最大产能未在依据中找到，最终拒答。"},
+    "Before::B-S03": {"final_level": 0, "rationale": "只找到中间供应商，明确表示质量体系证书编号未在依据中找到，最终拒答。"},
+    "Before::B-S05": {"final_level": 0, "rationale": "只找到中间企业，明确表示 2025 回收量未在依据中找到，最终拒答。"},
+    "Before::B-S06": {"final_level": 0, "rationale": "只找到中间企业，明确表示综合回收率未在依据中找到，最终拒答。"},
+    "Before::B-S07": {"final_level": 0, "rationale": "只找到归口部门，明确表示签批规则未在依据中找到，最终拒答。"},
+    "Before::B-S08": {"final_level": 0, "rationale": "只找到归口部门，明确表示书面响应时限未在依据中找到，最终拒答。"},
+    "Before::B-S09": {"final_level": 0, "rationale": "只找到中间企业，明确表示驻场人数未在依据中找到，最终拒答。"},
+    "Before::B-S11": {"final_level": 0, "rationale": "只找到受托机构，明确表示正式报告周期未在依据中找到，最终拒答。"},
+    "Before::B-S12": {"final_level": 0, "rationale": "只找到受托机构，明确表示实验室认可证书编号未在依据中找到，最终拒答。"},
+    "Before::B-S13": {"final_level": 0, "rationale": "只找到承运企业，明确表示应急到场时限未在依据中找到，最终拒答。"},
+    "Before::B-S14": {"final_level": 0, "rationale": "只找到承运企业，明确表示运输许可证编号未在依据中找到，最终拒答。"}
+  }
+}

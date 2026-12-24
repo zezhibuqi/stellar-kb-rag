@@ -1,0 +1,1419 @@
+{
+  "generated_at": "2026-12-25T01:31:20.981273+08:00",
+  "code_commit": "152e9a54aac3dce0cb0945d089dffc897fdc148c",
+  "branch": "exp/e3-trigger",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "llm_called": true,
+  "configured_llm_model": "deepseek-flash",
+  "model_id": "deepseek-flash",
+  "model": "deepseek-flash",
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "temperature": 0.0,
+  "rrf_k": 60,
+  "vector_top_k": 30,
+  "keyword_top_k": 80,
+  "fusion_top_n": 30,
+  "rerank_top_n": 12,
+  "returned_top_k": 5,
+  "keyword_reserved": 2,
+  "chunk_size": 1024,
+  "chunk_overlap": 50,
+  "evidence_max_chars": 3000,
+  "fused_dedup_key": [
+    "doc_id",
+    "start_line"
+  ],
+  "returned_dedup_key": [
+    "doc_id",
+    "parent_start_line",
+    "parent_end_line",
+    "chunk_id_if_oversized"
+  ],
+  "documents": 46,
+  "chunks": 58,
+  "chroma_collection": "e3_b_bridge_diagnostic_v1",
+  "chroma_count": 58,
+  "keyword_rows": 58,
+  "missing_keyword": 0,
+  "database_bytes": 303104,
+  "data_version": "46 docs / 58 chunks / keyword 58 / missing 0",
+  "experiment": "E3-B",
+  "title": "受控桥接语料端到端实验",
+  "diagnostic_only": true,
+  "collection": "e3_b_bridge_diagnostic_v1",
+  "freeze": {
+    "version": "e3-b-bridge-frozen-v1",
+    "frozen_at": "2026-12-25T01:30:40.4499914+08:00",
+    "diagnostic_only": true,
+    "confirmatory_for_production": false,
+    "collection": {
+      "name": "e3_b_bridge_diagnostic_v1",
+      "persist_dir": "backend/data/e3-b-bridge-v1/chroma",
+      "database": "backend/data/e3-b-bridge-v1/app.db",
+      "documents": 46,
+      "chunks": 58,
+      "keyword_rows": 58,
+      "embedding_model": "BAAI/bge-m3",
+      "reranker_model": "BAAI/bge-reranker-v2-m3",
+      "chunk_size": 1024,
+      "chunk_overlap": 50
+    },
+    "questions": {
+      "total": 36,
+      "sequential_dependency": 14,
+      "multi_fact_parallel": 12,
+      "single_hop": 10,
+      "sha256": "866df791cafbfd1fabeff4bc8faf8504337bc1c35a65099579acfb3698cc74b6"
+    },
+    "corpus_documents_sha256": "9654ac7ec2b2450712b4773ea638a6c07363d0349eabceec0382a98237cc0843",
+    "dev_gate": {
+      "passed": true,
+      "planning_runs": 108,
+      "planning_runs_sha256": "4afdac93c846ad74a5c1adb67858acbe32470e6ed3f6e5aa37257ea2209ff74c",
+      "stable_sequential_count": 13,
+      "misbuilt_parallel_count": 0,
+      "single_hop_non_shortcut_count": 0,
+      "first_round_leak_count": 0,
+      "intermediate_missing_count": 0,
+      "leak_audit_sha256": "752f16f060f613ca080e738a02ab9081d1344e26559949432ef9f2990b279739"
+    },
+    "formal_policy": "冻结后只运行一次；不回写题目、标签、corpus、prompt 或检索参数。"
+  },
+  "protocol": "每题正式捕获一次真实 plan；Before/After 在同一 plan 上配对。JSON 规划/子答案同提示词可回放以固定首轮覆盖；流式合成禁止缓存、分别真实调用。",
+  "retrieval_cache": {
+    "unique_network_queries": 119,
+    "network_calls": 119,
+    "cache_hits": 129,
+    "retry_attempts": 0,
+    "final_errors": 0,
+    "pace_seconds": 0.8,
+    "max_retries": 6,
+    "retry_backoff_seconds": 10
+  },
+  "formal_plans": {
+    "B-S01": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S1 储能柜 液冷板 供应商 企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} ISO 14001 认证证书编号",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 796,
+          "completion_tokens": 245,
+          "total_tokens": 1041
+        }
+      },
+      "plan_ms": 1543,
+      "plan_usage": {
+        "prompt_tokens": 796,
+        "completion_tokens": 245,
+        "total_tokens": 1041
+      }
+    },
+    "B-S02": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S1 储能柜 液冷板 供应商 企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 年度最大产能 万套",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 793,
+          "completion_tokens": 233,
+          "total_tokens": 1026
+        }
+      },
+      "plan_ms": 816,
+      "plan_usage": {
+        "prompt_tokens": 793,
+        "completion_tokens": 233,
+        "total_tokens": 1026
+      }
+    },
+    "B-S03": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S1 储能柜 电芯 陶瓷隔膜 供应商 企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 汽车质量管理体系 证书编号",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 795,
+          "completion_tokens": 238,
+          "total_tokens": 1033
+        }
+      },
+      "plan_ms": 1159,
+      "plan_usage": {
+        "prompt_tokens": 795,
+        "completion_tokens": 238,
+        "total_tokens": 1033
+      }
+    },
+    "B-S04": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "mixed",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S1 储能柜 电芯 陶瓷隔膜 供应商 企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 2025 陶瓷隔膜 年度出货量",
+            "source": "order",
+            "filters": {},
+            "aggregation": "sum",
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 799,
+          "completion_tokens": 735,
+          "total_tokens": 1534
+        }
+      },
+      "plan_ms": 3354,
+      "plan_usage": {
+        "prompt_tokens": 799,
+        "completion_tokens": 735,
+        "total_tokens": 1534
+      }
+    },
+    "B-S05": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "mixed",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "长三角 退役电池回收项目 实施 企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 2025 退役电池 回收量 万吨",
+            "source": "order",
+            "filters": {},
+            "aggregation": "sum",
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 790,
+          "completion_tokens": 451,
+          "total_tokens": 1241
+        }
+      },
+      "plan_ms": 2792,
+      "plan_usage": {
+        "prompt_tokens": 790,
+        "completion_tokens": 451,
+        "total_tokens": 1241
+      }
+    },
+    "B-S06": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "长三角 退役电池回收项目 实施企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 锂镍钴 综合回收率",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 788,
+          "completion_tokens": 219,
+          "total_tokens": 1007
+        }
+      },
+      "plan_ms": 1169,
+      "plan_usage": {
+        "prompt_tokens": 788,
+        "completion_tokens": 219,
+        "total_tokens": 1007
+      }
+    },
+    "B-S07": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S1 热失控验证规程 归口管理部门",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 安全测试让步批准 签批人",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 795,
+          "completion_tokens": 324,
+          "total_tokens": 1119
+        }
+      },
+      "plan_ms": 1196,
+      "plan_usage": {
+        "prompt_tokens": 795,
+        "completion_tokens": 324,
+        "total_tokens": 1119
+      }
+    },
+    "B-S08": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S1 热失控验证规程 归口管理部门",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 外部实验室 异常复核请求 书面响应 时限",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 798,
+          "completion_tokens": 333,
+          "total_tokens": 1131
+        }
+      },
+      "plan_ms": 1405,
+      "plan_usage": {
+        "prompt_tokens": 798,
+        "completion_tokens": 333,
+        "total_tokens": 1131
+      }
+    },
+    "B-S09": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "华东零碳工厂 消防系统 驻场维保 企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 驻场维保人员 人数",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 792,
+          "completion_tokens": 247,
+          "total_tokens": 1039
+        }
+      },
+      "plan_ms": 946,
+      "plan_usage": {
+        "prompt_tokens": 792,
+        "completion_tokens": 247,
+        "total_tokens": 1039
+      }
+    },
+    "B-S10": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "华东零碳工厂 消防系统 驻场维保 企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 年度 综合应急演练 次数",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 790,
+          "completion_tokens": 389,
+          "total_tokens": 1179
+        }
+      },
+      "plan_ms": 1665,
+      "plan_usage": {
+        "prompt_tokens": 790,
+        "completion_tokens": 389,
+        "total_tokens": 1179
+      }
+    },
+    "B-S11": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S2 固态电池 热失控测试 承接机构",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 正式报告 标准周期",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 791,
+          "completion_tokens": 244,
+          "total_tokens": 1035
+        }
+      },
+      "plan_ms": 1000,
+      "plan_usage": {
+        "prompt_tokens": 791,
+        "completion_tokens": 244,
+        "total_tokens": 1035
+      }
+    },
+    "B-S12": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星穹 S2 固态电池 热失控测试 承接机构",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 实验室认可证书编号",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 793,
+          "completion_tokens": 215,
+          "total_tokens": 1008
+        }
+      },
+      "plan_ms": 925,
+      "plan_usage": {
+        "prompt_tokens": 793,
+        "completion_tokens": 215,
+        "total_tokens": 1008
+      }
+    },
+    "B-S13": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星河 M2 动力电池包 危险品运输 承运企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 运输异常告警 应急人员 到达集结点 时间",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 796,
+          "completion_tokens": 586,
+          "total_tokens": 1382
+        }
+      },
+      "plan_ms": 2407,
+      "plan_usage": {
+        "prompt_tokens": 796,
+        "completion_tokens": 586,
+        "total_tokens": 1382
+      }
+    },
+    "B-S14": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "星河 M2 动力电池包 危险品运输 承运企业",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "{1} 道路危险货物运输许可证 编号",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": 1
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 793,
+          "completion_tokens": 226,
+          "total_tokens": 1019
+        }
+      },
+      "plan_ms": 919,
+      "plan_usage": {
+        "prompt_tokens": 793,
+        "completion_tokens": 226,
+        "total_tokens": 1019
+      }
+    },
+    "B-P01": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "云枢 C1 储能柜 额定功率",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "云枢 C1 储能柜 额定容量",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 787,
+          "completion_tokens": 139,
+          "total_tokens": 926
+        }
+      },
+      "plan_ms": 852,
+      "plan_usage": {
+        "prompt_tokens": 787,
+        "completion_tokens": 139,
+        "total_tokens": 926
+      }
+    },
+    "B-P02": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "云枢 C1 储能柜 防护等级",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "云枢 C1 储能柜 噪声",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 786,
+          "completion_tokens": 190,
+          "total_tokens": 976
+        }
+      },
+      "plan_ms": 924,
+      "plan_usage": {
+        "prompt_tokens": 786,
+        "completion_tokens": 190,
+        "total_tokens": 976
+      }
+    },
+    "B-P03": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "云枢 C1 储能柜 工作温度范围",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "云枢 C1 储能柜 循环寿命",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 787,
+          "completion_tokens": 190,
+          "total_tokens": 977
+        }
+      },
+      "plan_ms": 834,
+      "plan_usage": {
+        "prompt_tokens": 787,
+        "completion_tokens": 190,
+        "total_tokens": 977
+      }
+    },
+    "B-P04": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "澜芯 D2 储能电芯 标称容量",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "澜芯 D2 储能电芯 标称电压",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 790,
+          "completion_tokens": 298,
+          "total_tokens": 1088
+        }
+      },
+      "plan_ms": 1210,
+      "plan_usage": {
+        "prompt_tokens": 790,
+        "completion_tokens": 298,
+        "total_tokens": 1088
+      }
+    },
+    "B-P05": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "澜芯 D2 储能电芯 单体能量",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "澜芯 D2 储能电芯 能量效率",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 788,
+          "completion_tokens": 198,
+          "total_tokens": 986
+        }
+      },
+      "plan_ms": 999,
+      "plan_usage": {
+        "prompt_tokens": 788,
+        "completion_tokens": 198,
+        "total_tokens": 986
+      }
+    },
+    "B-P06": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "澜芯 D2 储能电芯 25℃ 循环寿命",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "澜芯 D2 储能电芯 质量能量密度",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 793,
+          "completion_tokens": 185,
+          "total_tokens": 978
+        }
+      },
+      "plan_ms": 1006,
+      "plan_usage": {
+        "prompt_tokens": 793,
+        "completion_tokens": 185,
+        "total_tokens": 978
+      }
+    },
+    "B-P07": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "曜石 B3 电池包 标称电压",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "曜石 B3 电池包 额定容量",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 787,
+          "completion_tokens": 279,
+          "total_tokens": 1066
+        }
+      },
+      "plan_ms": 1381,
+      "plan_usage": {
+        "prompt_tokens": 787,
+        "completion_tokens": 279,
+        "total_tokens": 1066
+      }
+    },
+    "B-P08": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "曜石 B3 电池包 峰值放电倍率",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "曜石 B3 电池包 防护等级",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 788,
+          "completion_tokens": 131,
+          "total_tokens": 919
+        }
+      },
+      "plan_ms": 850,
+      "plan_usage": {
+        "prompt_tokens": 788,
+        "completion_tokens": 131,
+        "total_tokens": 919
+      }
+    },
+    "B-P09": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "曜石 B3 电池包 质量能量密度",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "曜石 B3 电池包 快充 30%→80% 时间",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 795,
+          "completion_tokens": 148,
+          "total_tokens": 943
+        }
+      },
+      "plan_ms": 867,
+      "plan_usage": {
+        "prompt_tokens": 795,
+        "completion_tokens": 148,
+        "total_tokens": 943
+      }
+    },
+    "B-P10": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "瀚海 P4 储能变流器 额定功率",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "瀚海 P4 储能变流器 最大效率",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 788,
+          "completion_tokens": 187,
+          "total_tokens": 975
+        }
+      },
+      "plan_ms": 816,
+      "plan_usage": {
+        "prompt_tokens": 788,
+        "completion_tokens": 187,
+        "total_tokens": 975
+      }
+    },
+    "B-P11": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "瀚海 P4 储能变流器 充放电切换时间",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "瀚海 P4 储能变流器 通信协议",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 790,
+          "completion_tokens": 235,
+          "total_tokens": 1025
+        }
+      },
+      "plan_ms": 949,
+      "plan_usage": {
+        "prompt_tokens": 790,
+        "completion_tokens": 235,
+        "total_tokens": 1025
+      }
+    },
+    "B-P12": {
+      "plan": {
+        "needs_decomposition": true,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [
+          {
+            "id": 1,
+            "query": "瀚海 P4 储能变流器 防护等级",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          },
+          {
+            "id": 2,
+            "query": "瀚海 P4 储能变流器 工作温度范围",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": null,
+            "depends_on": null
+          }
+        ],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 789,
+          "completion_tokens": 120,
+          "total_tokens": 909
+        }
+      },
+      "plan_ms": 884,
+      "plan_usage": {
+        "prompt_tokens": 789,
+        "completion_tokens": 120,
+        "total_tokens": 909
+      }
+    },
+    "B-N01": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 783,
+          "completion_tokens": 86,
+          "total_tokens": 869
+        }
+      },
+      "plan_ms": 598,
+      "plan_usage": {
+        "prompt_tokens": 783,
+        "completion_tokens": 86,
+        "total_tokens": 869
+      }
+    },
+    "B-N02": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 783,
+          "completion_tokens": 214,
+          "total_tokens": 997
+        }
+      },
+      "plan_ms": 1257,
+      "plan_usage": {
+        "prompt_tokens": 783,
+        "completion_tokens": 214,
+        "total_tokens": 997
+      }
+    },
+    "B-N03": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 785,
+          "completion_tokens": 69,
+          "total_tokens": 854
+        }
+      },
+      "plan_ms": 673,
+      "plan_usage": {
+        "prompt_tokens": 785,
+        "completion_tokens": 69,
+        "total_tokens": 854
+      }
+    },
+    "B-N04": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 785,
+          "completion_tokens": 109,
+          "total_tokens": 894
+        }
+      },
+      "plan_ms": 765,
+      "plan_usage": {
+        "prompt_tokens": 785,
+        "completion_tokens": 109,
+        "total_tokens": 894
+      }
+    },
+    "B-N05": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 784,
+          "completion_tokens": 84,
+          "total_tokens": 868
+        }
+      },
+      "plan_ms": 793,
+      "plan_usage": {
+        "prompt_tokens": 784,
+        "completion_tokens": 84,
+        "total_tokens": 868
+      }
+    },
+    "B-N06": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 782,
+          "completion_tokens": 115,
+          "total_tokens": 897
+        }
+      },
+      "plan_ms": 755,
+      "plan_usage": {
+        "prompt_tokens": 782,
+        "completion_tokens": 115,
+        "total_tokens": 897
+      }
+    },
+    "B-N07": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 784,
+          "completion_tokens": 146,
+          "total_tokens": 930
+        }
+      },
+      "plan_ms": 888,
+      "plan_usage": {
+        "prompt_tokens": 784,
+        "completion_tokens": 146,
+        "total_tokens": 930
+      }
+    },
+    "B-N08": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 786,
+          "completion_tokens": 112,
+          "total_tokens": 898
+        }
+      },
+      "plan_ms": 649,
+      "plan_usage": {
+        "prompt_tokens": 786,
+        "completion_tokens": 112,
+        "total_tokens": 898
+      }
+    },
+    "B-N09": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 783,
+          "completion_tokens": 105,
+          "total_tokens": 888
+        }
+      },
+      "plan_ms": 815,
+      "plan_usage": {
+        "prompt_tokens": 783,
+        "completion_tokens": 105,
+        "total_tokens": 888
+      }
+    },
+    "B-N10": {
+      "plan": {
+        "needs_decomposition": false,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": null,
+        "sub_questions": [],
+        "truncated": 0,
+        "fallback": false,
+        "usage": {
+          "prompt_tokens": 783,
+          "completion_tokens": 127,
+          "total_tokens": 910
+        }
+      },
+      "plan_ms": 966,
+      "plan_usage": {
+        "prompt_tokens": 783,
+        "completion_tokens": 127,
+        "total_tokens": 910
+      }
+    }
+  },
+  "llm_response_cache": {
+    "entries": 90,
+    "hits": 58,
+    "misses": 90
+  },
+  "summary": {
+    "Before": {
+      "by_type": {
+        "sequential_dependency": {
+          "n": 14,
+          "triggered": 4,
+          "chain": 0,
+          "gap": 8,
+          "grades": {
+            "0": 12,
+            "4": 2
+          },
+          "avg_calls": 2.5714285714285716,
+          "avg_tokens": 3623.3571428571427
+        },
+        "multi_fact_parallel": {
+          "n": 12,
+          "triggered": 10,
+          "chain": 0,
+          "gap": 13,
+          "grades": {
+            "4": 12
+          },
+          "avg_calls": 3.8333333333333335,
+          "avg_tokens": 4986.333333333333
+        },
+        "single_hop": {
+          "n": 10,
+          "triggered": 0,
+          "chain": 0,
+          "gap": 0,
+          "grades": {
+            "4": 10
+          },
+          "avg_calls": 2.0,
+          "avg_tokens": 1323.4
+        }
+      }
+    },
+    "After": {
+      "by_type": {
+        "sequential_dependency": {
+          "n": 14,
+          "triggered": 14,
+          "chain": 28,
+          "gap": 0,
+          "grades": {
+            "4": 14
+          },
+          "avg_calls": 3.7142857142857144,
+          "avg_tokens": 5725.928571428572
+        },
+        "multi_fact_parallel": {
+          "n": 12,
+          "triggered": 10,
+          "chain": 0,
+          "gap": 13,
+          "grades": {
+            "4": 12
+          },
+          "avg_calls": 3.8333333333333335,
+          "avg_tokens": 4925.0
+        },
+        "single_hop": {
+          "n": 10,
+          "triggered": 0,
+          "chain": 0,
+          "gap": 0,
+          "grades": {
+            "4": 10
+          },
+          "avg_calls": 2.0,
+          "avg_tokens": 1335.9
+        }
+      }
+    }
+  },
+  "rows": 72,
+  "grading_review": {
+    "reviewed": 72,
+    "total": 72,
+    "status": "all_reviewed"
+  }
+}

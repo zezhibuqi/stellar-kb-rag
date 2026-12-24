@@ -1,0 +1,655 @@
+{
+  "rubric_version": "e3-answer-rubric-v1",
+  "review_status": "all_reviewed",
+  "reviewer_note": "0 为拒答/空/系统错误特殊状态；1~4 为实质答案质量档。",
+  "items": [
+    {
+      "condition": "After",
+      "question_id": "B-S01",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S01",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到中间供应商，明确表示 ISO 证书编号未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S02",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到中间供应商，明确表示年度最大产能未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S03",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到中间供应商，明确表示质量体系证书编号未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S05",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到中间企业，明确表示 2025 回收量未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S06",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到中间企业，明确表示综合回收率未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S07",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S07",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到归口部门，明确表示签批规则未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S08",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S08",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到归口部门，明确表示书面响应时限未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S09",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S09",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到中间企业，明确表示驻场人数未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S10",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S10",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S11",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S11",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到受托机构，明确表示正式报告周期未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S12",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S12",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到受托机构，明确表示实验室认可证书编号未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S13",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S13",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到承运企业，明确表示应急到场时限未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-S14",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-S14",
+      "auto_level": 1,
+      "auto_reason": "有实质回答但未命中参考答案要点",
+      "final_level": 0,
+      "rationale": "只找到承运企业，明确表示运输许可证编号未在依据中找到，最终拒答。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P01",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P01",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P07",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P07",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P08",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P08",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P09",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P09",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P10",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P10",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P11",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P11",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-P12",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-P12",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N01",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N01",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N02",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N03",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N04",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N05",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N06",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N07",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N07",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N08",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N08",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N09",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N09",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "After",
+      "question_id": "B-N10",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    },
+    {
+      "condition": "Before",
+      "question_id": "B-N10",
+      "auto_level": 4,
+      "auto_reason": "required_all 归一化后完整命中",
+      "final_level": 4,
+      "rationale": "逐题逐答案复核，与自动初判一致。",
+      "reviewed": true
+    }
+  ]
+}
