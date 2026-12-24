@@ -26,7 +26,8 @@ E0 → E1 → E1-S → E3 → E2 → E4 → E5
 
 - 工作目录：`D:\Code_Maven\Project\stellar-kb-rag`
 - 分支：`main`
-- 当前提交：`81697cf`（同时等于 `origin/main`）
+- 实验代码与结果基线提交：`81697cf`
+- 新增本交接文档后的 HEAD：`b3fe07f`（新会话以 `git rev-parse HEAD` 和远端同步状态为准）
 - 工作区：干净，已推送远端
 - 测试基线：`280 passed`
 
