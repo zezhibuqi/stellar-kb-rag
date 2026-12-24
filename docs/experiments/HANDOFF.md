@@ -1,7 +1,8 @@
 # 论文实验交接文档
 
 > 更新时间：2026-12-24  
-> 交接状态：E0、E1、E1-S 已完成并推送；下一步从 **E3** 开始。
+> 交接状态：E0、E1、E1-S 已完成并推送；E3 已完成并归档在
+> `exp/e3-trigger`（未合并、未推送）。下一步按清单进入 **E2**，开始前请确认。
 
 ## 1. 新会话的第一件事
 
@@ -19,8 +20,9 @@
 E0 → E1 → E1-S → E3 → E2 → E4 → E5
 ```
 
-前三项已经完成。后续按 **E3 → E2 → E4 → E5（可选）** 推进。除非用户明确要求，
-不要跳步。
+前三项以及 E3 已经完成。后续按 **E2 → E4 → E5（可选）** 推进；E3 尚在独立
+实验分支，未合并回 main。开始 E2 前请确认是否先合并 E3，或直接从 main 新开
+`exp/e2-mode-compare`。
 
 ## 2. 当前仓库状态
 
@@ -202,7 +204,23 @@ C4 结果：
   必须先捕获一次再离线回放；不要为每个策略重复调用 Reranker。
 - LLM/Embedding/Reranker 实际调用前确认 `/api/health` 与 API 配额。
 
-## 6. 下一步：E3（立即开始）
+## 6. E3（已完成，归档于 `exp/e3-trigger`）
+
+### 6.0 完成记录
+
+- 运行代码提交：`b4bbefc`；归档提交：`27f2362`。
+- 分支：`exp/e3-trigger`（未合并、未推送）；`main` 仍为 `663ae18`。
+- 产物：`docs/experiments/e3/README.md`、`metadata.json`、`results.jsonl`、
+  `report.md`、`judgments.json`、`manual_review.json`。
+- 真实运行 34 题 × Before/After（`deepseek-flash`、温度 0、无历史、admin），
+  68/68 有效，0 异常、0 回退、0 限流重试；267 次 LLM 调用、620,195 tokens。
+- 触发混淆矩阵：Before TP/FN/FP/TN = 5/19/0/10；After = 7/17/0/10。
+- 最终答案复核档：Before 4/3/2/1/0 = 29/1/4/0/0；After = 30/0/2/0/2。
+- **操纵检查**：两条件均未检测到规划器产出 `depends_on`，chain 池命中均为 0；
+  所有第二轮均由 coverage 缺口触发。因此观测差异不能归因于显式依赖/链式池，
+  E3 的结论是“当前 E3 视图下显式路径未触发，标签漏触发高但多数最终答案仍正确”，
+  不能写成“显式依赖无效”或“After 显著提升”。
+- 旧 75 题未参与；`qa_v2.1-clean` 未改动。E3 全量测试 `290 passed`。
 
 ### 数据和任务
 
@@ -290,11 +308,12 @@ docs/experiments/e<编号>/
 
 ## 9. 推荐的新会话起手式
 
-新会话可以直接以如下指令开始：
+当前直接以如下指令开始：
 
 ```text
-请先阅读 docs/experiments/HANDOFF.md 和实验清单，检查 main 基线与测试；
-在确认 clean test 约束后，从 E3 开始实施。不要改动 qa_v2.1-clean，不要跳步。
+请先阅读 docs/experiments/HANDOFF.md 和实验清单，检查本地分支、main 基线与测试；
+确认 E3 在 exp/e3-trigger 的归档状态及 clean test 约束后，按清单开始 E2。
+不要改动 qa_v2.1-clean，不要跳步。
 ```
 
-当前下一步就是 **E3**。
+当前 E3 已完成，下一步是 **E2（等待用户确认后开始）**。
