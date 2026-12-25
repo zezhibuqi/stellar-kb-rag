@@ -1430,6 +1430,8 @@ def _fmt_num(value: float | None, digits: int = 1) -> str:
 def _fmt_p(value: float | None) -> str:
     if value is None:
         return "—"
+    if value < 1e-6:
+        return f"{value:.2e}"
     return f"{value:.6f}" if value < 0.001 else f"{value:.3f}"
 
 
@@ -1493,8 +1495,39 @@ def build_report(
             f"{_fmt_num(item.get('total_p50_ms'))}/{_fmt_num(item.get('total_p95_ms'))} | "
             f"{_fmt_rate(item.get('fallback_rate'))} |"
         )
+    stats = paired["overall"]
+    full_pair = stats["full_correct"]
+    usable_pair = stats["usable"]
+    latency_pair = stats["paired_median_total_latency_ms"]
     lines.extend(
         [
+            "",
+            "## 主要发现",
+            "",
+            f"- 总体完全正确率为标准 {_fmt_rate(std.get('full_correct_rate'))} vs "
+            f"增强 {_fmt_rate(enh.get('full_correct_rate'))}；"
+            f"差值为 {(_fmt_num(full_pair.get('difference') * 100 if full_pair.get('difference') is not None else None, 2))} "
+            "个百分点（增强−标准）。",
+            f"- 完全正确的配对 McNemar 精确检验 p="
+            f"{_fmt_p(full_pair.get('mcnemar', {}).get('p_value'))}，bootstrap 95% CI="
+            f"{_ci(full_pair.get('difference_ci95'))}；"
+            "在完全正确口径上，增强低于标准且区间不跨 0。",
+            f"- 可用率（4/3 分）为标准 {_fmt_rate(std.get('usable_rate'))} vs "
+            f"增强 {_fmt_rate(enh.get('usable_rate'))}，McNemar p="
+            f"{_fmt_p(usable_pair.get('mcnemar', {}).get('p_value'))}；"
+            "可用率与平均档位差（95% CI 跨 0）未达到 0.05 显著水平，应同时报告效应量与不确定性。",
+            f"- 单跳题两种模式均为 {_fmt_rate(summary['by_type'].get('enhanced', {}).get('single_hop', {}).get('full_correct_rate'))}；"
+            "增强没有带来准确率收益，却仍增加调用、token 与延迟。",
+            "- 增强的失分主要来自多属性/链式任务中漏掉子属性、只给公式或中间值而不完成算术、"
+            "以及回答正文保留“证据缺失/口径冲突”等不确定性；另有 1 条 must_refuse 题在拒答后给出反推估算。"
+            "标准模式也并非无误：3 条财务表格题因千元/元重复换算失分，2 条可回答题被误拒答。",
+            f"- 增强相对标准的总体成本为调用 {_multiplier(enh.get('avg_llm_calls'), std.get('avg_llm_calls'))}、"
+            f"token {_multiplier(enh.get('avg_total_tokens'), std.get('avg_total_tokens'))}、"
+            f"题级中位总延迟 {_multiplier(enh.get('total_p50_ms'), std.get('total_p50_ms'))}；"
+            f"配对中位总延迟差 {_fmt_num(latency_pair.get('difference_enhanced_minus_standard'))} ms，"
+            f"Wilcoxon p={_fmt_p(latency_pair.get('wilcoxon', {}).get('p_value'))}。",
+            "- 结论应表述为：在本冻结 E2 视图与现行实现下，标准模式在正确率、成本与延迟上均更优；"
+            "数据不支持“增强模式在多属性/链式题上更准”的假设。该结论不等同于一般意义上的多代理方法无效。",
             "",
             "## 分类型准确率",
             "",
@@ -1550,7 +1583,6 @@ def build_report(
             f"{_multiplier(enh_item.get('avg_total_tokens'), std_item.get('avg_total_tokens'))} | "
             f"{_multiplier(enh_item.get('total_p50_ms'), std_item.get('total_p50_ms'))} |"
         )
-    stats = paired["overall"]
     lines.extend(
         [
             "",
@@ -1621,6 +1653,15 @@ def _attempt_totals(attempts: list[dict]) -> dict:
         for call in attempt.get("calls") or []
     ]
     usage = _sum_calls(calls)
+    retrieval_events = [
+        event
+        for attempt in attempts
+        for event in attempt.get("retrieval_events") or []
+    ]
+    retrieval_logical = len(retrieval_events)
+    retrieval_network = sum(
+        int(event.get("attempts") or 1) for event in retrieval_events
+    )
     return {
         "attempts": len(attempts),
         "successful_attempts": sum(not attempt.get("error") for attempt in attempts),
@@ -1629,15 +1670,11 @@ def _attempt_totals(attempts: list[dict]) -> dict:
         "llm_calls": len(calls),
         "llm_call_errors": sum(call.get("status") == "error" for call in calls),
         "usage": usage,
-        "retrieval_logical_calls": sum(
-            len(attempt.get("retrieval_events") or []) for attempt in attempts
-        ),
-        "retrieval_network_attempts": sum(
-            sum(
-                int(event.get("attempts") or 1)
-                for event in attempt.get("retrieval_events") or []
-            )
-            for attempt in attempts
+        "retrieval_logical_calls": retrieval_logical,
+        "retrieval_network_attempts": retrieval_network,
+        "retrieval_retry_attempts": retrieval_network - retrieval_logical,
+        "retrieval_final_errors": sum(
+            bool(event.get("error")) for event in retrieval_events
         ),
     }
 
@@ -1821,6 +1858,7 @@ def _finalize(
     attempts = load_jsonl(paths["attempts"]) if paths["attempts"].exists() else []
     existing_metadata = load_json(paths["metadata"]) if paths["metadata"].exists() else {}
     metadata = _base_metadata(all_rows, dataset_sha, manifest_sha)
+    current_analysis_commit = metadata["code_commit"]
     metadata["run_command"] = command
     metadata["output"] = {
         "results": paths["results"].as_posix(),
@@ -1831,8 +1869,27 @@ def _finalize(
         metadata["generated_at"] = existing_metadata["generated_at"]
     if existing_metadata.get("model_provider"):
         metadata["model_provider"] = existing_metadata["model_provider"]
-    metadata["retrieval"] = retrieval_stats or existing_metadata.get("retrieval") or {}
-    metadata["execution"] = _attempt_totals(attempts)
+    if existing_metadata.get("code_commit"):
+        # results.jsonl 里的 code_commit 是真实运行代码版本；离线重汇总不能把它覆盖成
+        # 仅调整报告/统计的后续提交。
+        metadata["code_commit"] = existing_metadata["code_commit"]
+    if current_analysis_commit != metadata["code_commit"]:
+        metadata["analysis_code_commit"] = current_analysis_commit
+    metadata["analysis_generated_at"] = datetime.now().astimezone().isoformat()
+    execution = _attempt_totals(attempts)
+    metadata["execution"] = execution
+    metadata["llm_called"] = bool(execution.get("llm_calls"))
+    if attempts:
+        metadata["retrieval"] = {
+            **(retrieval_stats or existing_metadata.get("retrieval") or {}),
+            "logical_calls": execution["retrieval_logical_calls"],
+            "network_attempts": execution["retrieval_network_attempts"],
+            "retry_attempts": execution["retrieval_retry_attempts"],
+            "final_errors": execution["retrieval_final_errors"],
+            "cache_hits": 0,
+        }
+    else:
+        metadata["retrieval"] = retrieval_stats or existing_metadata.get("retrieval") or {}
     metadata["records"] = {
         "total": len(records),
         "accuracy_records": sum(

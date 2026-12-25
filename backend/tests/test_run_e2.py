@@ -178,6 +178,36 @@ def test_wilcoxon_assigns_ranks_to_original_order_and_drops_zero():
     assert 0 <= result["p_value"] <= 1
 
 
+def test_attempt_totals_aggregates_retries_and_formats_tiny_p():
+    totals = run_e2._attempt_totals(
+        [
+            {
+                "error": None,
+                "fallback": False,
+                "calls": [
+                    {
+                        "status": "ok",
+                        "usage": {
+                            "prompt_tokens": 3,
+                            "completion_tokens": 2,
+                            "total_tokens": 5,
+                        },
+                    }
+                ],
+                "retrieval_events": [
+                    {"attempts": 3, "errors": ["429", "429"]},
+                    {"attempts": 1, "errors": []},
+                ],
+            }
+        ]
+    )
+    assert totals["retrieval_logical_calls"] == 2
+    assert totals["retrieval_network_attempts"] == 4
+    assert totals["retrieval_retry_attempts"] == 2
+    assert totals["usage"]["total_tokens"] == 5
+    assert run_e2._fmt_p(5.78e-18) == "5.78e-18"
+
+
 def test_apply_judgments_records_single_reviewer_override():
     item = {
         "id": "q1",
