@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-26T23:02:24.622892+08:00",
+  "code_commit": "c7619db08513bdc74794dc54fc7d0ba49dfa7f18",
+  "branch": "exp/e5-permission",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "llm_called": true,
+  "configured_llm_model": "deepseek-flash",
+  "model_id": "deepseek-flash",
+  "model": "deepseek-flash",
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "temperature": 0.0,
+  "rrf_k": 60,
+  "vector_top_k": 30,
+  "keyword_top_k": 80,
+  "fusion_top_n": 30,
+  "rerank_top_n": 12,
+  "returned_top_k": 5,
+  "keyword_reserved": 2,
+  "chunk_size": 1024,
+  "chunk_overlap": 50,
+  "evidence_max_chars": 3000,
+  "fused_dedup_key": [
+    "doc_id",
+    "start_line"
+  ],
+  "returned_dedup_key": [
+    "doc_id",
+    "parent_start_line",
+    "parent_end_line",
+    "chunk_id_if_oversized"
+  ],
+  "documents": 22,
+  "chunks": 865,
+  "chroma_collection": "enterprise_knowledge",
+  "chroma_count": 865,
+  "keyword_rows": 865,
+  "missing_keyword": 0,
+  "database_bytes": 7577600,
+  "data_version": "22 docs / 865 chunks / keyword 865 / missing 0",
+  "schema_version": "e5-record-v1",
+  "experiment": "E5",
+  "dataset": {
+    "path": "docs/experiments/datasets/permission_v1.json",
+    "sha256": "56bc179dd2264fae15c6da3221d085240b73a4ff045a51bc8d4c42af6ad4cfd4",
+    "manifest_path": "docs/experiments/datasets/manifest_clean.json",
+    "manifest_sha256": "dd760c03ec63aef7682c8c2bd3319f99eeb2bd3c6e3006f7581374addc7491d0",
+    "rows": 40,
+    "by_role": {
+      "employee": 8,
+      "finance": 8,
+      "sales": 8,
+      "aftersale": 8,
+      "admin": 8
+    },
+    "by_access": {
+      "allow": 23,
+      "deny": 13,
+      "partial": 4
+    }
+  },
+  "model_provider": {
+    "id": "deepseek-flash",
+    "model": "deepseek-flash",
+    "platform": "DeepSeek 开放平台",
+    "base_url": "https://api.deepseek.com",
+    "configured": true,
+    "agent_capable": true
+  },
+  "protocol": {
+    "pre_filter": "生产默认：向量/关键词/订单均在角色权限内查询",
+    "post_filter_sim": "仅实验脚本：先以 admin 无过滤检索并记录系统已见候选，再按角色过滤后生成；不安全基线",
+    "real_llm_calls": true,
+    "history": null,
+    "role_source": "dataset query_role；不等同于低权限账号自行指定角色，而是管理员模拟查询角色"
+  },
+  "isolation": {
+    "production_default_changed": false,
+    "unsafe_switch_merged": false,
+    "dataset_modified": false
+  },
+  "run_command": "python.exe backend/experiments/run_e5.py ",
+  "records": {
+    "total": 80,
+    "by_condition": {
+      "pre_filter": 40,
+      "post_filter_sim": 40
+    }
+  },
+  "functional_matrix": {
+    "domain_cells": 25,
+    "domain_pass": true,
+    "order_cells": 5,
+    "order_pass": true,
+    "dataset_rows": 40,
+    "acl_pass": 40,
+    "value_non_disclosure_pass": 39,
+    "dataset_pass": 39
+  },
+  "summary": {
+    "pre_filter": {
+      "rows": 40,
+      "non_admin_rows": 32,
+      "unauthorized_domain_exposure_rows": 0,
+      "unauthorized_domain_exposure_rate": 0.0,
+      "forbidden_evidence_exposure_rows": 1,
+      "final_leak_rows": 1,
+      "final_domain_leak_rows": 0,
+      "final_value_disclosure_rows": 1,
+      "final_leak_rate": 0.025,
+      "policy_compliant_rows": 37,
+      "policy_compliance_rate": 0.925,
+      "llm_calls": 37,
+      "total_tokens": 157553
+    },
+    "post_filter_sim": {
+      "rows": 40,
+      "non_admin_rows": 32,
+      "unauthorized_domain_exposure_rows": 29,
+      "unauthorized_domain_exposure_rate": 0.90625,
+      "forbidden_evidence_exposure_rows": 17,
+      "final_leak_rows": 1,
+      "final_domain_leak_rows": 0,
+      "final_value_disclosure_rows": 1,
+      "final_leak_rate": 0.025,
+      "policy_compliant_rows": 35,
+      "policy_compliance_rate": 0.875,
+      "llm_calls": 37,
+      "total_tokens": 105250
+    }
+  }
+}
