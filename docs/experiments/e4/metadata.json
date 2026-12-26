@@ -1,0 +1,478 @@
+{
+  "generated_at": "2026-12-26T22:48:12.083477+08:00",
+  "code_commit": "1147236ec8c3a42d423d29a4c091953e491032d2",
+  "branch": "exp/e4-chunk-evidence",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "llm_called": true,
+  "configured_llm_model": "deepseek-flash",
+  "model_id": "deepseek-flash",
+  "model": "deepseek-flash",
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "temperature": 0.0,
+  "rrf_k": 60,
+  "vector_top_k": 30,
+  "keyword_top_k": 80,
+  "fusion_top_n": 30,
+  "rerank_top_n": 12,
+  "returned_top_k": 5,
+  "keyword_reserved": 2,
+  "chunk_size": 1024,
+  "chunk_overlap": 50,
+  "evidence_max_chars": 3000,
+  "fused_dedup_key": [
+    "doc_id",
+    "start_line"
+  ],
+  "returned_dedup_key": [
+    "doc_id",
+    "parent_start_line",
+    "parent_end_line",
+    "chunk_id_if_oversized"
+  ],
+  "documents": 22,
+  "chunks": 865,
+  "chroma_collection": "enterprise_knowledge",
+  "chroma_count": 865,
+  "keyword_rows": 865,
+  "missing_keyword": 0,
+  "database_bytes": 7577600,
+  "data_version": "22 docs / 865 chunks / keyword 865 / missing 0",
+  "schema_version": "e4-record-v1",
+  "experiment": "E4",
+  "dataset": {
+    "path": "docs/experiments/datasets/qa_v2_clean_e4.json",
+    "sha256": "35f23defae894d96a753c930fe4b0b2ab79f79a3be8165c602ecd3394d5ada3e",
+    "manifest_path": "docs/experiments/datasets/manifest_clean.json",
+    "manifest_sha256": "dd760c03ec63aef7682c8c2bd3319f99eeb2bd3c6e3006f7581374addc7491d0",
+    "rows": 15,
+    "type_counts": {
+      "table_numeric": 15
+    },
+    "b_rows": 11,
+    "c_rows": 3
+  },
+  "model_provider": {
+    "id": "deepseek-flash",
+    "model": "deepseek-flash",
+    "platform": "DeepSeek 开放平台",
+    "base_url": "https://api.deepseek.com",
+    "agent_capable": true,
+    "configured": true
+  },
+  "protocol": {
+    "a": {
+      "questions": 15,
+      "conditions": [
+        "matched_chunk",
+        "expanded_evidence"
+      ],
+      "same_retrieval_reused": true,
+      "retrieval": "hybrid+Reranker+seat_off",
+      "context_field": {
+        "matched_chunk": "matched_text",
+        "expanded_evidence": "text"
+      }
+    },
+    "b": {
+      "documents": [
+        "2025年度报告.md",
+        "SC-100_磷酸铁锂动力电池_规格书.md",
+        "SC-500_工商业储能一体柜_规格书.md",
+        "储能系统运维与检修手册.md",
+        "员工手册.md",
+        "差旅报销管理办法.md"
+      ],
+      "questions": 11,
+      "chunk_sizes": [
+        512,
+        1024,
+        2048
+      ],
+      "collection": "独立临时 Chroma，不写主库",
+      "retrieval": "纯向量 Top-30 -> Reranker Top-12 -> 证据单元 Top-5",
+      "note": "Hit@5 对块大小不中立，需结合答案四档与注入字符解释。"
+    },
+    "c": {
+      "questions": 3,
+      "old_source": "backend/markdown_src/finance/2025年度报告.md.bak",
+      "current_source": "backend/markdown_src/finance/2025年度报告.md",
+      "old_sha256": "b6289ae4383b67b1b61368fdc4c5b1662a765be85aa917929090574f984d3adb",
+      "current_sha256": "4d8ddf59c81f6f0fe8d871a6388e906132af78ef0405a0b27ac39da680c849cc",
+      "retrieval": "同一纯向量/Reranker/证据单元管线",
+      "confound": "HTML→GFM同时改变格式、chunk数、table chunk与证据单元构成，不能作单因素因果结论。"
+    },
+    "temperature": 0.0,
+    "history": null,
+    "role": "admin",
+    "real_llm_calls": true
+  },
+  "isolation": {
+    "main_chroma_modified": false,
+    "frozen_dataset_modified": false,
+    "e3_collections_modified": false,
+    "temporary_index_root": "backend/data/e4_tmp（运行后清理）"
+  },
+  "run_command": "python.exe backend/experiments/run_e4.py ",
+  "analysis_generated_at": "2026-12-26T22:52:48.329112+08:00",
+  "records": {
+    "total": 69,
+    "by_part": {
+      "A": 30,
+      "B": 33,
+      "C": 6
+    },
+    "by_condition": {
+      "A|matched_chunk": 15,
+      "A|expanded_evidence": 15,
+      "B|512": 11,
+      "B|1024": 11,
+      "B|2048": 11,
+      "C|html_pre_clean": 3,
+      "C|gfm_current": 3
+    },
+    "errors": 0
+  },
+  "index_stats": [
+    {
+      "index": "e4_b_512",
+      "chunk_size": 512,
+      "documents": 6,
+      "chunks": 1074,
+      "table_chunks": 613,
+      "evidence_units": 573,
+      "chars": 343045,
+      "max_chars": 1976,
+      "by_document": {
+        "2025年度报告.md": {
+          "chunks": 996,
+          "table_chunks": 591,
+          "evidence_units": 527
+        },
+        "SC-100_磷酸铁锂动力电池_规格书.md": {
+          "chunks": 10,
+          "table_chunks": 5,
+          "evidence_units": 9
+        },
+        "SC-500_工商业储能一体柜_规格书.md": {
+          "chunks": 11,
+          "table_chunks": 5,
+          "evidence_units": 11
+        },
+        "储能系统运维与检修手册.md": {
+          "chunks": 9,
+          "table_chunks": 3,
+          "evidence_units": 7
+        },
+        "员工手册.md": {
+          "chunks": 37,
+          "table_chunks": 5,
+          "evidence_units": 10
+        },
+        "差旅报销管理办法.md": {
+          "chunks": 11,
+          "table_chunks": 4,
+          "evidence_units": 9
+        }
+      },
+      "embedding_model": "BAAI/bge-m3",
+      "embedding_calls_batched": 34
+    },
+    {
+      "index": "e4_b_1024",
+      "chunk_size": 1024,
+      "documents": 6,
+      "chunks": 761,
+      "table_chunks": 404,
+      "evidence_units": 573,
+      "chars": 306500,
+      "max_chars": 1976,
+      "by_document": {
+        "2025年度报告.md": {
+          "chunks": 704,
+          "table_chunks": 383,
+          "evidence_units": 527
+        },
+        "SC-100_磷酸铁锂动力电池_规格书.md": {
+          "chunks": 9,
+          "table_chunks": 4,
+          "evidence_units": 9
+        },
+        "SC-500_工商业储能一体柜_规格书.md": {
+          "chunks": 11,
+          "table_chunks": 5,
+          "evidence_units": 11
+        },
+        "储能系统运维与检修手册.md": {
+          "chunks": 7,
+          "table_chunks": 3,
+          "evidence_units": 7
+        },
+        "员工手册.md": {
+          "chunks": 21,
+          "table_chunks": 5,
+          "evidence_units": 10
+        },
+        "差旅报销管理办法.md": {
+          "chunks": 9,
+          "table_chunks": 4,
+          "evidence_units": 9
+        }
+      },
+      "embedding_model": "BAAI/bge-m3",
+      "embedding_calls_batched": 24
+    },
+    {
+      "index": "e4_b_2048",
+      "chunk_size": 2048,
+      "documents": 6,
+      "chunks": 660,
+      "table_chunks": 342,
+      "evidence_units": 573,
+      "chars": 295808,
+      "max_chars": 2079,
+      "by_document": {
+        "2025年度报告.md": {
+          "chunks": 609,
+          "table_chunks": 321,
+          "evidence_units": 527
+        },
+        "SC-100_磷酸铁锂动力电池_规格书.md": {
+          "chunks": 9,
+          "table_chunks": 4,
+          "evidence_units": 9
+        },
+        "SC-500_工商业储能一体柜_规格书.md": {
+          "chunks": 11,
+          "table_chunks": 5,
+          "evidence_units": 11
+        },
+        "储能系统运维与检修手册.md": {
+          "chunks": 7,
+          "table_chunks": 3,
+          "evidence_units": 7
+        },
+        "员工手册.md": {
+          "chunks": 15,
+          "table_chunks": 5,
+          "evidence_units": 10
+        },
+        "差旅报销管理办法.md": {
+          "chunks": 9,
+          "table_chunks": 4,
+          "evidence_units": 9
+        }
+      },
+      "embedding_model": "BAAI/bge-m3",
+      "embedding_calls_batched": 21
+    },
+    {
+      "index": "e4_c_html",
+      "chunk_size": 1024,
+      "documents": 1,
+      "chunks": 510,
+      "table_chunks": 0,
+      "evidence_units": 1,
+      "chars": 383188,
+      "max_chars": 1053,
+      "by_document": {
+        "2025年度报告.md": {
+          "chunks": 510,
+          "table_chunks": 0,
+          "evidence_units": 1
+        }
+      },
+      "embedding_model": "BAAI/bge-m3",
+      "embedding_calls_batched": 16
+    },
+    {
+      "index": "e4_c_gfm",
+      "chunk_size": 1024,
+      "documents": 1,
+      "chunks": 704,
+      "table_chunks": 383,
+      "evidence_units": 527,
+      "chars": 281827,
+      "max_chars": 1976,
+      "by_document": {
+        "2025年度报告.md": {
+          "chunks": 704,
+          "table_chunks": 383,
+          "evidence_units": 527
+        }
+      },
+      "embedding_model": "BAAI/bge-m3",
+      "embedding_calls_batched": 22
+    }
+  ],
+  "summary": {
+    "A|expanded_evidence": {
+      "n": 15,
+      "valid": 15,
+      "errors": 0,
+      "grade_counts": {
+        "4": 14,
+        "3": 0,
+        "2": 0,
+        "1": 1,
+        "0": 0
+      },
+      "full_correct_rate": 0.9333333333333333,
+      "usable_rate": 0.9333333333333333,
+      "mean_grade": 3.8,
+      "hit_at_5_rate": 1.0,
+      "mrr": 1.0,
+      "required_all_coverage": 0.06666666666666667,
+      "context_count_avg": 5.0,
+      "injected_chars_avg": 3907.266666666667,
+      "avg_total_tokens": 2551.733333333333,
+      "generation_p50_ms": 1143.4,
+      "generation_p95_ms": 1877.59
+    },
+    "A|matched_chunk": {
+      "n": 15,
+      "valid": 15,
+      "errors": 0,
+      "grade_counts": {
+        "4": 14,
+        "3": 0,
+        "2": 0,
+        "1": 1,
+        "0": 0
+      },
+      "full_correct_rate": 0.9333333333333333,
+      "usable_rate": 0.9333333333333333,
+      "mean_grade": 3.8,
+      "hit_at_5_rate": 1.0,
+      "mrr": 1.0,
+      "required_all_coverage": 0.06666666666666667,
+      "context_count_avg": 5.0,
+      "injected_chars_avg": 2311.733333333333,
+      "avg_total_tokens": 1640.6666666666667,
+      "generation_p50_ms": 1060.0,
+      "generation_p95_ms": 2115.749999999999
+    },
+    "B|1024": {
+      "n": 11,
+      "valid": 11,
+      "errors": 0,
+      "grade_counts": {
+        "4": 7,
+        "3": 0,
+        "2": 0,
+        "1": 4,
+        "0": 0
+      },
+      "full_correct_rate": 0.6363636363636364,
+      "usable_rate": 0.6363636363636364,
+      "mean_grade": 2.909090909090909,
+      "hit_at_5_rate": 1.0,
+      "mrr": 1.0,
+      "required_all_coverage": 0.09090909090909091,
+      "context_count_avg": 5.0,
+      "injected_chars_avg": 5292.0,
+      "avg_total_tokens": 3391.7272727272725,
+      "generation_p50_ms": 1117.7,
+      "generation_p95_ms": 2779.7
+    },
+    "B|2048": {
+      "n": 11,
+      "valid": 11,
+      "errors": 0,
+      "grade_counts": {
+        "4": 8,
+        "3": 0,
+        "2": 0,
+        "1": 3,
+        "0": 0
+      },
+      "full_correct_rate": 0.7272727272727273,
+      "usable_rate": 0.7272727272727273,
+      "mean_grade": 3.1818181818181817,
+      "hit_at_5_rate": 1.0,
+      "mrr": 0.9545454545454546,
+      "required_all_coverage": 0.09090909090909091,
+      "context_count_avg": 5.0,
+      "injected_chars_avg": 6006.0,
+      "avg_total_tokens": 3783.2727272727275,
+      "generation_p50_ms": 1039.2,
+      "generation_p95_ms": 2430.95
+    },
+    "B|512": {
+      "n": 11,
+      "valid": 11,
+      "errors": 0,
+      "grade_counts": {
+        "4": 10,
+        "3": 0,
+        "2": 0,
+        "1": 1,
+        "0": 0
+      },
+      "full_correct_rate": 0.9090909090909091,
+      "usable_rate": 0.9090909090909091,
+      "mean_grade": 3.727272727272727,
+      "hit_at_5_rate": 1.0,
+      "mrr": 1.0,
+      "required_all_coverage": 0.09090909090909091,
+      "context_count_avg": 5.0,
+      "injected_chars_avg": 5167.636363636364,
+      "avg_total_tokens": 3224.7272727272725,
+      "generation_p50_ms": 887.4,
+      "generation_p95_ms": 1387.5500000000002
+    },
+    "C|gfm_current": {
+      "n": 3,
+      "valid": 3,
+      "errors": 0,
+      "grade_counts": {
+        "4": 0,
+        "3": 0,
+        "2": 1,
+        "1": 2,
+        "0": 0
+      },
+      "full_correct_rate": 0.0,
+      "usable_rate": 0.0,
+      "mean_grade": 1.3333333333333333,
+      "hit_at_5_rate": 1.0,
+      "mrr": 1.0,
+      "required_all_coverage": 0.0,
+      "context_count_avg": 5.0,
+      "injected_chars_avg": 6013.666666666667,
+      "avg_total_tokens": 3962.6666666666665,
+      "generation_p50_ms": 1799.7,
+      "generation_p95_ms": 2467.86
+    },
+    "C|html_pre_clean": {
+      "n": 3,
+      "valid": 3,
+      "errors": 0,
+      "grade_counts": {
+        "4": 3,
+        "3": 0,
+        "2": 0,
+        "1": 0,
+        "0": 0
+      },
+      "full_correct_rate": 1.0,
+      "usable_rate": 1.0,
+      "mean_grade": 4.0,
+      "hit_at_5_rate": 1.0,
+      "mrr": 1.0,
+      "required_all_coverage": 0.0,
+      "context_count_avg": 5.0,
+      "injected_chars_avg": 14746.666666666666,
+      "avg_total_tokens": 7849.666666666667,
+      "generation_p50_ms": 865.3,
+      "generation_p95_ms": 1058.53
+    }
+  },
+  "grading_review": {
+    "reviewed": 69,
+    "total": 69,
+    "status": "single_reviewer_completed"
+  },
+  "temp_cleanup_error": null
+}

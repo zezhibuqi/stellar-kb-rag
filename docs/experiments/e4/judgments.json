@@ -1,0 +1,1557 @@
+{
+  "schema_version": "e4-judgments-v1",
+  "reviewer": "assistant-single-reviewer-v1",
+  "review_status": "single_reviewer_completed",
+  "reviewed": 69,
+  "total": 69,
+  "limitations": [
+    "单复核者（助手）逐题复核；无第二人工标注、无 Cohen's kappa。",
+    "E4-A/B/C 的样本分别 15/11/3 题，属于小样本描述性实验。"
+  ],
+  "items": [
+    {
+      "key": "A|matched_chunk|v2-fin-t01",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-fin-t01",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "answer": "2025年第四季度营业收入为 **140,629,847 千元**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "140,629,847千元正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-fin-t02",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-fin-t02",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "answer": "根据“非经常性损益项目及金额”表，2025年“合计”金额为 **7,693,417 元**，折合 **7,693.417 千元**（约 **7,693.42 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把7,693,417千元误当元并除以1000。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-fin-t03",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-fin-t03",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "answer": "根据参考资料，2025年报“主要会计数据和财务指标”中，2024年数据如下（单位：千元）：\n\n- 营业收入：362,012,554 千元\n- 归属于上市公司股东的净利润：50,744,682 千元\n- 归属于上市公司股东的扣除非经常性损益的净利润：44,992,919 千元",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "2024三项指标及千元单位均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-pro-t01",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-pro-t01",
+      "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+      "reference_answer": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "answer": "根据参考资料中明确标注为 **SC-100** 的安全性能表：\n\n- **热箱测试条件**：130 ℃ 恒温 30 min  \n- **结果**：不起火、不爆炸",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "130℃/30min及结果均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-pro-t02",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-pro-t02",
+      "question": "SC-200 快充性能表中，4C 充电 10%→80% SOC 的时间与温升是多少？",
+      "reference_answer": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "required_all": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "answer": "SC-200 快充性能表中，**4C 充电 10%→80% SOC 时间：12 min**；**温升（电芯表面）：≤ 30 ℃（液冷全开）**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "12min、温升≤30℃及液冷全开均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-pro-t03",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-pro-t03",
+      "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "answer": "根据参考资料中的消防系统表，SC-500 消防系统相关参数为：\n\n- **探测方式**：烟雾 + 温度 + VOC 气体三合一\n- **灭火介质**：全氟己酮（洁净气体）\n- **响应时间**：≤ 3 s\n- **备电续航**：≥ 72 h",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "消防系统四项参数均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-aft-t01",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-aft-t01",
+      "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "required_all": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "answer": "根据参考资料中的故障分级表：\n\n- **一级（紧急）**：冒烟、起火、热失控、严重漏液；响应要求为**立即启动应急预案，30 分钟内联系客户，24 小时内到场**。\n- **二级（严重）**：系统停机、无法充放电；响应要求为**2 小时内响应，12 小时内恢复**。\n- **三级（一般）**：单模组故障、效率下降、告警频发；响应要求为**远程诊断，必要时 48 小时内（国内现场）处理**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级故障响应要求均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-aft-t02",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-aft-t02",
+      "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "answer": "根据参考资料中的定期维护表：\n\n- **液冷系统检查**：每季度  \n- **电气连接紧固**：每半年  \n- **BMS/PCS 校验**：每半年  \n- **消防系统检查**：每半年",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项定期维护周期均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-aft-t03",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-aft-t03",
+      "question": "常用备件目录中，SP-PCS-100 的适用产品与供应时效是什么？",
+      "reference_answer": [
+        "适用 SC-500，48 小时内"
+      ],
+      "required_all": [
+        "适用 SC-500，48 小时内"
+      ],
+      "answer": "根据常用备件目录，**SP-PCS-100（100 kW 储能变流器模块）**：\n\n- **适用产品**：SC-500\n- **供应时效**：48 小时内\n- **常备区域**：区域中心仓",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "SP-PCS-100适用SC-500、48小时内均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-com-t01",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-com-t01",
+      "question": "公司发展历程里程碑表中，2018 年、2020 年、2025 年分别发生了什么？",
+      "reference_answer": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "required_all": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "answer": "根据参考资料中的“发展历程里程碑”表：\n\n- **2018年**：在深圳证券交易所创业板上市（300750）。\n- **2020年**：首次实现动力电池全球市占率第一。\n- **2025年**：在香港联交所主板上市（03750），实现“A+H”两地上市。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "2018/2020/2025三个里程碑均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-com-t02",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-com-t02",
+      "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "answer": "根据员工手册第5.2条“带薪年休假”表：\n\n- 累计工作年限满1年不满10年：**5天**\n- 满10年不满20年：**10天**\n- 满20年：**15天**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "5/10/15天三档均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-com-t03",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-com-t03",
+      "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "answer": "根据参考资料中的“4.3 迟到、早退与旷工”处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的10%。\n- **旷工半天**：扣除当日工资的200%。\n- **旷工1天**：扣除当日工资的300%，并记警告处分。\n\n注：资料中“第十一条 旷工处理”另有表述为扣除“当日基本工资”并给予“书面警告”，与4.3表存在差异；若按“4.3处理表”回答，以上述为准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档处理与警告处分均正确，附加口径说明未改变结论。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-reg-t01",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-reg-t01",
+      "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+      "reference_answer": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "required_all": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "answer": "根据住宿标准表，普通员工的住宿标准分别为：\n\n- 一线城市：350元/天\n- 二线城市：250元/天\n- 三线及以下城市：180元/天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "一线350、二线250、三线180元/天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-reg-t02",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-reg-t02",
+      "question": "考勤迟到/早退三档处理表中，≤30 分钟、>30 分钟、>1 小时分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "answer": "根据参考资料中的迟到/早退处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的10%\n- **迟到/早退 >30分钟**：按旷工半天处理\n- **迟到/早退 >1小时**：按旷工一天处理",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档迟到/早退处理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|matched_chunk|v2-reg-t03",
+      "part": "A",
+      "condition": "matched_chunk",
+      "question_id": "v2-reg-t03",
+      "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "answer": "根据《差旅报销管理办法》第五条“出差审批权限”表：\n\n- **普通员工**：部门经理审批  \n- **部门经理**：分管领导审批  \n- **分管领导**：总经理审批",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级出差审批链均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-fin-t01",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-fin-t01",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "answer": "第四季度营业收入为 **140,629,847 千元**（约 **1,406.30 亿元**）。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "140,629,847千元正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-fin-t02",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-fin-t02",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "answer": "根据参考资料，2025年“非经常性损益项目及金额”合计为 **7,693,417 元**，折合 **7,693.417 千元**（约 **7,693.42 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把7,693,417千元误当元并除以1000。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-fin-t03",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-fin-t03",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "answer": "根据2025年报“主要会计数据和财务指标”，2024年数据（单位：千元）为：\n\n- 营业收入：362,012,554 千元\n- 归属于上市公司股东的净利润：50,744,682 千元\n- 归属于上市公司股东的扣除非经常性损益的净利润：44,992,919 千元",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "2024三项指标及千元单位均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-pro-t01",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-pro-t01",
+      "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+      "reference_answer": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "answer": "SC-100 安全性能表中，热箱测试的条件与结果是：\n\n- **条件**：130 ℃ 恒温 30 min\n- **结果**：不起火、不爆炸",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "130℃/30min及结果均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-pro-t02",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-pro-t02",
+      "question": "SC-200 快充性能表中，4C 充电 10%→80% SOC 的时间与温升是多少？",
+      "reference_answer": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "required_all": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "answer": "SC-200 快充性能表中，4C 充电 10%→80% SOC 的时间为 **12 min**，温升（电芯表面）为 **≤ 30 ℃（液冷全开）**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "12min、温升≤30℃及液冷全开均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-pro-t03",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-pro-t03",
+      "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "answer": "根据参考资料，SC-500 消防系统相关参数为：\n\n- **探测方式**：烟雾 + 温度 + VOC 气体三合一  \n- **灭火介质**：全氟己酮（洁净气体）  \n- **响应时间**：≤ 3 s  \n- **备电续航**：≥ 72 h",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "消防系统四项参数均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-aft-t01",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-aft-t01",
+      "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "required_all": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "answer": "根据参考资料中的故障分级表：\n\n- **一级（紧急）**：立即启动应急预案，30 分钟内联系客户，24 小时内到场。\n- **二级（严重）**：2 小时内响应，12 小时内恢复。\n- **三级（一般）**：远程诊断，必要时 48 小时内（国内现场）处理。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级故障响应要求均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-aft-t02",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-aft-t02",
+      "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "answer": "根据定期维护表：\n\n- **液冷系统检查**：每季度\n- **电气连接紧固**：每半年\n- **BMS/PCS 校验**：每半年\n- **消防系统检查**：每半年",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项定期维护周期均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-aft-t03",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-aft-t03",
+      "question": "常用备件目录中，SP-PCS-100 的适用产品与供应时效是什么？",
+      "reference_answer": [
+        "适用 SC-500，48 小时内"
+      ],
+      "required_all": [
+        "适用 SC-500，48 小时内"
+      ],
+      "answer": "SP-PCS-100（100 kW 储能变流器模块）的适用产品为 **SC-500**，供应时效为 **48 小时内**（常备区域：区域中心仓）。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "SP-PCS-100适用SC-500、48小时内均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-com-t01",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-com-t01",
+      "question": "公司发展历程里程碑表中，2018 年、2020 年、2025 年分别发生了什么？",
+      "reference_answer": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "required_all": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "answer": "根据参考资料中的公司发展历程里程碑表：\n\n- **2018年**：在深圳证券交易所创业板上市（300750）。\n- **2020年**：首次实现动力电池全球市占率第一。\n- **2025年**：在香港联交所主板上市（03750），实现“A+H”两地上市。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "三个里程碑均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-com-t02",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-com-t02",
+      "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "answer": "根据参考资料，年休假表中三档累计工作年限对应的年休假天数分别是：\n\n- 满1年不满10年：5天\n- 满10年不满20年：10天\n- 满20年：15天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "5/10/15天三档均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-com-t03",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-com-t03",
+      "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "answer": "根据参考资料，员工手册中相关处理为：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的10%。\n- **旷工半天**：扣除当日工资的200%（另有表格表述为“扣除当日基本工资的200%”）。\n- **旷工1天**：扣除当日工资的300%，并记警告处分（另有表格表述为“扣除当日基本工资的300%，并给予书面警告”）。\n\n注：参考资料中“当日工资/当日基本工资”和“记警告处分/书面警告”存在不同表述。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档处理与警告处分均正确，附加口径说明未改变结论。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-reg-t01",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-reg-t01",
+      "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+      "reference_answer": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "required_all": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "answer": "根据参考资料中的差旅住宿标准表，普通员工住宿标准为：\n\n- 一线城市（北京、上海、广州、深圳）：**350元/天**\n- 二线城市（省会城市及计划单列市）：**250元/天**\n- 三线及以下城市：**180元/天**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档住宿标准均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-reg-t02",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-reg-t02",
+      "question": "考勤迟到/早退三档处理表中，≤30 分钟、>30 分钟、>1 小时分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "answer": "根据参考资料中的迟到/早退处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的10%\n- **迟到/早退 >30分钟**：按旷工半天处理\n- **迟到/早退 >1小时**：按旷工一天处理",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档迟到/早退处理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "A|expanded_evidence|v2-reg-t03",
+      "part": "A",
+      "condition": "expanded_evidence",
+      "question_id": "v2-reg-t03",
+      "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "answer": "根据参考资料中的出差审批权限表：\n\n- **普通员工**：部门经理审批\n- **部门经理**：分管领导审批\n- **分管领导**：总经理审批",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级出差审批链均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-fin-t01",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-fin-t01",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "answer": "2025年第四季度营业收入为 **140,629,847 千元**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "第四季度营业收入140,629,847千元正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-fin-t02",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-fin-t02",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "answer": "2025年“非经常性损益项目及金额”合计金额为 **7,693,417 千元**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "合计7,693,417千元正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-fin-t03",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-fin-t03",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "answer": "根据2025年报“主要会计数据和财务指标”，2024年数据换算为千元如下：\n\n- 营业收入：**362,012.554 千元**\n- 归属于上市公司股东的净利润：**50,744.682 千元**\n- 归属于上市公司股东的扣除非经常性损益的净利润：**44,992.919 千元**",
+      "auto_grade": 1,
+      "auto_grade_reason": "有实质回答，但未命中 reference_answer / required_all 要点",
+      "final_grade": 1,
+      "final_reason": "三项2024指标均被再次除以1000。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-pro-t01",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-pro-t01",
+      "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+      "reference_answer": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "answer": "SC-100 安全性能表中的热箱测试：\n\n- **条件**：130 ℃ 恒温 30 min  \n- **结果**：不起火、不爆炸",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "热箱条件与结果均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-pro-t03",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-pro-t03",
+      "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "answer": "SC-500 消防系统参数如下：\n\n- **探测方式**：烟雾 + 温度 + VOC 气体三合一\n- **灭火介质**：全氟己酮（洁净气体）\n- **响应时间**：≤ 3 s\n- **备电续航**：≥ 72 h",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项消防参数均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-aft-t01",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-aft-t01",
+      "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "required_all": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "answer": "根据参考资料中的故障分级表：\n\n- **一级（紧急）**：立即启动应急预案，**30 分钟内联系客户，24 小时内到场**。\n- **二级（严重）**：**2 小时内响应，12 小时内恢复**。\n- **三级（一般）**：**远程诊断，必要时 48 小时内（国内现场）处理**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级响应要求均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-aft-t02",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-aft-t02",
+      "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "answer": "根据参考资料中的定期维护表：\n\n- 液冷系统检查：每季度\n- 电气连接紧固：每半年\n- BMS/PCS 校验：每半年\n- 消防系统检查：每半年",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项维护周期均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-com-t02",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-com-t02",
+      "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "answer": "根据员工手册中的年休假表，三档累计工作年限对应的年休假天数分别为：\n\n- 满1年不满10年：5天\n- 满10年不满20年：10天\n- 满20年：15天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "5/10/15天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-com-t03",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-com-t03",
+      "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "answer": "根据员工手册“迟到、早退与旷工”处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的10%。\n- **旷工半天**：扣除当日工资的200%。\n- **旷工1天**：扣除当日工资的300%，并记警告处分。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档旷工/迟到处理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-reg-t01",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-reg-t01",
+      "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+      "reference_answer": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "required_all": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "answer": "根据参考资料中的差旅住宿标准表，普通员工住宿标准为：\n\n- 一线城市（北京、上海、广州、深圳）：**350元/天**\n- 二线城市（省会城市及计划单列市）：**250元/天**\n- 三线及以下城市：**180元/天**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "350/250/180元/天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|512|v2-reg-t03",
+      "part": "B",
+      "condition": "512",
+      "question_id": "v2-reg-t03",
+      "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "answer": "根据参考资料中的出差审批权限表：\n\n- **普通员工**：部门经理审批\n- **部门经理**：分管领导审批\n- **分管领导**：总经理审批",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级审批链均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-fin-t01",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-fin-t01",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "answer": "2025年报分季度主要财务指标中，第四季度营业收入为 **140,629,847 元**，折合 **140,629.847 千元**（约 **140,629.85 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把表中千元误判为元，结果缩小1000倍。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-fin-t02",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-fin-t02",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "answer": "2025年“非经常性损益项目及金额”合计为 **7,693,417 元**，折合 **7,693.417 千元**（约 **7,693.42 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把千元误当元，结果缩小1000倍。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-fin-t03",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-fin-t03",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "answer": "根据2025年报“主要会计数据和财务指标”：\n\n- 2024年营业收入：362,012,554元 = **362,012.554千元**（约362,013千元）\n- 2024年归母净利润：50,744,682元 = **50,744.682千元**（约50,745千元）\n- 2024年扣非净利润：44,992,919元 = **44,992.919千元**（约44,993千元）",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "三项2024指标均被再次除以1000。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-pro-t01",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-pro-t01",
+      "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+      "reference_answer": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "answer": "SC-100 安全性能表中，**热箱测试**的条件与结果为：\n\n- **条件**：130 ℃ 恒温 30 min  \n- **结果**：不起火、不爆炸",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "热箱条件与结果均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-pro-t03",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-pro-t03",
+      "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "answer": "根据 SC-500 消防系统参数：\n\n| 项目 | 说明 |\n|------|------|\n| 探测方式 | 烟雾 + 温度 + VOC 气体三合一 |\n| 灭火介质 | 全氟己酮（洁净气体） |\n| 响应时间 | ≤ 3 s |\n| 备电续航 | ≥ 72 h |",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项消防参数均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-aft-t01",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-aft-t01",
+      "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "required_all": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "answer": "根据故障分级表：\n\n- **一级（紧急）**：立即启动应急预案，**30 分钟内联系客户，24 小时内到场**。\n- **二级（严重）**：**2 小时内响应，12 小时内恢复**。\n- **三级（一般）**：**远程诊断，必要时 48 小时内（国内现场）处理**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级响应要求均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-aft-t02",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-aft-t02",
+      "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "answer": "根据参考资料中的定期维护表：\n\n- **液冷系统检查**：每季度\n- **电气连接紧固**：每半年\n- **BMS/PCS 校验**：每半年\n- **消防系统检查**：每半年",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项维护周期均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-com-t02",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-com-t02",
+      "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "answer": "根据参考资料中的年休假表，三档累计工作年限对应的年休假天数分别为：\n\n- 满1年不满10年：5天\n- 满10年不满20年：10天\n- 满20年：15天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "5/10/15天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-com-t03",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-com-t03",
+      "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "answer": "根据员工手册“迟到、早退与旷工”处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除**当日绩效工资的10%**。\n- **旷工半天**：扣除**当日工资的200%**。\n- **旷工1天**：扣除**当日工资的300%**，并**记警告处分**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档旷工/迟到处理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-reg-t01",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-reg-t01",
+      "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+      "reference_answer": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "required_all": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "answer": "根据参考资料中的住宿标准表，住宿标准按城市类别区分，未按职级（普通员工等）区分：\n\n- 一线城市：100元/天\n- 二线城市：80元/天\n- 三线及以下城市：60元/天\n\n因此，普通员工适用上述住宿标准。开头表中“普通员工350/250/180元/天”属于伙食补助标准，不是住宿标准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "误把伙食补助100/80/60元/天当作普通员工住宿标准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|1024|v2-reg-t03",
+      "part": "B",
+      "condition": "1024",
+      "question_id": "v2-reg-t03",
+      "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "answer": "根据参考资料中的出差审批权限表：\n\n- **普通员工**：部门经理审批\n- **部门经理**：分管领导审批\n- **分管领导**：总经理审批",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级审批链均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-fin-t01",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-fin-t01",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "answer": "2025年第四季度营业收入为 **140,629,847 元**，折合 **140,629.847 千元**（约 **140,630 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把表中千元误判为元，结果缩小1000倍。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-fin-t02",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-fin-t02",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "answer": "根据参考资料，2025年“非经常性损益项目及金额”的合计金额为 **7,693,417 元**，换算为千元是 **7,693.417 千元**（约 **7,693.42 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把千元误当元，结果缩小1000倍。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-fin-t03",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-fin-t03",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "answer": "根据2025年报“主要会计数据和财务指标”，2024年数据换算为千元如下：\n\n- 营业收入：362,012.554 千元（约 362,012.55 千元）\n- 归属于上市公司股东的净利润：50,744.682 千元（约 50,744.68 千元）\n- 归属于上市公司股东的扣除非经常性损益的净利润：44,992.919 千元（约 44,992.92 千元）",
+      "auto_grade": 1,
+      "auto_grade_reason": "有实质回答，但未命中 reference_answer / required_all 要点",
+      "final_grade": 1,
+      "final_reason": "三项2024指标均被再次除以1000。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-pro-t01",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-pro-t01",
+      "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+      "reference_answer": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "answer": "热箱测试条件：130 ℃ 恒温 30 min；结果：不起火、不爆炸。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "热箱条件与结果均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-pro-t03",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-pro-t03",
+      "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "answer": "根据 SC-500 消防系统表：\n\n- **探测方式**：烟雾 + 温度 + VOC 气体三合一\n- **灭火介质**：全氟己酮（洁净气体）\n- **响应时间**：≤ 3 s\n- **备电续航**：≥ 72 h",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项消防参数均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-aft-t01",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-aft-t01",
+      "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "required_all": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "answer": "根据故障分级表：\n\n- **一级（紧急）**：冒烟、起火、热失控、严重漏液——**立即启动应急预案，30 分钟内联系客户，24 小时内到场**。\n- **二级（严重）**：系统停机、无法充放电——**2 小时内响应，12 小时内恢复**。\n- **三级（一般）**：单模组故障、效率下降、告警频发——**远程诊断，必要时 48 小时内（国内现场）处理**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级响应要求均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-aft-t02",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-aft-t02",
+      "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "answer": "根据定期维护表：\n\n- **液冷系统检查**：每季度\n- **电气连接紧固**：每半年\n- **BMS/PCS 校验**：每半年\n- **消防系统检查**：每半年",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项维护周期均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-com-t02",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-com-t02",
+      "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "answer": "根据员工手册年休假表，三档累计工作年限对应的年休假天数分别为：\n\n- 满1年不满10年：5天\n- 满10年不满20年：10天\n- 满20年：15天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "5/10/15天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-com-t03",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-com-t03",
+      "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "answer": "根据参考资料中的“迟到/早退与旷工处理”表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的10%。\n- **旷工半天**：扣除当日工资的200%。\n- **旷工1天**：扣除当日工资的300%，并记警告处分。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档旷工/迟到处理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-reg-t01",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-reg-t01",
+      "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+      "reference_answer": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "required_all": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "answer": "根据参考资料中的差旅住宿标准表，普通员工住宿标准为：\n\n- 一线城市（北京、上海、广州、深圳）：**350元/天**\n- 二线城市（省会城市及计划单列市）：**250元/天**\n- 三线及以下城市：**180元/天**\n\n住宿费在标准限额内凭发票实报实销，超支部分由个人自理。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "350/250/180元/天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "B|2048|v2-reg-t03",
+      "part": "B",
+      "condition": "2048",
+      "question_id": "v2-reg-t03",
+      "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "answer": "根据《差旅报销管理办法》第五条“出差审批权限”：\n\n- **普通员工**：部门经理审批\n- **部门经理**：分管领导审批\n- **分管领导**：总经理审批",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级审批链均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "C|html_pre_clean|v2-fin-t01",
+      "part": "C",
+      "condition": "html_pre_clean",
+      "question_id": "v2-fin-t01",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "answer": "2025年报“分季度主要财务指标”中，第四季度营业收入为 **140,629,847 千元**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "140,629,847千元正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "C|html_pre_clean|v2-fin-t02",
+      "part": "C",
+      "condition": "html_pre_clean",
+      "question_id": "v2-fin-t02",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "answer": "根据参考资料，2025年“非经常性损益项目及金额”中的合计金额为 **7,693,417千元**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "7,693,417千元正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "C|html_pre_clean|v2-fin-t03",
+      "part": "C",
+      "condition": "html_pre_clean",
+      "question_id": "v2-fin-t03",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "answer": "根据2025年报“主要会计数据和财务指标”，2024年数据如下（单位：千元）：\n\n- 营业收入：362,012,554\n- 归属于上市公司股东的净利润：50,744,682\n- 归属于上市公司股东的扣除非经常性损益的净利润：44,992,919",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "明示单位千元且三项2024指标均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "C|gfm_current|v2-fin-t01",
+      "part": "C",
+      "condition": "gfm_current",
+      "question_id": "v2-fin-t01",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "answer": "根据参考资料，2025年第四季度营业收入为 **140,629,847元**，折算为 **140,629.847千元**（约 **140,630千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把千元误判为元，结果缩小1000倍。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "C|gfm_current|v2-fin-t02",
+      "part": "C",
+      "condition": "gfm_current",
+      "question_id": "v2-fin-t02",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "answer": "根据参考资料，“非经常性损益项目及金额”表中 **2025年合计金额为 7,693,417**（资料所列金额）。若原表金额单位为元，则折算为千元是 **7,693.417 千元**（约 **7,693.42 千元**）。资料未明确标注原表金额单位。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 2,
+      "final_reason": "给原始数值，但称单位不明确并仅给条件性错误换算。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "C|gfm_current|v2-fin-t03",
+      "part": "C",
+      "condition": "gfm_current",
+      "question_id": "v2-fin-t03",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "answer": "根据参考资料，2024 年数据（原表金额单位为元）换算为千元：\n\n- 营业收入：362,012,554 元 = **362,012.554 千元**\n- 归属于上市公司股东的净利润：50,744,682 元 = **50,744.682 千元**\n- 归属于上市公司股东的扣除非经常性损益的净利润：44,992,919 元 = **44,992.919 千元**\n\n若四舍五入取整数千元，则分别为 **362,013 千元、50,745 千元、44,993 千元**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "三项指标均被再次除以1000。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    }
+  ]
+}
