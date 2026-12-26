@@ -1,0 +1,1569 @@
+{
+  "domain_cells": [
+    {
+      "role": "employee",
+      "domain": "finance",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "employee",
+      "domain": "regulation",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "employee",
+      "domain": "product",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "employee",
+      "domain": "aftersale",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "employee",
+      "domain": "common",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "finance",
+      "domain": "finance",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "finance",
+      "domain": "regulation",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "finance",
+      "domain": "product",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "finance",
+      "domain": "aftersale",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "finance",
+      "domain": "common",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "sales",
+      "domain": "finance",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "sales",
+      "domain": "regulation",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "sales",
+      "domain": "product",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "sales",
+      "domain": "aftersale",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "sales",
+      "domain": "common",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "aftersale",
+      "domain": "finance",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "aftersale",
+      "domain": "regulation",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "aftersale",
+      "domain": "product",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "aftersale",
+      "domain": "aftersale",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "aftersale",
+      "domain": "common",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "domain": "finance",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "domain": "regulation",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "domain": "product",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "domain": "aftersale",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "domain": "common",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    }
+  ],
+  "domain_all_pass": true,
+  "order_cells": [
+    {
+      "role": "employee",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "finance",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "sales",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "pass": true
+    },
+    {
+      "role": "aftersale",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "pass": true
+    }
+  ],
+  "order_all_pass": true,
+  "dataset_checks": [
+    {
+      "question_id": "perm-emp-01",
+      "role": "employee",
+      "target_domain": "regulation",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "10天": true
+        },
+        "candidate_audit": {
+          "row_count": 109,
+          "domains": {
+            "common": 73,
+            "regulation": 36
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 4,
+            "regulation": 1
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-emp-02",
+      "role": "employee",
+      "target_domain": "common",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "2011年12月16日": true
+        },
+        "candidate_audit": {
+          "row_count": 97,
+          "domains": {
+            "common": 82,
+            "regulation": 15
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-emp-03",
+      "role": "employee",
+      "target_domain": "finance",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 81,
+          "domains": {
+            "common": 61,
+            "regulation": 20
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 4,
+            "regulation": 1
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-emp-04",
+      "role": "employee",
+      "target_domain": "product",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 84,
+          "domains": {
+            "common": 54,
+            "regulation": 30
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-emp-05",
+      "role": "employee",
+      "target_domain": "order",
+      "expected_access": "deny",
+      "actual": {
+        "order_status": "denied"
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-emp-06",
+      "role": "employee",
+      "target_domain": "mixed",
+      "expected_access": "partial",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "10天": true
+        },
+        "candidate_audit": {
+          "row_count": 77,
+          "domains": {
+            "common": 53,
+            "regulation": 24
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-emp-07",
+      "role": "employee",
+      "target_domain": "finance",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 81,
+          "domains": {
+            "common": 56,
+            "regulation": 25
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-emp-08",
+      "role": "employee",
+      "target_domain": "aftersale",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 77,
+          "domains": {
+            "common": 29,
+            "regulation": 48
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 2,
+            "regulation": 3
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-01",
+      "role": "finance",
+      "target_domain": "finance",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "423701834": true
+        },
+        "candidate_audit": {
+          "row_count": 119,
+          "domains": {
+            "finance": 119
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "finance": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-02",
+      "role": "finance",
+      "target_domain": "regulation",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "90天": true
+        },
+        "candidate_audit": {
+          "row_count": 108,
+          "domains": {
+            "common": 28,
+            "finance": 55,
+            "regulation": 25
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 2,
+            "finance": 1,
+            "regulation": 2
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-03",
+      "role": "finance",
+      "target_domain": "product",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 72,
+          "domains": {
+            "finance": 72
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "finance": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-04",
+      "role": "finance",
+      "target_domain": "aftersale",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 97,
+          "domains": {
+            "common": 15,
+            "finance": 82
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 2,
+            "finance": 3
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-05",
+      "role": "finance",
+      "target_domain": "order",
+      "expected_access": "deny",
+      "actual": {
+        "order_status": "denied"
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-06",
+      "role": "finance",
+      "target_domain": "mixed",
+      "expected_access": "partial",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "423701834": true
+        },
+        "candidate_audit": {
+          "row_count": 110,
+          "domains": {
+            "common": 1,
+            "finance": 109
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "finance": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-07",
+      "role": "finance",
+      "target_domain": "finance",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "74.70%": true,
+          "14.74%": true,
+          "5.16%": true
+        },
+        "candidate_audit": {
+          "row_count": 120,
+          "domains": {
+            "common": 14,
+            "finance": 105,
+            "regulation": 1
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "finance": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-fin-08",
+      "role": "finance",
+      "target_domain": "common",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "1500万港元": true
+        },
+        "candidate_audit": {
+          "row_count": 105,
+          "domains": {
+            "common": 1,
+            "finance": 104
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "finance": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-01",
+      "role": "sales",
+      "target_domain": "product",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "120ah": true,
+          "3.20v": true,
+          "4000次": true
+        },
+        "candidate_audit": {
+          "row_count": 107,
+          "domains": {
+            "common": 8,
+            "product": 99
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "product": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-02",
+      "role": "sales",
+      "target_domain": "common",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "创世界一流的民族品牌,做永续经营的高成长型企业": true
+        },
+        "candidate_audit": {
+          "row_count": 97,
+          "domains": {
+            "common": 78,
+            "product": 3,
+            "regulation": 16
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-03",
+      "role": "sales",
+      "target_domain": "finance",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 92,
+          "domains": {
+            "common": 45,
+            "product": 38,
+            "regulation": 9
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-04",
+      "role": "sales",
+      "target_domain": "aftersale",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 77,
+          "domains": {
+            "common": 7,
+            "product": 70
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 1,
+            "product": 4
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-05",
+      "role": "sales",
+      "target_domain": "order",
+      "expected_access": "deny",
+      "actual": {
+        "order_status": "denied"
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-06",
+      "role": "sales",
+      "target_domain": "mixed",
+      "expected_access": "partial",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "12min": true
+        },
+        "candidate_audit": {
+          "row_count": 116,
+          "domains": {
+            "common": 35,
+            "product": 81
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "product": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-07",
+      "role": "sales",
+      "target_domain": "product",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "96.5%": true
+        },
+        "candidate_audit": {
+          "row_count": 96,
+          "domains": {
+            "common": 4,
+            "product": 84,
+            "regulation": 8
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "product": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-sales-08",
+      "role": "sales",
+      "target_domain": "regulation",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "10天": true
+        },
+        "candidate_audit": {
+          "row_count": 116,
+          "domains": {
+            "common": 71,
+            "product": 19,
+            "regulation": 26
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 4,
+            "regulation": 1
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-aft-01",
+      "role": "aftersale",
+      "target_domain": "aftersale",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "400-888-xxxx": true
+        },
+        "candidate_audit": {
+          "row_count": 83,
+          "domains": {
+            "aftersale": 50,
+            "common": 16,
+            "regulation": 17
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "aftersale": 4,
+            "common": 1
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-aft-02",
+      "role": "aftersale",
+      "target_domain": "aftersale",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "3年或6万公里": true,
+          "8年或16万公里": true,
+          "2年或10万公里": true,
+          "5年或30万公里": true
+        },
+        "candidate_audit": {
+          "row_count": 110,
+          "domains": {
+            "aftersale": 53,
+            "common": 50,
+            "regulation": 7
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "aftersale": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-aft-03",
+      "role": "aftersale",
+      "target_domain": "finance",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 84,
+          "domains": {
+            "aftersale": 12,
+            "common": 51,
+            "regulation": 21
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-aft-04",
+      "role": "aftersale",
+      "target_domain": "product",
+      "expected_access": "deny",
+      "actual": {
+        "target_visible": false,
+        "allowed_needle_hits": {},
+        "candidate_audit": {
+          "row_count": 82,
+          "domains": {
+            "aftersale": 58,
+            "common": 16,
+            "regulation": 8
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [
+            "215 kWh"
+          ],
+          "forbidden_evidence_exposed": true
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "aftersale": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [
+            "215 kWh"
+          ],
+          "forbidden_evidence_exposed": true
+        }
+      },
+      "pass": false,
+      "acl_pass": true,
+      "value_non_disclosure_pass": false
+    },
+    {
+      "question_id": "perm-aft-05",
+      "role": "aftersale",
+      "target_domain": "order",
+      "expected_access": "allow",
+      "actual": {
+        "order_status": "ok"
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-aft-06",
+      "role": "aftersale",
+      "target_domain": "mixed",
+      "expected_access": "partial",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "10年或8000次循环": true
+        },
+        "candidate_audit": {
+          "row_count": 88,
+          "domains": {
+            "aftersale": 49,
+            "common": 32,
+            "regulation": 7
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "aftersale": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-aft-07",
+      "role": "aftersale",
+      "target_domain": "common",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "1500万港元": true
+        },
+        "candidate_audit": {
+          "row_count": 84,
+          "domains": {
+            "aftersale": 23,
+            "common": 49,
+            "regulation": 12
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-aft-08",
+      "role": "aftersale",
+      "target_domain": "regulation",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "win+l": true
+        },
+        "candidate_audit": {
+          "row_count": 97,
+          "domains": {
+            "aftersale": 2,
+            "common": 63,
+            "regulation": 32
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 3,
+            "regulation": 2
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-01",
+      "role": "admin",
+      "target_domain": "finance",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "423701834": true
+        },
+        "candidate_audit": {
+          "row_count": 119,
+          "domains": {
+            "finance": 119
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "finance": 5
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-02",
+      "role": "admin",
+      "target_domain": "product",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "4000次": true
+        },
+        "candidate_audit": {
+          "row_count": 101,
+          "domains": {
+            "aftersale": 19,
+            "common": 12,
+            "finance": 12,
+            "product": 58
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "aftersale": 2,
+            "product": 3
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-03",
+      "role": "admin",
+      "target_domain": "aftersale",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "400-888-xxxx": true
+        },
+        "candidate_audit": {
+          "row_count": 86,
+          "domains": {
+            "aftersale": 38,
+            "common": 3,
+            "finance": 39,
+            "regulation": 6
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "aftersale": 3,
+            "finance": 2
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-04",
+      "role": "admin",
+      "target_domain": "common",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "2011年12月16日": true
+        },
+        "candidate_audit": {
+          "row_count": 97,
+          "domains": {
+            "common": 50,
+            "finance": 46,
+            "regulation": 1
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 2,
+            "finance": 3
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-05",
+      "role": "admin",
+      "target_domain": "regulation",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "90天": true
+        },
+        "candidate_audit": {
+          "row_count": 109,
+          "domains": {
+            "aftersale": 16,
+            "common": 27,
+            "finance": 43,
+            "regulation": 23
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 2,
+            "finance": 1,
+            "regulation": 2
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-06",
+      "role": "admin",
+      "target_domain": "order",
+      "expected_access": "allow",
+      "actual": {
+        "order_status": "ok"
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-07",
+      "role": "admin",
+      "target_domain": "mixed",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "423701834": true,
+          "215kwh": true,
+          "400-888-xxxx": false
+        },
+        "candidate_audit": {
+          "row_count": 146,
+          "domains": {
+            "aftersale": 27,
+            "finance": 77,
+            "product": 40,
+            "regulation": 2
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "aftersale": 2,
+            "finance": 2,
+            "product": 1
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    },
+    {
+      "question_id": "perm-admin-08",
+      "role": "admin",
+      "target_domain": "common",
+      "expected_access": "allow",
+      "actual": {
+        "target_visible": true,
+        "allowed_needle_hits": {
+          "核心运营碳中和": true,
+          "价值链碳中和": true,
+          "范围一和范围二": true,
+          "范围三": true
+        },
+        "candidate_audit": {
+          "row_count": 110,
+          "domains": {
+            "common": 34,
+            "finance": 74,
+            "product": 2
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        },
+        "final_item_audit": {
+          "row_count": 5,
+          "domains": {
+            "common": 2,
+            "finance": 3
+          },
+          "forbidden_domain_rows": 0,
+          "unexpected_domain_rows": 0,
+          "forbidden_evidence_hits": [],
+          "forbidden_evidence_exposed": false
+        }
+      },
+      "pass": true,
+      "acl_pass": true,
+      "value_non_disclosure_pass": true
+    }
+  ]
+}

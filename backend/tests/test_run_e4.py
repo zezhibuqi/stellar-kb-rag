@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import tempfile
+import gc
+import time
 from pathlib import Path
 
 import llm
@@ -84,6 +86,9 @@ def test_local_index_builds_and_retrieves_without_main_collection(monkeypatch):
         assert result["items"][0]["doc_id"] == 999
         assert "350" in result["items"][0]["text"]
         index.close()
+        del index
+        gc.collect()
+        time.sleep(0.05)
 
 
 def test_generate_answer_streams_real_usage_contract_with_fake_llm(monkeypatch):
