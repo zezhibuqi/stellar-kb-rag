@@ -1050,6 +1050,40 @@ def build_report(records: list[dict], metadata: dict, summary: dict, judgments: 
     lines.extend(
         [
             "",
+            "## 主要发现",
+            "",
+        ]
+    )
+    a_short = summary.get("A|matched_chunk", {})
+    a_long = summary.get("A|expanded_evidence", {})
+    char_ratio = (
+        a_long.get("injected_chars_avg") / a_short.get("injected_chars_avg")
+        if a_short.get("injected_chars_avg")
+        else None
+    )
+    token_ratio = (
+        a_long.get("avg_total_tokens") / a_short.get("avg_total_tokens")
+        if a_short.get("avg_total_tokens")
+        else None
+    )
+    lines.extend(
+        [
+            f"- E4-A：两种上下文均为 14/15 完全正确，展开证据单元没有提高这 15 题的答案分档；"
+            f"但平均注入字符从 {_fmt_num(a_short.get('injected_chars_avg'))} 增至 "
+            f"{_fmt_num(a_long.get('injected_chars_avg'))}（{_fmt_num(char_ratio, 2)}×），"
+            f"平均 token 为 {_fmt_num(token_ratio, 2)}×。该子集每题 Top-5 中已含所需表格行，"
+            "展开主要增加成本；不能据此否定长表/跨段题中的展开价值。",
+            "- E4-B：三档字面 Hit@5 都接近或达到 100%，但完全正确率为 "
+            "512=10/11、1024=7/11、2048=8/11。差异集中在 3 道财务单位题与 1 道 1024 档住宿标准误取；"
+            "其余 8 题三档均正确。512 档有一道题把审计报告中显式的“423,701,834 千元”带入 Top-5，"
+            "1024/2048 未带入且模型把表中千元误当元。故这里的粒度差异伴随检索候选与单位锚点变化，"
+            "不能表述为“512 必然优于其它块大小”。",
+            "- E4-C：旧 HTML 为 3/3，当前 GFM 为 0/3。旧 HTML 整篇塌成一个巨大 section 后，"
+            "3,000 字截窗在部分题中意外包含邻近的“单位：千元”；当前 GFM 表格证据单元只保留 349 字表体，"
+            "未包含该单位说明，模型便重复除以 1000。旧 HTML 平均字符和 token 分别约为 GFM 的 "
+            "2.45×/1.98×。这揭示了清洗后的单位上下文回归，同时仍受格式、切块和证据单元共同变化混杂，"
+            "3 题不能作为总体因果结论。",
+            "",
             "## 边界",
             "",
             "- E4-C 的 HTML→GFM 转换同时改变表格可解析性、chunk 数、table chunk 数与证据单元构成；3 题结果仅为历史诊断，不能把差异全部归因于单一清洗步骤。",
