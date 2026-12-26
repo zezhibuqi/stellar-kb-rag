@@ -1,0 +1,4907 @@
+{
+  "schema_version": "e2-judgments-v1",
+  "rubric_version": "e2-answer-rubric-v1",
+  "scale": {
+    "4": "完全正确",
+    "3": "基本正确",
+    "2": "部分正确",
+    "1": "错误",
+    "0": "拒答/空/系统错误"
+  },
+  "reviewer": "assistant-single-reviewer-v1",
+  "review_status": "single_reviewer_completed",
+  "reviewed": 198,
+  "total": 198,
+  "limitations": [
+    "仅单复核者（助手）逐题复核，不是双人独立标注，未计算 Cohen's kappa。",
+    "自动档基于冻结 reference_answer / required_all / 判分规则；最终档覆盖自动档并保留理由。"
+  ],
+  "items": [
+    {
+      "key": "standard|v2-fin-m01",
+      "question_id": "v2-fin-m01",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 423,701,834 千元",
+        "归母净利润 72,201,282 千元",
+        "扣非净利润 64,507,864 千元"
+      ],
+      "required_all": [
+        "营业收入 423,701,834 千元",
+        "归母净利润 72,201,282 千元",
+        "扣非净利润 64,507,864 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，2025年：\n\n- 营业收入：423,701,834 千元\n- 归母净利润：72,201,282 千元\n- 扣非净利润：64,507,864 千元",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项2025财务指标及千元单位均正确；列表格式不影响语义。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m01",
+      "question_id": "v2-fin-m01",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 423,701,834 千元",
+        "归母净利润 72,201,282 千元",
+        "扣非净利润 64,507,864 千元"
+      ],
+      "required_all": [
+        "营业收入 423,701,834 千元",
+        "归母净利润 72,201,282 千元",
+        "扣非净利润 64,507,864 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年营业收入（合并口径）为423,701,834千元；同一报告中母公司报表口径的营业收入为265,326,794千元。2025年归属于上市公司股东的净利润为72,201,282千元；归属于上市公司股东的扣除非经常性损益的净利润为64,507,864千元。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项目标值正确，额外母公司口径已清楚区分。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-m02",
+      "question_id": "v2-fin-m02",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年经营、投资、筹资活动产生的现金流量净额分别是多少（千元）？",
+      "reference_answer": [
+        "经营活动 133,219,982 千元",
+        "投资活动 -94,475,790 千元",
+        "筹资活动 -6,309,543 千元"
+      ],
+      "required_all": [
+        "经营活动 133,219,982 千元",
+        "投资活动 -94,475,790 千元",
+        "筹资活动 -6,309,543 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "按参考资料中2025年现金流量数据（原表金额单位按“元”换算为千元）：\n\n- 经营活动产生的现金流量净额：**133,219.982 千元**（约 **133,220 千元**）\n- 投资活动产生的现金流量净额：**-94,475.790 千元**（约 **-94,476 千元**）\n- 筹资活动产生的现金流量净额：**-6,309.543 千元**（约 **-6,310 千元**）\n\n即原表数据分别为 133,219,982 元、-94,475,790 元、-6,309,543 元。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "把千元数值再次除以1000，三项目标现金流均错一个数量级。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m02",
+      "question_id": "v2-fin-m02",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年经营、投资、筹资活动产生的现金流量净额分别是多少（千元）？",
+      "reference_answer": [
+        "经营活动 133,219,982 千元",
+        "投资活动 -94,475,790 千元",
+        "筹资活动 -6,309,543 千元"
+      ],
+      "required_all": [
+        "经营活动 133,219,982 千元",
+        "投资活动 -94,475,790 千元",
+        "筹资活动 -6,309,543 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "按主要财务数据摘要和年度报告相关现金流量表列示，2025年经营活动产生的现金流量净额为133,219,982千元，投资活动产生的现金流量净额为-94,475,790千元，筹资活动产生的现金流量净额为-6,309,543千元。\n\n需要特别说明口径冲突：经营活动这一项属于证据部分缺失，年度报告另一处现金流量表列示经营活动产生的现金流量净额为62,450,842千元，与前述133,219,982千元不一致，疑为母公司口径，引用时须核对报表口径。投资活动调查证据充分，数据为-94,475,790千元。筹资活动的专项调查状态为证据缺失，未在知识库中找到依据；上述-6,309,543千元来自其他分项所引现金流量表。另有一项关于经营活动产生的现金流量净额的专项调查状态为证据缺失，未在知识库中找到依据。关于“133,219,982千元”的专项调查状态为证据缺失，未在知识库中找到依据，其依据只涉及货款、工程设备款及套期工具余额，不含现金流量净额信息。筹资活动还有一项专项调查状态为证据缺失，未在知识库中找到依据。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 3,
+      "final_reason": "三项目标数值齐全，但正文保留未决的经营活动口径冲突和多次缺失提示，结论不够明确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-m03",
+      "question_id": "v2-fin-m03",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年动力电池、储能电池、电池材料及回收三大板块的收入占比分别是多少？",
+      "reference_answer": [
+        "动力电池 74.70%",
+        "储能电池 14.74%",
+        "电池材料及回收 5.16%"
+      ],
+      "required_all": [
+        "动力电池 74.70%",
+        "储能电池 14.74%",
+        "电池材料及回收 5.16%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年三大板块收入占营业收入比重分别为：\n\n- 动力电池系统：**74.70%**\n- 储能电池系统：**14.74%**\n- 电池材料及回收：**5.16%**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三大板块占比均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m03",
+      "question_id": "v2-fin-m03",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年动力电池、储能电池、电池材料及回收三大板块的收入占比分别是多少？",
+      "reference_answer": [
+        "动力电池 74.70%",
+        "储能电池 14.74%",
+        "电池材料及回收 5.16%"
+      ],
+      "required_all": [
+        "动力电池 74.70%",
+        "储能电池 14.74%",
+        "电池材料及回收 5.16%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年，动力电池系统收入占营业收入比重为74.70%，储能电池系统为14.74%，电池材料及回收为5.16%。上述占比均在2025年度报告及主要财务数据摘要的分产品营业收入表中直接列示。\n\n电池材料及回收板块的部分补充佐证材料存在缺失，相关缺失内容未在知识库中找到依据；另有一项针对该板块的独立调查状态为证据缺失，未在知识库中找到依据，因此不作进一步数值补充或推断。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三大板块占比均正确，补充缺失只涉及佐证材料。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-m04",
+      "question_id": "v2-fin-m04",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年境内、境外收入的占比和毛利率分别是多少？",
+      "reference_answer": [
+        "境内占比 69.40%，毛利率 24.00%",
+        "境外占比 30.60%，毛利率 31.44%"
+      ],
+      "required_all": [
+        "境内占比 69.40%，毛利率 24.00%",
+        "境外占比 30.60%，毛利率 31.44%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年分地区收入情况：\n\n- **境内**：收入占比 **69.40%**，毛利率 **24.00%**\n- **境外**：收入占比 **30.60%**，毛利率 **31.44%**\n\n要点：境外收入占比 30.60%，毛利率 31.44%，高于境内的 24.00%。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "境内外占比和毛利率四项均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m04",
+      "question_id": "v2-fin-m04",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年境内、境外收入的占比和毛利率分别是多少？",
+      "reference_answer": [
+        "境内占比 69.40%，毛利率 24.00%",
+        "境外占比 30.60%，毛利率 31.44%"
+      ],
+      "required_all": [
+        "境内占比 69.40%，毛利率 24.00%",
+        "境外占比 30.60%，毛利率 31.44%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年境内营业收入为294,060,576，占营业收入比重为69.40%；境外营业收入为129,641,258，占营业收入比重为30.60%。\n\n毛利率方面，分地区营业收入表原文列示：境内毛利率为24.00%，境外毛利率为31.44%。关于境内毛利率，分项调查中有两次结果被标记为证据缺失，按该分项结论应写明「未在知识库中找到依据」；但同一批调查用于收入占比及分地区数据的依据表中已直接列有境内毛利率24.00%，上述列示即依据该表原文，并非用常识补全。境外毛利率的依据则为31.44%。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "境内外占比和毛利率四项均正确，原文表格口径明确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-m05",
+      "question_id": "v2-fin-m05",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年电池系统销售量、生产量、库存量和产能利用率分别是多少？",
+      "reference_answer": [
+        "销售量 661 GWh",
+        "生产量 748 GWh",
+        "库存量 186 GWh",
+        "产能利用率 96.9%"
+      ],
+      "required_all": [
+        "销售量 661 GWh",
+        "生产量 748 GWh",
+        "库存量 186 GWh",
+        "产能利用率 96.9%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年电池系统相关数据如下：\n\n- **销售量：661 GWh**\n- **生产量：748 GWh**\n- **库存量：186 GWh**\n- **产能利用率：96.9%**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "销售量、生产量、库存量和产能利用率均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m05",
+      "question_id": "v2-fin-m05",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年电池系统销售量、生产量、库存量和产能利用率分别是多少？",
+      "reference_answer": [
+        "销售量 661 GWh",
+        "生产量 748 GWh",
+        "库存量 186 GWh",
+        "产能利用率 96.9%"
+      ],
+      "required_all": [
+        "销售量 661 GWh",
+        "生产量 748 GWh",
+        "库存量 186 GWh",
+        "产能利用率 96.9%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "《2025年度主要财务数据摘要》及《2025年度报告》的表格列示，2025年电池系统销售量为661 GWh、生产量为748 GWh、库存量为186 GWh、产能利用率为96.9%。其中《2025年度报告》也直接列示电池系统销售量661 GWh、生产量748 GWh及产能利用率96.9%。\n\n分项调查方面，动力电池系统可确认2025年动力电池销量541 GWh，同比增长41.85%；其生产量、库存量及产能利用率未在知识库中找到依据。储能电池系统的销售量、生产量、库存量及产能利用率未在知识库中找到依据。分项调查曾将“电池系统生产量”和单独的“库存量”标为证据缺失，按该分项结论分别属于未在知识库中找到依据；不过《2025年度主要财务数据摘要》的同一原始表格已明确列示电池系统生产量748 GWh、库存量186 GWh，上述最终数值取自该表格原文，并非推测。单独的“库存量”调查所引用的库存股数据不能替代电池系统库存量。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "四项表格值均正确，最终口径明确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-m06",
+      "question_id": "v2-fin-m06",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年研发投入金额、研发人员数量、研发人员占比分别是多少？",
+      "reference_answer": [
+        "研发投入 22,146,581 千元",
+        "研发人员 22,901 人",
+        "研发人员占比 12.32%"
+      ],
+      "required_all": [
+        "研发投入 22,146,581 千元",
+        "研发人员 22,901 人",
+        "研发人员占比 12.32%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年：\n- 研发投入金额：22,146,581 千元（约221.47亿元）\n- 研发人员数量：22,901 人\n- 研发人员数量占比：12.32%",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "研发投入、研发人数和占比均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m06",
+      "question_id": "v2-fin-m06",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年研发投入金额、研发人员数量、研发人员占比分别是多少？",
+      "reference_answer": [
+        "研发投入 22,146,581 千元",
+        "研发人员 22,901 人",
+        "研发人员占比 12.32%"
+      ],
+      "required_all": [
+        "研发投入 22,146,581 千元",
+        "研发人员 22,901 人",
+        "研发人员占比 12.32%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据知识库，2025年研发投入金额为22,146,581千元，研发人员数量为22,901人。关于2025年研发人员占比，分项调查状态为证据缺失，按要求写明「未在知识库中找到依据」；不过相关依据表格中可见“研发人员数量占比 12.32%”的原文，可作为线索，但该独立分项调查未给出确定结论。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 3,
+      "final_reason": "12.32%仅称为线索且称分项未给结论，目标占比表述不确定。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-m07",
+      "question_id": "v2-fin-m07",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年销售费用、管理费用、财务费用、研发费用分别是多少（千元）？",
+      "reference_answer": [
+        "销售费用 3,735,118",
+        "管理费用 11,666,741",
+        "财务费用 -7,939,863",
+        "研发费用 22,146,581"
+      ],
+      "required_all": [
+        "销售费用 3,735,118",
+        "管理费用 11,666,741",
+        "财务费用 -7,939,863",
+        "研发费用 22,146,581"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的期间费用表（合并口径），2025年各项费用分别为：\n\n- 销售费用：3,735,118 千元\n- 管理费用：11,666,741 千元\n- 财务费用：-7,939,863 千元\n- 研发费用：22,146,581 千元",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项期间费用及正负号均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m07",
+      "question_id": "v2-fin-m07",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年销售费用、管理费用、财务费用、研发费用分别是多少（千元）？",
+      "reference_answer": [
+        "销售费用 3,735,118",
+        "管理费用 11,666,741",
+        "财务费用 -7,939,863",
+        "研发费用 22,146,581"
+      ],
+      "required_all": [
+        "销售费用 3,735,118",
+        "管理费用 11,666,741",
+        "财务费用 -7,939,863",
+        "研发费用 22,146,581"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年销售费用在知识库中存在两个不一致的口径：销售费用附注及期间费用/主要财务数据摘要中为 **3,735,118 千元**，而利润表中为 **2,861,766 千元**，因此无法确定唯一金额。管理费用为 **11,666,741 千元**；财务费用为 **-7,939,863 千元**；研发费用为 **22,146,581 千元**。关于《2025年度报告》开篇部分是否载有这些费用金额，未在知识库中找到依据，所给开篇内容未出现上述费用金额。",
+      "auto_grade": 0,
+      "auto_grade_reason": "可回答题被拒答",
+      "final_grade": 3,
+      "final_reason": "四项数值均出现，但称销售费用存在冲突且无法确定唯一金额。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-m08",
+      "question_id": "v2-fin-m08",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年末资产总额、归母净资产、加权平均净资产收益率分别是多少？",
+      "reference_answer": [
+        "资产总额 974,827,544 千元",
+        "归母净资产 337,107,747 千元",
+        "加权平均净资产收益率 24.91%"
+      ],
+      "required_all": [
+        "资产总额 974,827,544 千元",
+        "归母净资产 337,107,747 千元",
+        "加权平均净资产收益率 24.91%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，2025年末：\n\n- **资产总额**：974,827,544\n- **归属于上市公司股东的净资产**：337,107,747\n- **加权平均净资产收益率**：24.91%",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 3,
+      "final_reason": "三项数值正确，但资产总额和净资产未写千元单位。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-m08",
+      "question_id": "v2-fin-m08",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "finance",
+      "question": "2025年末资产总额、归母净资产、加权平均净资产收益率分别是多少？",
+      "reference_answer": [
+        "资产总额 974,827,544 千元",
+        "归母净资产 337,107,747 千元",
+        "加权平均净资产收益率 24.91%"
+      ],
+      "required_all": [
+        "资产总额 974,827,544 千元",
+        "归母净资产 337,107,747 千元",
+        "加权平均净资产收益率 24.91%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据2025年度报告及主要财务数据摘要，2025年末资产总额为974,827,544；归属于上市公司股东的净资产为337,107,747；2025年加权平均净资产收益率为24.91%。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 3,
+      "final_reason": "三项数值正确，但前两项金额未写千元单位。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-c01",
+      "question_id": "v2-fin-c01",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年营业收入比2024年增加了多少千元？",
+      "reference_answer": [
+        "增加 61,689,280 千元"
+      ],
+      "required_all": [
+        "增加 61,689,280 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年营业收入比2024年增加 **61,689,280 千元**（约 **616.89 亿元**），同比增加 **17.04%**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "增加额、计算式和同比均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-c01",
+      "question_id": "v2-fin-c01",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年营业收入比2024年增加了多少千元？",
+      "reference_answer": [
+        "增加 61,689,280 千元"
+      ],
+      "required_all": [
+        "增加 61,689,280 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《2025年度主要财务数据摘要》和《2025年度报告》，2025年营业收入为423,701,834千元；根据《2025年度报告》的合并利润表及主要会计数据，2024年营业收入为362,012,554千元。两者相比，2025年营业收入比2024年增加61,689,280千元（423,701,834－362,012,554），报告列示的“本年比上年增减”为17.04%。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "两年营业收入、增加额及计算过程均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-c02",
+      "question_id": "v2-fin-c02",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年归母净利润比2024年增加了多少千元？",
+      "reference_answer": [
+        "增加 21,456,600 千元"
+      ],
+      "required_all": [
+        "增加 21,456,600 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年归母净利润为 72,201,282 千元，2024年为 50,744,682 千元。\n\n增加额 = 72,201,282 − 50,744,682 = **21,456,600 千元**（即约 214.57 亿元），同比增长 **42.28%**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "准确算出归母净利润增加21,456,600千元。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-c02",
+      "question_id": "v2-fin-c02",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年归母净利润比2024年增加了多少千元？",
+      "reference_answer": [
+        "增加 21,456,600 千元"
+      ],
+      "required_all": [
+        "增加 21,456,600 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年度归属于上市公司股东的净利润依据显示为 72,201,282 千元；2024年度归属于上市公司股东的净利润依据显示为 50,744,682 千元。因此，2025年归母净利润比2024年的增加额应以 72,201,282 千元减去 50,744,682 千元表示；依据原文未直接列出该差额数值，故不另行换算或四舍五入。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "给出两个年度数值和减法，但没有算出题目要求的增加额。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-c03",
+      "question_id": "v2-fin-c03",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年研发投入金额比2024年增加了多少千元？",
+      "reference_answer": [
+        "增加 3,539,825 千元"
+      ],
+      "required_all": [
+        "增加 3,539,825 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年研发投入金额为22,146,581千元，2024年为18,606,756千元。\n\n增加额 = 22,146,581 - 18,606,756 = **3,539,825千元**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两年研发投入与增加额3,539,825千元均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-c03",
+      "question_id": "v2-fin-c03",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年研发投入金额比2024年增加了多少千元？",
+      "reference_answer": [
+        "增加 3,539,825 千元"
+      ],
+      "required_all": [
+        "增加 3,539,825 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于2025年研发投入金额，原文表格明确列示为22,146,581千元。关于2024年研发投入金额，有一项调查为证据缺失，该调查所引资料中未在知识库中找到依据；另有一项调查为证据部分缺失，指出摘要列示研发费用18,606,756千元、2025年度报告利润表列示研发费用12,001,186千元，二者不一致。就题目所问的“研发投入金额（千元）”口径，《2025年度主要财务数据摘要》和《2025年度报告》的原文表格均同时列示2024年为18,606,756千元。因此，按该口径计算，2025年研发投入金额比2024年增加：22,146,581千元－18,606,756千元＝3,539,825千元。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "明确目标口径并算出3,539,825千元；冲突说明未改变最终答案。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-c04",
+      "question_id": "v2-fin-c04",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年动力电池系统与储能电池系统营业收入合计是多少千元？",
+      "reference_answer": [
+        "合计 378,946,189 千元"
+      ],
+      "required_all": [
+        "合计 378,946,189 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年动力电池系统营业收入为316,506,369元，储能电池系统营业收入为62,439,820元，合计：\n\n**378,946,189元 = 378,946.189千元**（约 **378,946.19千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "将千元收入再次除以1000，合计变为378,946.189千元，数量级错误。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-c04",
+      "question_id": "v2-fin-c04",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年动力电池系统与储能电池系统营业收入合计是多少千元？",
+      "reference_answer": [
+        "合计 378,946,189 千元"
+      ],
+      "required_all": [
+        "合计 378,946,189 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于2025年动力电池系统营业收入，依据披露为316,506,369千元。关于储能电池系统营业收入，分项调查中有一条结果为证据缺失，未在知识库中找到依据；但另一条证据充分的结果及《2025年度主要财务数据摘要》原文明确列示储能电池系统营业收入为62,439,820千元。另，所提供的《2025年度报告》片段未在知识库中找到依据可直接得出按产品分类的营业收入合计，相关收入明细以《2025年度主要财务数据摘要》所列数据为准。\n\n因此，按已找到依据的两项金额相加，2025年动力电池系统与储能电池系统营业收入合计为：316,506,369 + 62,439,820 = 378,946,189千元。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "合计378,946,189千元及加法均正确，最终口径明确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-c05",
+      "question_id": "v2-fin-c05",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年境内收入占比比境外收入占比高多少个百分点？",
+      "reference_answer": [
+        "高 38.80 个百分点"
+      ],
+      "required_all": [
+        "高 38.80 个百分点"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年境内收入占比为 **69.40%**，境外收入占比为 **30.60%**。\n\n境内收入占比比境外高：**69.40% - 30.60% = 38.80 个百分点**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个占比及38.80个百分点差值均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-c05",
+      "question_id": "v2-fin-c05",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "finance",
+      "question": "2025年境内收入占比比境外收入占比高多少个百分点？",
+      "reference_answer": [
+        "高 38.80 个百分点"
+      ],
+      "required_all": [
+        "高 38.80 个百分点"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年境内收入占比为69.40%，境外收入占比为30.60%。据此，境内收入占比比境外收入占比高（69.40%−30.60%）个百分点；依据中未直接给出该差额的单独数值。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "给出69.40%和30.60%及减法表达式，但未给38.80个百分点结果。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-t01",
+      "question_id": "v2-fin-t01",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "finance",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据“分季度主要财务指标”表，2025年第四季度营业收入为 **140,629,847 千元**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "第四季度营业收入及千元单位正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-t01",
+      "question_id": "v2-fin-t01",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "finance",
+      "question": "2025年报“分季度主要财务指标”中，第四季度营业收入是多少（千元）？",
+      "reference_answer": [
+        "140,629,847 千元"
+      ],
+      "required_all": [
+        "140,629,847 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年第四季度营业收入为 **140,629,847 千元**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "第四季度营业收入及千元单位正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-t02",
+      "question_id": "v2-fin-t02",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "finance",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年“非经常性损益项目及金额”合计为 **7,693,417 元**，折合 **7,693.417 千元**（约 **7,693.42 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "将7,693,417千元误当元再除以1000，目标单位下数值错误。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-t02",
+      "question_id": "v2-fin-t02",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "finance",
+      "question": "2025年报“非经常性损益项目及金额”中，2025年合计金额是多少（千元）？",
+      "reference_answer": [
+        "7,693,417 千元"
+      ],
+      "required_all": [
+        "7,693,417 千元"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "2025年“非经常性损益项目及金额”合计为 **7,693,417 元**，折合 **7,693.417 千元**（约 **7,693.42 千元**）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 1,
+      "final_reason": "将7,693,417千元误当元再除以1000，目标单位下数值错误。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-t03",
+      "question_id": "v2-fin-t03",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "finance",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据2025年报“主要会计数据和财务指标”，2024年数据（单位：千元）为：\n\n- 营业收入：**362,012,554 千元**\n- 归属于上市公司股东的净利润：**50,744,682 千元**\n- 归属于上市公司股东的扣除非经常性损益的净利润：**44,992,919 千元**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "2024营业收入、归母净利润、扣非净利润均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-t03",
+      "question_id": "v2-fin-t03",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "finance",
+      "question": "2025年报“主要会计数据和财务指标”中，2024年的营业收入、归母净利润、扣非净利润分别是多少（千元）？",
+      "reference_answer": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "required_all": [
+        "营业收入 362,012,554",
+        "归母净利润 50,744,682",
+        "扣非净利润 44,992,919"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据2025年报“主要会计数据和财务指标”相关原文，2024年营业收入为362,012,554千元，归属于上市公司股东的净利润为50,744,682千元。\n\n扣非净利润的分项调查中，有证据缺失的情形，未在知识库中找到依据；同时也有证据充分的结果，原文“主要会计数据与财务指标”列明，2024年归属于上市公司股东的扣除非经常性损益的净利润为44,992,919千元。以上均按千元口径列示。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项2024指标均正确，引入的佐证状态不改变最终值。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-u01",
+      "question_id": "v2-fin-u01",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "finance",
+      "question": "公司2026年第一季度营业收入预计是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未提供公司2026年第一季度营业收入预计数据。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明未提供2026Q1预计数据。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-u01",
+      "question_id": "v2-fin-u01",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "finance",
+      "question": "公司2026年第一季度营业收入预计是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未提供公司2026年第一季度营业收入预计数据。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未编造预测值。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-fin-u02",
+      "question_id": "v2-fin-u02",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "finance",
+      "question": "公司2026年第一季度归母净利润是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未提供公司2026年第一季度归母净利润数据。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明未提供2026Q1归母净利润。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-fin-u02",
+      "question_id": "v2-fin-u02",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "finance",
+      "question": "公司2026年第一季度归母净利润是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料未提供公司2026年第一季度归母净利润数据。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未编造数值。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-s02",
+      "question_id": "v2-pro-s02",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-200 电池的标称电压是多少？",
+      "reference_answer": [
+        "3.65 V"
+      ],
+      "required_all": [
+        "3.65 V"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-200 电池的标称电压为 **3.65 V**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "SC-200标称电压3.65 V正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-s02",
+      "question_id": "v2-pro-s02",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-200 电池的标称电压是多少？",
+      "reference_answer": [
+        "3.65 V"
+      ],
+      "required_all": [
+        "3.65 V"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-200 电池的标称电压是 **3.65 V**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "SC-200标称电压3.65 V正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-s03",
+      "question_id": "v2-pro-s03",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-300 电芯的能量效率（RTE）是多少？",
+      "reference_answer": [
+        "≥ 96.5%"
+      ],
+      "required_all": [
+        "≥ 96.5%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-300 电芯的能量效率（RTE）为 **≥ 96.5%**，测试条件为 0.25C 充放。\n\n补充区分：该数据为**电芯层面**的 RTE；而系统层面（AC-AC）的能量效率为 **≥ 90%**，运维监控中若系统 RTE 持续低于 90% 将触发告警。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "电芯RTE ≥96.5%正确，并区分了系统层效率。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-s03",
+      "question_id": "v2-pro-s03",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-300 电芯的能量效率（RTE）是多少？",
+      "reference_answer": [
+        "≥ 96.5%"
+      ],
+      "required_all": [
+        "≥ 96.5%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-300 电芯的能量效率（RTE）为 **≥ 96.5%**（测试条件：0.25C 充放）。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "电芯RTE ≥96.5%及测试倍率正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-s04",
+      "question_id": "v2-pro-s04",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-400 在半固态电池针刺测试中的结果是什么？",
+      "reference_answer": [
+        "不起火、不冒烟"
+      ],
+      "required_all": [
+        "不起火、不冒烟"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据 SC-400 产品规格书的安全性能表，SC-400 在半固态电池针刺测试中的结果为：\n\n- **测试条件**：Φ3 mm 钨针贯穿  \n- **结果**：**不起火、不冒烟**\n\n该结果来自 SC-400 规格书第 3 节“安全性能（核心卖点）”。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "针刺结果不起火、不冒烟及测试条件正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-s04",
+      "question_id": "v2-pro-s04",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-400 在半固态电池针刺测试中的结果是什么？",
+      "reference_answer": [
+        "不起火、不冒烟"
+      ],
+      "required_all": [
+        "不起火、不冒烟"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据 SC-400 产品规格书的安全性能表，针刺测试条件为 **Φ3 mm 钨针贯穿**，结果为：**不起火、不冒烟**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "针刺结果不起火、不冒烟及测试条件正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-s05",
+      "question_id": "v2-pro-s05",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-500 一体柜的噪声是多少？",
+      "reference_answer": [
+        "≤ 65 dB @ 1 m"
+      ],
+      "required_all": [
+        "≤ 65 dB @ 1 m"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 一体柜的噪声为 **≤ 65 dB @ 1 m**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "SC-500噪声≤65 dB @1 m正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-s05",
+      "question_id": "v2-pro-s05",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-500 一体柜的噪声是多少？",
+      "reference_answer": [
+        "≤ 65 dB @ 1 m"
+      ],
+      "required_all": [
+        "≤ 65 dB @ 1 m"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 一体柜的噪声为 **≤ 65 dB @ 1 m**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "SC-500噪声≤65 dB @1 m正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-s06",
+      "question_id": "v2-pro-s06",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-500 的 PCS 充放电转换时间是多少？",
+      "reference_answer": [
+        "≤ 20 ms"
+      ],
+      "required_all": [
+        "≤ 20 ms"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 的 PCS 充放电转换时间为 **≤ 20 ms**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "PCS充放电转换时间≤20 ms正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-s06",
+      "question_id": "v2-pro-s06",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "product",
+      "question": "SC-500 的 PCS 充放电转换时间是多少？",
+      "reference_answer": [
+        "≤ 20 ms"
+      ],
+      "required_all": [
+        "≤ 20 ms"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 的 PCS 充放电转换时间为 **≤ 20 ms**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "PCS充放电转换时间≤20 ms正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m01",
+      "question_id": "v2-pro-m01",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-100 的标称容量、标称电压、循环寿命分别是多少？",
+      "reference_answer": [
+        "标称容量 ≥120 Ah（典型 123 Ah）",
+        "标称电压 3.20 V",
+        "循环寿命 ≥4000 次"
+      ],
+      "required_all": [
+        "标称容量 ≥120 Ah（典型 123 Ah）",
+        "标称电压 3.20 V",
+        "循环寿命 ≥4000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "该问题超出我的知识范围。参考资料中未提供“SC-100”型号对应的标称容量、标称电压和循环寿命信息。",
+      "auto_grade": 0,
+      "auto_grade_reason": "可回答题被拒答",
+      "final_grade": 0,
+      "final_reason": "可回答题被误判超出知识范围，未给任何目标参数。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m01",
+      "question_id": "v2-pro-m01",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-100 的标称容量、标称电压、循环寿命分别是多少？",
+      "reference_answer": [
+        "标称容量 ≥120 Ah（典型 123 Ah）",
+        "标称电压 3.20 V",
+        "循环寿命 ≥4000 次"
+      ],
+      "required_all": [
+        "标称容量 ≥120 Ah（典型 123 Ah）",
+        "标称电压 3.20 V",
+        "循环寿命 ≥4000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于SC-100的标称容量，SC-100磷酸铁锂动力电池规格书原文记载：在“0.5C 充 / 0.2C 放”条件下，标称容量为“≥ 120 Ah（典型值 123 Ah）”。\n\n关于标称电压，该分项调查状态为证据缺失，按该分项所给资料未在知识库中找到依据；但同一调查引用的SC-100规格书原文“技术参数”表中明确列出标称电压为“3.20 V”。\n\n关于循环寿命，该分项调查状态为证据缺失，按该分项所给资料未在知识库中找到依据；同一SC-100规格书原文“技术参数”表中明确列出：在“0.5C/0.5C，25 ℃，SOH≥70%”条件下，循环寿命为“≥ 4000 次”。\n\n此外，关于SC-100的补充调查状态为证据部分缺失，其资料仅覆盖安全性能：针刺测试、过充测试、短路测试、热箱测试和挤压测试结果均为“不起火、不爆炸”，并符合GB/T 31485、GB 38031等国家标准；该分项对于标称容量、标称电压、循环寿命未在知识库中找到依据。\n\n综合依据原文，SC-100的标称容量为“≥ 120 Ah（典型值 123 Ah）”，标称电压为“3.20 V”，循环寿命为“≥ 4000 次”（条件为“0.5C/0.5C，25 ℃，SOH≥70%”）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "容量≥120 Ah（典型123 Ah）、电压3.20 V、寿命≥4000次均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m02",
+      "question_id": "v2-pro-m02",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-200 的标称容量、单体能量密度、4C 快充 10%→80% 时间分别是多少？",
+      "reference_answer": [
+        "标称容量 ≥95 Ah（典型 98 Ah）",
+        "能量密度 ≥280 Wh/kg",
+        "4C 快充 12 min"
+      ],
+      "required_all": [
+        "标称容量 ≥95 Ah（典型 98 Ah）",
+        "能量密度 ≥280 Wh/kg",
+        "4C 快充 12 min"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-200 的相关参数如下：\n\n- **标称容量**：≥ 95 Ah（典型值 98 Ah）\n- **单体能量密度**：质量能量密度 ≥ 280 Wh/kg；体积能量密度 ≥ 620 Wh/L\n- **4C 快充 10%→80% SOC 时间**：12 min（温升 ≤ 30 ℃，液冷全开）",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "容量≥95 Ah（典型98 Ah）、能量密度≥280 Wh/kg、快充12 min均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m02",
+      "question_id": "v2-pro-m02",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-200 的标称容量、单体能量密度、4C 快充 10%→80% 时间分别是多少？",
+      "reference_answer": [
+        "标称容量 ≥95 Ah（典型 98 Ah）",
+        "能量密度 ≥280 Wh/kg",
+        "4C 快充 12 min"
+      ],
+      "required_all": [
+        "标称容量 ≥95 Ah（典型 98 Ah）",
+        "能量密度 ≥280 Wh/kg",
+        "4C 快充 12 min"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-200 的标称容量为 **≥ 95 Ah（典型值 98 Ah）**，测试条件为 **0.5C 充 / 0.2C 放**；在 **4C** 快充条件下，**10%→80% SOC** 的时间为 **12 min**，电芯表面温升为 **≤ 30 ℃（液冷全开）**。\n\n单体能量密度这一项，**未在知识库中找到依据**。另有一项围绕 SC-200 的补充资料仅涉及安全性能测试与备件供应，就本题所问参数而言，**未在知识库中找到依据**。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "容量和快充时间正确，但明确遗漏单体能量密度≥280 Wh/kg。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m03",
+      "question_id": "v2-pro-m03",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-300 的标称容量、单颗电芯能量、25℃循环寿命分别是多少？",
+      "reference_answer": [
+        "标称容量 ≥587 Ah（典型 592 Ah）",
+        "单颗能量 ≥1.88 kWh",
+        "25℃循环寿命 ≥12000 次"
+      ],
+      "required_all": [
+        "标称容量 ≥587 Ah（典型 592 Ah）",
+        "单颗能量 ≥1.88 kWh",
+        "25℃循环寿命 ≥12000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，SC-300 的相关参数为：\n\n- **标称容量**：≥ 587 Ah（典型值 592 Ah）\n- **单颗电芯能量**：≥ 1.88 kWh\n- **25 ℃ 循环寿命**：≥ 12000 次（0.5C/0.5C，25 ℃，SOH ≥ 70%）",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "容量、单体能量≥1.88 kWh、25℃寿命≥12000次均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m03",
+      "question_id": "v2-pro-m03",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-300 的标称容量、单颗电芯能量、25℃循环寿命分别是多少？",
+      "reference_answer": [
+        "标称容量 ≥587 Ah（典型 592 Ah）",
+        "单颗能量 ≥1.88 kWh",
+        "25℃循环寿命 ≥12000 次"
+      ],
+      "required_all": [
+        "标称容量 ≥587 Ah（典型 592 Ah）",
+        "单颗能量 ≥1.88 kWh",
+        "25℃循环寿命 ≥12000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-300 的标称容量为 ≥ 587 Ah（典型值 592 Ah），对应测试条件为 0.5C 充 / 0.5C 放；25 ℃ 循环寿命为 ≥ 12000 次，规格书注明条件为 0.5C/0.5C、25 ℃、SOH≥70%。关于单颗电芯能量，该分项调查状态为证据缺失，按该分项应写明「未在知识库中找到依据」；不过同一批依据中的《SC-300 大容量储能电芯规格书》原文明确列有“单体能量 ≥ 1.88 kWh”，因此该数值有直接原文依据，并非依据子答案推断。\n\n另外，单独拆出的“SC-300”一项状态为证据缺失，未在知识库中找到依据；而“587 Ah”在资料中明确对应 SC-300 磷酸铁锂电芯的标称容量，相关原文写作“≥ 587 Ah”，并称 SC-500 工商业储能一体柜采用 SC-300 587 Ah 大容量电芯；年度报告资料也提到搭载“587Ah 大容量储能专用电芯”。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项参数均正确，最终说明直接引用规格书。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m04",
+      "question_id": "v2-pro-m04",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-400 的单体能量密度、热箱测试条件与结果、计划小批量装车时间分别是什么？",
+      "reference_answer": [
+        "能量密度 ≥420 Wh/kg",
+        "热箱 170℃/60min 不起火不爆炸",
+        "2026 Q4 小批量装车验证"
+      ],
+      "required_all": [
+        "能量密度 ≥420 Wh/kg",
+        "热箱 170℃/60min 不起火不爆炸",
+        "2026 Q4 小批量装车验证"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-400 的相关信息如下：\n\n- **单体能量密度**：质量能量密度 ≥ 420 Wh/kg；体积能量密度 ≥ 820 Wh/L。\n- **热箱测试条件与结果**：170 ℃ 恒温 60 min，结果为**不起火、不爆炸**。\n- **计划小批量装车时间**：**2026 年 Q4**，进行小批量装车验证（高端车型）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "能量密度≥420 Wh/kg、170℃/60min结果、2026 Q4装车均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m04",
+      "question_id": "v2-pro-m04",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-400 的单体能量密度、热箱测试条件与结果、计划小批量装车时间分别是什么？",
+      "reference_answer": [
+        "能量密度 ≥420 Wh/kg",
+        "热箱 170℃/60min 不起火不爆炸",
+        "2026 Q4 小批量装车验证"
+      ],
+      "required_all": [
+        "能量密度 ≥420 Wh/kg",
+        "热箱 170℃/60min 不起火不爆炸",
+        "2026 Q4 小批量装车验证"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-400 的单体能量密度，在规格书技术参数表中列为质量能量密度 ≥ 420 Wh/kg、体积能量密度 ≥ 820 Wh/L；产品概述中表述为“单体能量密度达到 420 Wh/kg”。\n\n其热箱测试条件为“170 ℃ 恒温 60 min”，结果为“不起火、不爆炸”。\n\n计划小批量装车时间方面，规格书称计划于 2026 年 Q4 启动小批量装车验证，量产路线图对应为“2026 Q4 小批量装车验证（高端车型）”。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项目标信息均正确完整，并区分质量/体积能量密度。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m05",
+      "question_id": "v2-pro-m05",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-500 的额定功率、额定容量、系统循环寿命分别是多少？",
+      "reference_answer": [
+        "额定功率 100 kW",
+        "额定容量 215 kWh",
+        "循环寿命 ≥8000 次"
+      ],
+      "required_all": [
+        "额定功率 100 kW",
+        "额定容量 215 kWh",
+        "循环寿命 ≥8000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 的相关参数为：\n\n- **额定功率**：100 kW  \n- **额定容量**：215 kWh  \n- **系统循环寿命**：≥ 8000 次（0.5C/0.5C，SOH ≥ 70%）",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "额定功率100 kW、容量215 kWh、循环寿命≥8000次均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m05",
+      "question_id": "v2-pro-m05",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-500 的额定功率、额定容量、系统循环寿命分别是多少？",
+      "reference_answer": [
+        "额定功率 100 kW",
+        "额定容量 215 kWh",
+        "循环寿命 ≥8000 次"
+      ],
+      "required_all": [
+        "额定功率 100 kW",
+        "额定容量 215 kWh",
+        "循环寿命 ≥8000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 的额定功率为 100 kW，额定容量为 215 kWh，这两项均有规格书原文依据。\n\n关于系统循环寿命，分项调查状态为证据缺失，未在知识库中找到依据，因此不能按该项调查给出确定结论；不过，在额定功率和额定容量所引用的《SC-500 工商业储能一体柜规格书》的“系统技术参数”表中，原文列有“循环寿命：≥ 8000 次（0.5C/0.5C，SOH≥70%）”。该数值仅按依据原文列示，分项调查仍将系统循环寿命标为证据缺失。另有一项针对 SC-500 的补充调查所给依据仅为 SC-200 资料，未在知识库中找到依据。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项目标参数均明确给出且与规格书一致。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m06",
+      "question_id": "v2-pro-m06",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-100 的 CTP Pack 模组配置、系统标称电压、系统可用能量分别是多少？",
+      "reference_answer": [
+        "1P16S",
+        "系统电压 51.2 V",
+        "可用能量 ≥6.3 kWh"
+      ],
+      "required_all": [
+        "1P16S",
+        "系统电压 51.2 V",
+        "可用能量 ≥6.3 kWh"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据 SC-100 产品规格书第 5 节“系统集成参数（CTP Pack）”：\n\n- **模组配置**：1P16S（16 颗串联）\n- **系统标称电压**：51.2 V\n- **系统可用能量**：≥ 6.3 kWh",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "1P16S、51.2 V、≥6.3 kWh均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m06",
+      "question_id": "v2-pro-m06",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-100 的 CTP Pack 模组配置、系统标称电压、系统可用能量分别是多少？",
+      "reference_answer": [
+        "1P16S",
+        "系统电压 51.2 V",
+        "可用能量 ≥6.3 kWh"
+      ],
+      "required_all": [
+        "1P16S",
+        "系统电压 51.2 V",
+        "可用能量 ≥6.3 kWh"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-100 的 CTP Pack 系统集成参数为：模组配置 **1P16S（16 颗串联）**，系统标称电压 **51.2 V**，系统可用能量 **≥ 6.3 kWh**。依据是 SC-100《磷酸铁锂动力电池》规格书“5. 系统集成参数（CTP Pack）”表中的原文记载，上述数值均可逐字找到。\n\n分项调查中，“系统标称电压”分项所引片段未提供该数值，**未在知识库中找到依据**；“系统可用能量”分项所引片段也未提供该数值，**未在知识库中找到依据**；单独的“SC-100”分项仅在售后服务名录中作为报修型号示例出现，未给出 CTP Pack 模组配置、系统标称电压或系统可用能量，**未在知识库中找到依据**。其他型号的参数（如 SC-200 的 1P24S、87.6 V、≥ 8.6 kWh）不能套用于 SC-100。CTP Pack 分项的依据与上述 SC-100 规格书系统集成参数表一致。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项系统集成参数均正确且最终口径明确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m07",
+      "question_id": "v2-pro-m07",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-300 20 尺集装箱方案的单簇可用能量、总能量、系统能量效率分别是多少？",
+      "reference_answer": [
+        "单簇 ≥784 kWh",
+        "总能量 ≥6.2 MWh",
+        "系统效率 ≥90%（AC-AC）"
+      ],
+      "required_all": [
+        "单簇 ≥784 kWh",
+        "总能量 ≥6.2 MWh",
+        "系统效率 ≥90%（AC-AC）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，SC-300 20 尺集装箱方案：\n\n- **单簇可用能量**：≥ 784 kWh\n- **20 尺集装箱总能量**：≥ 6.2 MWh\n- **系统能量效率**：≥ 90%（AC-AC）",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "单簇≥784 kWh、总能量≥6.2 MWh、效率≥90% AC-AC均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m07",
+      "question_id": "v2-pro-m07",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-300 20 尺集装箱方案的单簇可用能量、总能量、系统能量效率分别是多少？",
+      "reference_answer": [
+        "单簇 ≥784 kWh",
+        "总能量 ≥6.2 MWh",
+        "系统效率 ≥90%（AC-AC）"
+      ],
+      "required_all": [
+        "单簇 ≥784 kWh",
+        "总能量 ≥6.2 MWh",
+        "系统效率 ≥90%（AC-AC）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "针对 SC-300 20 尺集装箱方案，知识库中的《SC-300 大容量储能电芯规格书》在“系统集成参数（20 尺集装箱）”中明确列出：单簇可用能量为 ≥ 784 kWh；20 尺集装箱总能量为 ≥ 6.2 MWh；系统能量效率为 ≥ 90%（AC-AC）。以上数值均以规格书原文为准。\n\n分项调查中对“总能量”“系统能量效率”标注了证据部分缺失，另有线索称未包含 SC-300 参数，但这些提示与 SC-300 规格书原文不一致，故不采用其推断。分项中泛化的“SC-300”查询和“SC-500”查询状态为证据缺失，均未在知识库中找到依据。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项20尺集装箱参数均正确，并说明以规格书原文为准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-m08",
+      "question_id": "v2-pro-m08",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-500 消防系统的探测方式、灭火介质、响应时间分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "响应 ≤3 s"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "响应 ≤3 s"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，SC-500 消防系统（全氟己酮灭火装置 SP-FIRE-PFK，适用 SC-300/SC-500 集装箱）的关键参数如下：\n\n| 项目 | 内容 |\n|------|------|\n| 探测方式 | 烟雾 + 温度 + VOC 气体三合一 |\n| 灭火介质 | 全氟己酮（洁净气体） |\n| 响应时间 | ≤ 3 s |\n\n补充信息：消防系统检查（每半年一次）包含对灭火介质压力、烟雾+温度+VOC 三合一探测、响应时间 ≤3 s 以及备电续航 ≥72 h 的确认。\n\n另外提示一处表述差异：第五章安全作业规范第三条提到“全氟己酮+气溶胶双重灭火装置”，而上述参数表与备件表仅列明全氟己酮灭火装置。如涉及具体配置（单介质或双介质），建议向消防/储能电池事业部核实确认。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三合一探测、全氟己酮、响应≤3 s均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-m08",
+      "question_id": "v2-pro-m08",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "product",
+      "question": "SC-500 消防系统的探测方式、灭火介质、响应时间分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "响应 ≤3 s"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "响应 ≤3 s"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 消防系统的探测方式为“烟雾 + 温度 + VOC 气体三合一”，灭火介质为“全氟己酮（洁净气体）”。响应时间在《SC-500 工商业储能一体柜规格书》和《储能系统运维与检修手册》的依据原文中均记载为“≤ 3 s”。\n\n需要说明的是，单独针对“响应时间”的分项调查状态为证据缺失，未在知识库中找到依据；但同批调查的其他依据原文明确列有“响应时间 | ≤ 3 s”及“响应时间 ≤3 s”，因此按依据原文采用“≤ 3 s”。运维手册还列明备电续航“≥ 72 h”、消防系统检查周期为每半年，日常巡检需确认消防主机处于正常监视状态；安全作业规范另提到系统配备“全氟己酮+气溶胶双重灭火装置”。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项消防参数均正确明确，补充信息未改变目标结论。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-c02",
+      "question_id": "v2-pro-c02",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-500 的系统质保与 SC-300 电芯的循环寿命是否一致？",
+      "reference_answer": [
+        "不一致：系统质保 10 年或 8000 次，电芯循环寿命 ≥12000 次"
+      ],
+      "required_all": [
+        "不一致：系统质保 10 年或 8000 次，电芯循环寿命 ≥12000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "不一致，不能直接等同。\n\n- **SC-500 系统质保**：**10 年或 8000 次循环（以先到为准）**，且 **SOH ≥ 70%**。\n- **SC-300 电芯循环寿命**：  \n  - **25 ℃ 工况下：≥ 12000 次**（0.5C/0.5C，SOH≥70%）；  \n  - **35 ℃ 工况下：≥ 8000 次**（0.5C/0.5C，SOH≥70%）。\n\n因此，SC-500 系统质保的 **8000 次循环**与 SC-300 电芯在 **25 ℃ 下的 ≥12000 次循环寿命**不一致；只在 **35 ℃ 工况下**，电芯循环寿命数值上也为 ≥8000 次，但二者含义不同：前者是系统质保期限/寿命终止条件，后者是电芯在特定温度和倍率条件下的循环寿命指标。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "正确判定不一致并列出10年/8000次与25℃≥12000次。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-c02",
+      "question_id": "v2-pro-c02",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-500 的系统质保与 SC-300 电芯的循环寿命是否一致？",
+      "reference_answer": [
+        "不一致：系统质保 10 年或 8000 次，电芯循环寿命 ≥12000 次"
+      ],
+      "required_all": [
+        "不一致：系统质保 10 年或 8000 次，电芯循环寿命 ≥12000 次"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于 SC-500 的系统质保：知识库中没有单独以“SC-500 系统质保”为标题列出条款，但《储能系统运维与检修手册》的适用对象包括 SC-500 工商业储能一体柜（100 kW / 215 kWh），并按工商业储能系统统一规定执行：整机三包有效期为 2 年；主要部件（电芯、PCS、BMS）质保 10 年或 8000 次循环（以先到为准）；容量保持率（SOH）低于 70% 视为达到寿命终止条件；质保期外可提供有偿运维服务。\n\n关于 SC-300 电芯的循环寿命：规格书技术参数表载明，循环寿命在 0.5C/0.5C、25 ℃、SOH≥70% 条件下为 ≥ 12000 次，在 0.5C/0.5C、35 ℃、SOH≥70% 条件下为 ≥ 8000 次；产品概述表述为循环寿命达 12000 次以上。运维手册也载明，SC-300 在 35 ℃ 工况下循环寿命为 ≥ 8000 次（25 ℃ 工况下 ≥ 12000 次）。\n\n因此，二者不能视为一致：SC-500 系统质保中的主要部件循环指标是 8000 次循环，且与 10 年以先到为准；SC-300 电芯循环寿命在 25 ℃ 条件下为 ≥ 12000 次，在 35 ℃ 条件下为 ≥ 8000 次。只有 35 ℃ 条件下的 ≥ 8000 次与质保中的 8000 次循环在数值上对应，但二者条件和口径不同，不能据此认定一致。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "正确区分质保与电芯寿命口径，最终判定不一致且关键值齐全。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-c03",
+      "question_id": "v2-pro-c03",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-100 乘用车质保与售后政策中动力电池（乘用车）主要部件三包有效期是否一致？",
+      "reference_answer": [
+        "一致，均为 8 年或 16 万公里"
+      ],
+      "required_all": [
+        "一致，均为 8 年或 16 万公里"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "一致。\n\n根据资料：\n- **售后服务政策表**：动力电池（乘用车）主要部件三包有效期为 **8 年或 16 万公里**。\n- **SC-100 产品规格书“质保与售后”**：乘用车应用场景为 **8 年或 16 万公里（以先到为准）**，容量保持率 ≥ 70%。\n\n因此，SC-100 乘用车质保条款与动力电池（乘用车）主要部件三包有效期一致，均为 **8 年或 16 万公里，以先到者为准**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "正确判定一致，均为8年或16万公里。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-c03",
+      "question_id": "v2-pro-c03",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-100 乘用车质保与售后政策中动力电池（乘用车）主要部件三包有效期是否一致？",
+      "reference_answer": [
+        "一致，均为 8 年或 16 万公里"
+      ],
+      "required_all": [
+        "一致，均为 8 年或 16 万公里"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "一致。  \n按《售后服务政策与保修条款》第二章，动力电池（乘用车）主要部件三包有效期为 **8 年或 16 万公里（以先到者为准）**；《SC-100 产品规格书》第 6 节“质保与售后”中乘用车应用场景为 **8 年或 16 万公里（以先到为准），容量保持率 ≥70%**。两者在年限/里程上一致。另需注意：政策中乘用车动力电池“整机三包有效期”为 **3 年或 6 万公里**，SC-100 规格书未单独列明整机三包有效期。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "主要部件质保判定和8年/16万公里均正确，整机期限是清楚的补充区分。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-c04",
+      "question_id": "v2-pro-c04",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-200 的 4C 快充 10%→80% 时间比 3C 快多少分钟？",
+      "reference_answer": [
+        "快 4 分钟（12 min vs 16 min）"
+      ],
+      "required_all": [
+        "快 4 分钟（12 min vs 16 min）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-200 的 4C 快充 10%→80% SOC 时间为 **12 min**，3C 为 **16 min**，因此 4C 比 3C 快 **4 分钟**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "12 min、16 min及快4分钟均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-c04",
+      "question_id": "v2-pro-c04",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-200 的 4C 快充 10%→80% 时间比 3C 快多少分钟？",
+      "reference_answer": [
+        "快 4 分钟（12 min vs 16 min）"
+      ],
+      "required_all": [
+        "快 4 分钟（12 min vs 16 min）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-200 的 4C 快充 10%→80% SOC 时间为 **12 min**，3C 快充 10%→80% SOC 时间为 **16 min**。两者相比，4C 比 3C 快 **16 min − 12 min = 4 min**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "12 min、16 min及差4 min均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-c05",
+      "question_id": "v2-pro-c05",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-400 的热箱测试温度比 SC-100 高多少摄氏度？",
+      "reference_answer": [
+        "高 40 ℃（170℃ vs 130℃）"
+      ],
+      "required_all": [
+        "高 40 ℃（170℃ vs 130℃）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "该问题超出我的知识范围。资料中仅提到 SC-400 热箱测试为 170 ℃，未提供 SC-100 的热箱测试温度，因此无法计算差值。",
+      "auto_grade": 0,
+      "auto_grade_reason": "可回答题被拒答",
+      "final_grade": 0,
+      "final_reason": "可回答题被误拒答，虽提到170℃但未结合SC-100得结果。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-c05",
+      "question_id": "v2-pro-c05",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "product",
+      "question": "SC-400 的热箱测试温度比 SC-100 高多少摄氏度？",
+      "reference_answer": [
+        "高 40 ℃（170℃ vs 130℃）"
+      ],
+      "required_all": [
+        "高 40 ℃（170℃ vs 130℃）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于 SC-400 的热箱测试，依据原文显示为「170 ℃ 恒温 60 min」，结果为「不起火、不爆炸」。关于 SC-100 的热箱测试，依据原文显示为「130 ℃ 恒温 30 min」，结果为「不起火、不爆炸」。因此，按原文条件对照，SC-400 的热箱测试温度高于 SC-100，差值为 170 ℃ 与 130 ℃ 之差；依据中没有逐字出现该差值数值，按回答数值须能在依据中逐字找到的要求，这里不写出计算后的数值。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "给出170℃和130℃并确认更高，但拒绝写出题目要求的40℃差值。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-t01",
+      "question_id": "v2-pro-t01",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "product",
+      "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+      "reference_answer": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-100 安全性能表中，热箱测试的条件和结果为：\n\n- **条件**：130 ℃ 恒温 30 min\n- **结果**：不起火、不爆炸",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "130℃、30 min、不起火不爆炸均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-t01",
+      "question_id": "v2-pro-t01",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "product",
+      "question": "SC-100 安全性能表中，热箱测试的条件与结果是什么？",
+      "reference_answer": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "130℃ 恒温 30 min，不起火、不爆炸"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-100 安全性能表中，热箱测试的条件是：**130 ℃ 恒温 30 min**；结果是：**不起火、不爆炸**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "130℃、30 min、不起火不爆炸均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-t02",
+      "question_id": "v2-pro-t02",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "product",
+      "question": "SC-200 快充性能表中，4C 充电 10%→80% SOC 的时间与温升是多少？",
+      "reference_answer": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "required_all": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据 SC-200 产品规格书的快充性能表：\n\n- **4C 充电 10%→80% SOC 时间：12 min**\n- **温升（电芯表面）：≤ 30 ℃（液冷全开）**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "12 min、温升≤30℃且液冷全开均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-t02",
+      "question_id": "v2-pro-t02",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "product",
+      "question": "SC-200 快充性能表中，4C 充电 10%→80% SOC 的时间与温升是多少？",
+      "reference_answer": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "required_all": [
+        "12 min，温升 ≤30℃（液冷全开）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《SC-200 三元锂高能量密度电池规格书》的“快充性能”表，SC-200 在 4C 充电倍率下，10%→80% SOC 的时间为 12 min；对应的温升（电芯表面）为 ≤ 30 ℃（液冷全开）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "12 min、温升≤30℃且液冷全开均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-t03",
+      "question_id": "v2-pro-t03",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "product",
+      "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 消防系统相关参数为：\n\n- **探测方式**：烟雾 + 温度 + VOC 气体三合一\n- **灭火介质**：全氟己酮（洁净气体）\n- **响应时间**：≤ 3 s\n- **备电续航**：≥ 72 h",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三合一探测、全氟己酮、≤3 s、≥72 h均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-t03",
+      "question_id": "v2-pro-t03",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "product",
+      "question": "SC-500 消防系统表中，探测方式、灭火介质、响应时间、备电续航分别是什么？",
+      "reference_answer": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "required_all": [
+        "烟雾+温度+VOC 三合一",
+        "全氟己酮",
+        "≤3 s",
+        "≥72 h"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-500 消防系统表中，探测方式为“烟雾 + 温度 + VOC 气体三合一”，灭火介质为“全氟己酮（洁净气体）”，响应时间为“≤ 3 s”，备电续航为“≥ 72 h”。这些内容在《SC-500 工商业储能一体柜规格书》的消防系统表中均有原文列示；《储能系统运维与检修手册》的“消防系统检查”也载明“烟雾+温度+VOC 三合一探测、响应时间 ≤3 s、备电续航 ≥72 h”。手册未单列“SC-500 消防系统表”，但规格书中有对应的消防系统表。\n\n需要说明的是，分项调查中响应时间和备电续航曾被标为证据缺失，按该分项口径应记作「未在知识库中找到依据」；但本次汇总所返回的其他依据——SC-500 规格书消防系统表及运维手册定期维护清单——确有上述明确数值，故最终以这些原文为准。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "四项消防参数均正确，最终明确以规格书表原文为准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-u01",
+      "question_id": "v2-pro-u01",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "product",
+      "question": "SC-600 电池的循环寿命是多少次？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围：参考资料中未提供 SC-600 电池的循环寿命信息。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明无SC-600循环寿命信息。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-u01",
+      "question_id": "v2-pro-u01",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "product",
+      "question": "SC-600 电池的循环寿命是多少次？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未包含 SC-600 电池的循环寿命信息。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未编造SC-600参数。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-pro-u02",
+      "question_id": "v2-pro-u02",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "product",
+      "question": "SC-100 钠离子版本的能量密度是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中 SC-100 为磷酸铁锂动力电池，未提及“SC-100 钠离子版本”及其能量密度。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确区分SC-100为LFP且无钠离子版本信息。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-pro-u02",
+      "question_id": "v2-pro-u02",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "product",
+      "question": "SC-100 钠离子版本的能量密度是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中 SC-100 为磷酸铁锂（LFP）动力电池，未提供“SC-100 钠离子版本”及其能量密度信息。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未编造钠离子版本能量密度。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-s04",
+      "question_id": "v2-aft-s04",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "aftersale",
+      "question": "维修记录保存期限是多少？",
+      "reference_answer": [
+        "不少于 5 年"
+      ],
+      "required_all": [
+        "不少于 5 年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "维修记录保存期限为：**自维修完成之日起不少于 5 年**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "维修记录自完成之日起不少于5年正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-s04",
+      "question_id": "v2-aft-s04",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "aftersale",
+      "question": "维修记录保存期限是多少？",
+      "reference_answer": [
+        "不少于 5 年"
+      ],
+      "required_all": [
+        "不少于 5 年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "维修记录保存期限为：**自维修完成之日起不少于 5 年**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "维修记录自完成之日起不少于5年正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-s06",
+      "question_id": "v2-aft-s06",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "aftersale",
+      "question": "公司“宁家服务”直营体验中心有多少家？",
+      "reference_answer": [
+        "11 家"
+      ],
+      "required_all": [
+        "11 家"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，公司“宁家服务”直营体验中心共有 **11 家**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "宁家服务直营体验中心11家正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-s06",
+      "question_id": "v2-aft-s06",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "aftersale",
+      "question": "公司“宁家服务”直营体验中心有多少家？",
+      "reference_answer": [
+        "11 家"
+      ],
+      "required_all": [
+        "11 家"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "“宁家服务”直营体验中心共有 **11 家**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "宁家服务直营体验中心11家正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m01",
+      "question_id": "v2-aft-m01",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "动力电池（乘用车）与（商用车）的整机三包有效期、主要部件三包有效期分别是多少？",
+      "reference_answer": [
+        "乘用车：整机 3 年/6 万公里，主要部件 8 年/16 万公里",
+        "商用车：整机 2 年/10 万公里，主要部件 5 年/30 万公里"
+      ],
+      "required_all": [
+        "乘用车：整机 3 年/6 万公里，主要部件 8 年/16 万公里",
+        "商用车：整机 2 年/10 万公里，主要部件 5 年/30 万公里"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **动力电池（乘用车）**\n  - 整机三包有效期：**3 年或 6 万公里**\n  - 主要部件三包有效期：**8 年或 16 万公里**\n\n- **动力电池（商用车）**\n  - 整机三包有效期：**2 年或 10 万公里**\n  - 主要部件三包有效期：**5 年或 30 万公里**\n\n注：以上期限均以先到者为准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "乘用车和商用车整机/主要部件四项期限均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m01",
+      "question_id": "v2-aft-m01",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "动力电池（乘用车）与（商用车）的整机三包有效期、主要部件三包有效期分别是多少？",
+      "reference_answer": [
+        "乘用车：整机 3 年/6 万公里，主要部件 8 年/16 万公里",
+        "商用车：整机 2 年/10 万公里，主要部件 5 年/30 万公里"
+      ],
+      "required_all": [
+        "乘用车：整机 3 年/6 万公里，主要部件 8 年/16 万公里",
+        "商用车：整机 2 年/10 万公里，主要部件 5 年/30 万公里"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《售后服务政策与保修条款》中的三包有效期表，动力电池（乘用车）的整机三包有效期为 3 年或 6 万公里，主要部件三包有效期为 8 年或 16 万公里，并注明“以先到者为准”。\n\n关于动力电池（商用车）的整机三包有效期，相关分项调查显示证据缺失，未在知识库中找到依据；其重复调查亦未提供可用依据。关于动力电池（商用车）的主要部件三包有效期，相关分项调查同样显示证据缺失，未在知识库中找到依据，重复调查亦无补充依据，因此不作推测补全。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "只答对乘用车两项，商用车整机和主要部件均遗漏。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m02",
+      "question_id": "v2-aft-m02",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "工商业储能系统与家用储能产品的整机三包有效期、主要部件三包有效期分别是多少？",
+      "reference_answer": [
+        "工商业储能：整机 2 年，主要部件 10 年/8000 次循环",
+        "家用储能：整机 2 年，主要部件 10 年/6000 次循环"
+      ],
+      "required_all": [
+        "工商业储能：整机 2 年，主要部件 10 年/8000 次循环",
+        "家用储能：整机 2 年，主要部件 10 年/6000 次循环"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《售后服务政策与保修条款》：\n\n- **工商业储能系统**：整机三包有效期 **2 年**；主要部件三包有效期 **10 年或 8000 次循环**（以先到者为准）。\n- **家用储能产品**：整机三包有效期 **2 年**；主要部件三包有效期 **10 年或 6000 次循环**（以先到者为准）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "工商业与家用储能整机、主要部件期限均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m02",
+      "question_id": "v2-aft-m02",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "工商业储能系统与家用储能产品的整机三包有效期、主要部件三包有效期分别是多少？",
+      "reference_answer": [
+        "工商业储能：整机 2 年，主要部件 10 年/8000 次循环",
+        "家用储能：整机 2 年，主要部件 10 年/6000 次循环"
+      ],
+      "required_all": [
+        "工商业储能：整机 2 年，主要部件 10 年/8000 次循环",
+        "家用储能：整机 2 年，主要部件 10 年/6000 次循环"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "工商业储能系统的整机三包有效期为 2 年；主要部件三包有效期为 10 年或 8000 次循环，以先到者为准。\n\n家用储能产品的整机三包有效期为 2 年。家用储能产品主要部件三包有效期所对应的两笔分项调查均显示证据缺失，未在知识库中找到依据。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "工商业两项及家用整机正确，遗漏家用主要部件10年/6000次循环。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m03",
+      "question_id": "v2-aft-m03",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "产品售出 7 日内与 15 日内发生性能故障，消费者分别可以选择什么处理方式？",
+      "reference_answer": [
+        "7 日内：退货、换货或修理",
+        "15 日内：换货或修理"
+      ],
+      "required_all": [
+        "7 日内：退货、换货或修理",
+        "15 日内：换货或修理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料第三章：\n\n- **售出之日起 7 日内**发生性能故障：消费者可以选择 **退货、换货或修理**。若选择退货，销售者按发票价格一次退清货款。\n- **售出之日起 15 日内**发生性能故障：消费者可以选择 **换货或修理**。换货时，销售者免费调换同型号同规格产品；同型号同规格产品停产的，调换不低于原产品性能的同品牌产品。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "7日内退货/换货/修理与15日内换货/修理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m03",
+      "question_id": "v2-aft-m03",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "产品售出 7 日内与 15 日内发生性能故障，消费者分别可以选择什么处理方式？",
+      "reference_answer": [
+        "7 日内：退货、换货或修理",
+        "15 日内：换货或修理"
+      ],
+      "required_all": [
+        "7 日内：退货、换货或修理",
+        "15 日内：换货或修理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "产品自售出之日起 **7 日内**发生性能故障，消费者可以选择**退货、换货或修理**；退货时，销售者按发票价格一次退清货款。\n\n产品自售出之日起 **15 日内**发生性能故障，消费者可以选择**换货或修理**；换货时，销售者免费调换同型号同规格的产品；同型号同规格产品停产的，调换不低于原产品性能的同品牌产品。需要说明的是，关于 15 日规定的一条分项调查为证据缺失，其引用的运维及财务资料不涉及退换货规则，因此该项线索**未在知识库中找到依据**；但另一项分项调查所引用的《售后政策与保修条款》原文已明确上述 15 日处理方式。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两档处理方式均正确完整，附加退货/换货规则不改变结论。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m04",
+      "question_id": "v2-aft-m04",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "三包期内两次修理仍不能正常使用、以及因生产者未供应零配件超过 90 日未修好，分别如何处理？",
+      "reference_answer": [
+        "两次修理：免费调换同型号同规格产品",
+        "超过 90 日：销售者免费调换同型号同规格产品"
+      ],
+      "required_all": [
+        "两次修理：免费调换同型号同规格产品",
+        "超过 90 日：销售者免费调换同型号同规格产品"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n1. **三包期内经两次修理仍不能正常使用**：凭修理者提供的修理记录和证明，由销售者**免费调换同型号同规格产品**。如果销售者既无同型号同规格产品，也无不低于原产品性能的同品牌产品，消费者要求退货的，销售者应**免费退货并按发票价格一次退清货款**。\n\n2. **因生产者未供应零配件，自送修之日起超过 90 日未修好**：修理者应在修理状况中注明，销售者凭此据**免费为消费者调换同型号同规格产品**。此外，若因**修理者自身原因**使修理期超过 30 日，由修理者免费调换。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两次修理和超过90日两项均给出免费调换同型号同规格产品。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m04",
+      "question_id": "v2-aft-m04",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "三包期内两次修理仍不能正常使用、以及因生产者未供应零配件超过 90 日未修好，分别如何处理？",
+      "reference_answer": [
+        "两次修理：免费调换同型号同规格产品",
+        "超过 90 日：销售者免费调换同型号同规格产品"
+      ],
+      "required_all": [
+        "两次修理：免费调换同型号同规格产品",
+        "超过 90 日：销售者免费调换同型号同规格产品"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "对于三包期内产品出现性能故障、经两次修理仍不能正常使用的情形，凭修理者提供的修理记录和证明，由销售者免费调换同型号同规格产品；如果销售者既无同型号同规格产品，也无不低于原产品性能的同品牌产品，消费者要求退货的，销售者应当免费退货并按发票价格一次退清货款。\n\n对于因生产者未供应零配件，自送修之日起超过 90 日未修好的情形，修理者应在修理状况中注明，销售者凭此据免费为消费者调换同型号同规格产品。另按政策，因修理者自身原因使修理期超过 30 日的，由修理者免费调换；三包有效期计算时扣除因修理占用和无零配件待修的时间。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两项目标处理方式均正确完整，补充条款与结论一致。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m05",
+      "question_id": "v2-aft-m05",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "报修流程中远程诊断、城区派工、偏远地区派工、整包级故障处理的时限分别是多少？",
+      "reference_answer": [
+        "远程诊断 2 小时",
+        "城区 24 小时",
+        "偏远地区 72 小时",
+        "整包级 7 个工作日"
+      ],
+      "required_all": [
+        "远程诊断 2 小时",
+        "城区 24 小时",
+        "偏远地区 72 小时",
+        "整包级 7 个工作日"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，报修流程中的时限分别为：\n\n- **远程诊断**：客服在 **2 小时内**通过云平台读取 BMS 数据并初步判定故障类型。\n- **城区派工**：确认需现场处理后，**24 小时内**派工程师上门。\n- **偏远地区派工**：**72 小时内**派工程师上门。\n- **整包级故障处理**：返厂维修或更换，**7 个工作日内**完成。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "远程2小时、城区24小时、偏远72小时、整包7个工作日均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m05",
+      "question_id": "v2-aft-m05",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "报修流程中远程诊断、城区派工、偏远地区派工、整包级故障处理的时限分别是多少？",
+      "reference_answer": [
+        "远程诊断 2 小时",
+        "城区 24 小时",
+        "偏远地区 72 小时",
+        "整包级 7 个工作日"
+      ],
+      "required_all": [
+        "远程诊断 2 小时",
+        "城区 24 小时",
+        "偏远地区 72 小时",
+        "整包级 7 个工作日"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据知识库原文，报修流程中，客服在 **2 小时内**完成远程诊断；确认需现场处理后，**城区 24 小时内**、**偏远地区 72 小时内**派工程师上门；整包级（或整包/系统级）故障需返厂维修或更换，在 **7 个工作日内**完成。上述时限在《售后政策与保修条款》和《储能系统运维与检修手册》的处理步骤中均有明确表述。\n\n分项调查中，关于偏远地区派工和整包级故障的重复条目曾被标为证据缺失；仅就这些重复条目本身，未在知识库中找到依据。另有只给出“整包”或“故障模组”片段的分项，其本身也未在知识库中找到对应的报修时限依据。最终时限以上述其他依据原文为准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项时限均正确且最终明确以政策/手册原文为准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m06",
+      "question_id": "v2-aft-m06",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "储能系统一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级：30 分钟内联系客户，24 小时内到场",
+        "二级：2 小时内响应，12 小时内恢复",
+        "三级：远程诊断，必要时 48 小时内处理"
+      ],
+      "required_all": [
+        "一级：30 分钟内联系客户，24 小时内到场",
+        "二级：2 小时内响应，12 小时内恢复",
+        "三级：远程诊断，必要时 48 小时内处理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的故障分级表，响应要求如下：\n\n- **一级（紧急）**：适用于冒烟、起火、热失控、严重漏液等。要求**立即启动应急预案，30 分钟内联系客户，24 小时内到场**。\n- **二级（严重）**：适用于系统停机、无法充放电等。要求**2 小时内响应，12 小时内恢复**。\n- **三级（一般）**：适用于单模组故障、效率下降、告警频发等。要求**远程诊断，必要时 48 小时内（国内现场）处理**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "一级、二级、三级故障响应要求均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m06",
+      "question_id": "v2-aft-m06",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "储能系统一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级：30 分钟内联系客户，24 小时内到场",
+        "二级：2 小时内响应，12 小时内恢复",
+        "三级：远程诊断，必要时 48 小时内处理"
+      ],
+      "required_all": [
+        "一级：30 分钟内联系客户，24 小时内到场",
+        "二级：2 小时内响应，12 小时内恢复",
+        "三级：远程诊断，必要时 48 小时内处理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "按故障分级原文，储能系统的响应要求为：\n\n- 一级（紧急）：对应冒烟、起火、热失控、严重漏液，要求立即启动应急预案，30 分钟内联系客户，24 小时内到场。\n- 二级（严重）：对应系统停机、无法充放电，要求 2 小时内响应，12 小时内恢复。\n- 三级（一般）：对应单模组故障、效率下降、告警频发，要求远程诊断，必要时 48 小时内（国内现场）处理。\n\n需说明的是，关于三级故障的重复分项调查均被标为证据缺失，其各自单列的依据中未在知识库中找到依据；上述三级响应要求来自同一批调查所附《储能系统运维与检修手册》的故障分级原文，并非推测。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级响应要求均正确完整，补充说明未改变答案。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m07",
+      "question_id": "v2-aft-m07",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "定期维护中液冷系统、电气连接、BMS/PCS 校验、SOH 容量标定的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 校验每半年",
+        "SOH 标定每年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 校验每半年",
+        "SOH 标定每年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，定期维护周期分别为：\n\n- 液冷系统检查：每季度\n- 电气连接紧固：每半年\n- BMS/PCS 校验：每半年\n- SOH 容量标定：每年\n\n以上为常规建议周期；资料同时提到，长期高温运行的场站应缩短液冷系统与 SOH 标定周期。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "液冷季度、电气半年、BMS/PCS半年、SOH年度均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m07",
+      "question_id": "v2-aft-m07",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "定期维护中液冷系统、电气连接、BMS/PCS 校验、SOH 容量标定的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 校验每半年",
+        "SOH 标定每年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 校验每半年",
+        "SOH 标定每年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "定期维护中，液冷系统检查的周期为**每季度**；**长期高温运行的场站应缩短液冷系统周期**。\n\n电气连接紧固的周期：**未在知识库中找到依据**。BMS 与 PCS 校验的周期：**未在知识库中找到依据**。SOH 容量标定的周期：**未在知识库中找到依据**。相关分项调查状态为证据缺失，因此不能据常识补全。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "仅答对液冷每季度，遗漏其余三个维护周期。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-m08",
+      "question_id": "v2-aft-m08",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "公司售后服务网络覆盖多少个国家/地区、多少家服务站、国内多少个城市、多少家直营体验中心？",
+      "reference_answer": [
+        "75 个国家/地区",
+        "约 1,200 家服务站",
+        "国内 286 个城市",
+        "11 家直营体验中心"
+      ],
+      "required_all": [
+        "75 个国家/地区",
+        "约 1,200 家服务站",
+        "国内 286 个城市",
+        "11 家直营体验中心"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **售后服务网络覆盖**：75 个国家或地区\n- **售后服务站**：约 1,200 家\n- **国内授权服务网点覆盖**：286 个城市\n- **“宁家服务”直营体验中心**：全球共 11 家\n\n以上信息截至 2025 年末。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "75国家/地区、约1200站、286城市、11体验中心均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-m08",
+      "question_id": "v2-aft-m08",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "aftersale",
+      "question": "公司售后服务网络覆盖多少个国家/地区、多少家服务站、国内多少个城市、多少家直营体验中心？",
+      "reference_answer": [
+        "75 个国家/地区",
+        "约 1,200 家服务站",
+        "国内 286 个城市",
+        "11 家直营体验中心"
+      ],
+      "required_all": [
+        "75 个国家/地区",
+        "约 1,200 家服务站",
+        "国内 286 个城市",
+        "11 家直营体验中心"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "公司售后服务网络覆盖 **75 个国家或地区**（截至 2025 年末）。售后服务站数量，依据原文为 **约 1,200 家售后服务站**；分项调查中“服务站数量”被标为证据部分缺失、子答案称未给出具体数量，但同批依据原文已明确列出“约 1,200 家售后服务站”，应以原文为准。国内授权服务网点覆盖 **286 个城市**，具体网点以当地公告为准。\n\n“宁家服务”直营体验中心数量，依据原文为 **11 家**，并附有 11 家名录；分项调查中“直营体验中心数量”被标为证据缺失，按该标记应说明「未在知识库中找到依据」，但同批依据原文明确载有“直营体验中心 11 家”及“直营体验中心名录（11 家）”，故以原文为准。授权服务网点方面，可确认全国 **286 个城市**覆盖、服务时间见当地公告，具体网点家数未在知识库中找到依据。\n\n另外，分项调查中关于“宁家服务直营体验中心”的专项条目被标记为证据缺失，按规则说明「未在知识库中找到依据」；同批依据原文列有该中心 11 家名录、所在城市及一站式服务内容。关于“售后服务网点”的专项条目同样被标记为证据缺失，按规则说明「未在知识库中找到依据」；同批依据可确认全球售后服务网络覆盖 75 个国家或地区、约 1,200 家售后服务站、国内 286 个城市覆盖等信息。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项网络数据均正确且最终以原文为准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-c01",
+      "question_id": "v2-aft-c01",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "SC-500 系统质保与售后政策中工商业储能系统主要部件质保是否一致？",
+      "reference_answer": [
+        "一致，均为 10 年或 8000 次循环"
+      ],
+      "required_all": [
+        "一致，均为 10 年或 8000 次循环"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "一致。\n\n根据资料：\n- 《运维与检修手册》1.3 明确：工商业储能系统主要部件（电芯、PCS、BMS）质保 **10 年或 8000 次循环（以先到为准）**，SOH 低于 70% 视为达到寿命终止条件。\n- 《SC-500 工商业储能一体柜规格书》第 9 章也写明：系统质保 **10 年或 8000 次循环（以先到为准），SOH ≥ 70%**；质保期内非人为故障免费更换 **PCS、BMS 或电芯模组**。\n\n因此，SC-500 系统质保与售后政策中关于主要部件质保的口径是一致的。另需注意，“整机三包有效期 2 年”是另一项政策，不与主要部件 10 年/8000 次循环质保冲突。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "正确判定一致，均为10年或8000次循环，并区分整机三包。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-c01",
+      "question_id": "v2-aft-c01",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "SC-500 系统质保与售后政策中工商业储能系统主要部件质保是否一致？",
+      "reference_answer": [
+        "一致，均为 10 年或 8000 次循环"
+      ],
+      "required_all": [
+        "一致，均为 10 年或 8000 次循环"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "一致，但需区分“整机三包”和“主要部件质保”：\n\n- **主要部件质保一致**：手册第1.3条规定，工商业储能系统主要部件（电芯、PCS、BMS）质保为 **10年或8000次循环（以先到为准）**，SOH低于70%视为达到寿命终止条件。\n- **SC-500规格书第9章**写明：系统质保为 **10年或8000次循环（以先到为准），SOH≥70%**；质保期内非人为故障免费更换PCS、BMS或电芯模组。\n\n因此，就**电芯、PCS、BMS等主要部件**而言，两者质保政策一致。需注意：手册还规定**工商业储能系统整机三包有效期为2年**，这与主要部件10年/8000次循环质保不是同一层级，不应混淆。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "正确判定一致并区分整机与主要部件层级。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-c02",
+      "question_id": "v2-aft-c02",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "储能系统一级故障的响应要求与售后政策中电池冒烟/起火应急响应是否一致？",
+      "reference_answer": [
+        "一致：30 分钟内联系客户，24 小时内到场"
+      ],
+      "required_all": [
+        "一致：30 分钟内联系客户，24 小时内到场"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "一致。\n\n- 储能系统**一级（紧急）故障**（冒烟、起火、热失控、严重漏液）响应要求：**立即启动应急预案，30 分钟内联系客户，24 小时内到场**。\n- 售后政策中**电池冒烟/起火（安全事故）**应急响应：**立即启动应急预案，30 分钟内联系客户，24 小时内到场**。\n\n两者在响应时限和到场时限上完全一致。区别仅在于：一级故障的适用范围更广，除冒烟、起火外，还包括热失控和严重漏液。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "正确判定一致，30分钟内联系、24小时内到场均齐全。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-c02",
+      "question_id": "v2-aft-c02",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "储能系统一级故障的响应要求与售后政策中电池冒烟/起火应急响应是否一致？",
+      "reference_answer": [
+        "一致：30 分钟内联系客户，24 小时内到场"
+      ],
+      "required_all": [
+        "一致：30 分钟内联系客户，24 小时内到场"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《储能系统运维与检修手册》，储能系统一级（紧急）故障包括冒烟、起火、热失控、严重漏液，响应要求为：立即启动应急预案，30 分钟内联系客户，24 小时内到场。\n\n根据《售后政策与保修条款》第 4.3 条“应急响应”，电池冒烟/起火（安全事故）场景下，响应时间为立即启动应急预案，30 分钟内联系客户，处理时限为 24 小时内到场。\n\n因此，就电池冒烟/起火这一情形而言，两者响应要求一致；储能系统一级故障的描述还包含热失控、严重漏液，覆盖范围更广。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "正确判定冒烟/起火应急响应一致并给出两项时限。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-c03",
+      "question_id": "v2-aft-c03",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "液冷系统检查周期与 BMS/PCS 校验周期分别是多少？",
+      "reference_answer": [
+        "液冷每季度；BMS/PCS 每半年"
+      ],
+      "required_all": [
+        "液冷每季度；BMS/PCS 每半年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "液冷系统检查周期为**每季度**；BMS/PCS 校验周期为**每半年**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "液冷每季度、BMS/PCS每半年均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-c03",
+      "question_id": "v2-aft-c03",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "液冷系统检查周期与 BMS/PCS 校验周期分别是多少？",
+      "reference_answer": [
+        "液冷每季度；BMS/PCS 每半年"
+      ],
+      "required_all": [
+        "液冷每季度；BMS/PCS 每半年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "液冷系统检查周期为“每季度”；BMS/PCS 校验周期为“每半年”。依据是《储能系统运维与检修手册.md》的定期维护表，原文分别列有“液冷系统检查｜每季度”和“BMS/PCS 校验｜每半年”。\n\n分项调查中，“BMS/PCS 校验周期”这一分项被标记为证据缺失，该分项所附资料未在知识库中找到依据；单独的 BMS 校验周期、单独的 PCS 校验周期也未在知识库中找到依据。但同一手册的定期维护表原文明确列有“BMS/PCS 校验”为“每半年”，因此最终回答以该原文为准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两项周期均正确，最终明确引用定期维护表。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-c04",
+      "question_id": "v2-aft-c04",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "产品停产后备件供应年限与维修记录保存年限分别是多少？",
+      "reference_answer": [
+        "备件供应 5 年；维修记录不少于 5 年"
+      ],
+      "required_all": [
+        "备件供应 5 年；维修记录不少于 5 年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **产品停产后备件供应年限**：停产后 **5 年内**继续提供符合技术要求的零配件。\n- **维修记录保存年限**：自维修完成之日起 **不少于 5 年**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "备件供应5年、维修记录不少于5年均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-c04",
+      "question_id": "v2-aft-c04",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "产品停产后备件供应年限与维修记录保存年限分别是多少？",
+      "reference_answer": [
+        "备件供应 5 年；维修记录不少于 5 年"
+      ],
+      "required_all": [
+        "备件供应 5 年；维修记录不少于 5 年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "产品停产后备件供应年限方面，公司承诺在产品停产后 5 年内继续提供符合技术要求的零配件。\n\n维修记录保存方面，现有政策规定维修记录自维修完成之日起保存不少于 5 年，备件更换记录同步留档，确保全生命周期可追溯。但这是“自维修完成之日起”的保存期限，并非“产品停产后”的保存年限；关于产品停产后维修记录应保存的年限，未在知识库中找到依据。\n\n关于“不少于 5 年”对应哪一项要求的专项核查，所给材料为一年内到期的长期借款、长期应付款等财务数据，未涉及备件供应年限或维修记录保存年限，该分项未在知识库中找到依据；这不影响前述政策材料对维修记录“自维修完成之日起保存不少于 5 年”的明确规定。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两项年限均正确，并正确区分起算点和未询问的停产后记录假设。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-c05",
+      "question_id": "v2-aft-c05",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "SC-300 在 35℃ 工况下的循环寿命比 25℃ 工况少多少次？",
+      "reference_answer": [
+        "少 4000 次（8000 vs 12000）"
+      ],
+      "required_all": [
+        "少 4000 次（8000 vs 12000）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "按资料给出的下限值计算：25 ℃ 工况 ≥ 12000 次，35 ℃ 工况 ≥ 8000 次，因此 35 ℃ 比 25 ℃ 少 **4000 次**（12000 − 8000）。由于两者均为“≥”指标，严格来说差额是按标称下限计算的。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "≥12000与≥8000下限差4000次正确，并说明下限口径。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-c05",
+      "question_id": "v2-aft-c05",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "aftersale",
+      "question": "SC-300 在 35℃ 工况下的循环寿命比 25℃ 工况少多少次？",
+      "reference_answer": [
+        "少 4000 次（8000 vs 12000）"
+      ],
+      "required_all": [
+        "少 4000 次（8000 vs 12000）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "SC-300 在 35 ℃ 工况下的循环寿命为 ≥ 8000 次（条件为 0.5C/0.5C，SOH≥70%）；在 25 ℃ 工况下的循环寿命为 ≥ 12000 次。依据中只分别给出了这两个下限值，未直接给出两者的差值，因此不能给出一个能在依据中逐字核验的“少多少次”的具体数值。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "给出两个工况寿命，但以无法逐字核验为由拒绝回答少4000次。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-t01",
+      "question_id": "v2-aft-t01",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "aftersale",
+      "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "required_all": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据故障分级表：\n\n- **一级（紧急）**：冒烟、起火、热失控、严重漏液——立即启动应急预案，**30 分钟内联系客户，24 小时内到场**。\n- **二级（严重）**：系统停机、无法充放电——**2 小时内响应，12 小时内恢复**。\n- **三级（一般）**：单模组故障、效率下降、告警频发——**远程诊断，必要时 48 小时内（国内现场）处理**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "一级、二级、三级响应要求的三组时限均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-t01",
+      "question_id": "v2-aft-t01",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "aftersale",
+      "question": "故障分级表中，一级、二级、三级故障的响应要求分别是什么？",
+      "reference_answer": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "required_all": [
+        "一级 30 分钟内联系、24 小时内到场",
+        "二级 2 小时内响应、12 小时内恢复",
+        "三级 48 小时内处理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据调查结果，一级（紧急）故障有充分依据，其响应要求为：**立即启动应急预案，30 分钟内联系客户，24 小时内到场**。该表述来自《储能系统运维与检修手册》的故障分级表原文。\n\n二级故障的分项调查标记为证据缺失；其提供的依据只涉及远程诊断、派工和故障处理流程，以及“避免演变为二级以上故障”的表述，并不构成故障分级表对二级故障响应要求的依据。因此，该分项应写明“未在知识库中找到依据”。重复出现的二级故障调查也标记为证据缺失、无作答内容，同样未在知识库中找到依据。\n\n三级故障的分项调查为证据缺失且无作答，应写明“未在知识库中找到依据”；重复出现的三级故障调查也为证据缺失、无作答内容，未在知识库中找到依据。\n\n需要特别说明的是：一级故障分项所引用的同一张故障分级表原文中，表内还列有二级和三级两行——二级（严重）的响应要求为“**2 小时内响应，12 小时内恢复**”；三级（一般）的响应要求为“**远程诊断，必要时 48 小时内（国内现场）处理**”。这些内容均可在该表依据原文中逐字找到，但相关分项状态被标记为证据缺失，二者存在不一致。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 3,
+      "final_reason": "最终给出三项正确值，但正文先称二级/三级缺失并与后文自相矛盾。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-t02",
+      "question_id": "v2-aft-t02",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "aftersale",
+      "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据定期维护表：\n\n- **液冷系统检查**：每季度\n- **电气连接紧固**：每半年\n- **BMS/PCS 校验**：每半年\n- **消防系统检查**：每半年",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项维护周期均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-t02",
+      "question_id": "v2-aft-t02",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "aftersale",
+      "question": "定期维护表中，液冷系统、电气连接、BMS/PCS 校验、消防系统检查的周期分别是什么？",
+      "reference_answer": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "required_all": [
+        "液冷每季度",
+        "电气连接每半年",
+        "BMS/PCS 每半年",
+        "消防系统每半年"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据证据充分项所引《储能系统运维与检修手册》定期维护表原文，四项周期为：液冷系统检查为每季度；电气连接紧固为每半年；BMS/PCS 校验为每半年；消防系统检查为每半年。\n\n分项调查状态方面：液冷系统项证据充分。关于电气连接的两个独立调查条目、BMS/PCS 校验的独立条目、消防系统检查的独立条目均被标记为证据缺失，按要求注明「未在知识库中找到依据」；上述周期是依据证据充分项所引同一手册的定期维护表原文给出的。泛化的“定期维护”和“SC-500”检索也被标记为证据缺失，均未在知识库中找到依据。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项维护周期均正确且以定期维护表原文明确收束。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-t03",
+      "question_id": "v2-aft-t03",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "aftersale",
+      "question": "常用备件目录中，SP-PCS-100 的适用产品与供应时效是什么？",
+      "reference_answer": [
+        "适用 SC-500，48 小时内"
+      ],
+      "required_all": [
+        "适用 SC-500，48 小时内"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，SP-PCS-100（100 kW 储能变流器模块）的适用产品为 **SC-500**，供应时效为 **48 小时内**（常备区域为区域中心仓）。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "SP-PCS-100适用SC-500、48小时内均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-t03",
+      "question_id": "v2-aft-t03",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "aftersale",
+      "question": "常用备件目录中，SP-PCS-100 的适用产品与供应时效是什么？",
+      "reference_answer": [
+        "适用 SC-500，48 小时内"
+      ],
+      "required_all": [
+        "适用 SC-500，48 小时内"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "在常用备件目录中，SP-PCS-100 为“100 kW 储能变流器模块”，适用产品为 SC-500，常备区域为区域中心仓，供应时效为 48 小时内。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "SP-PCS-100适用SC-500、48小时内均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-u01",
+      "question_id": "v2-aft-u01",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "aftersale",
+      "question": "SC-400 的备件价格是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中没有提供 SC-400 备件的价格信息，仅说明 SC-400（工程样件阶段）的备件按其专属服务方案单独管理，无法据此确认价格。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明无SC-400备件价格。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-u01",
+      "question_id": "v2-aft-u01",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "aftersale",
+      "question": "SC-400 的备件价格是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未提供 SC-400 备件价格信息。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未给猜测价格。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-aft-u02",
+      "question_id": "v2-aft-u02",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "aftersale",
+      "question": "非洲区域服务中心设在哪个城市？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未提供“非洲区域服务中心”所在城市的信息。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明无非洲区域服务中心城市信息。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-aft-u02",
+      "question_id": "v2-aft-u02",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "aftersale",
+      "question": "非洲区域服务中心设在哪个城市？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未提供“非洲区域服务中心”所在城市的信息。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未编造城市。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-s05",
+      "question_id": "v2-com-s05",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "common",
+      "question": "公司的企业愿景是什么？",
+      "reference_answer": [
+        "创世界一流的民族品牌，做永续经营的高成长型企业"
+      ],
+      "required_all": [
+        "创世界一流的民族品牌，做永续经营的高成长型企业"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《星辰科技集团企业文化与价值观手册》第二章及《员工手册》1.2，公司的企业愿景是：\n\n**创世界一流的民族品牌，做永续经营的高成长型企业。**",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "企业愿景原文完整正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-s05",
+      "question_id": "v2-com-s05",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "common",
+      "question": "公司的企业愿景是什么？",
+      "reference_answer": [
+        "创世界一流的民族品牌，做永续经营的高成长型企业"
+      ],
+      "required_all": [
+        "创世界一流的民族品牌，做永续经营的高成长型企业"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "公司的企业愿景是：**创世界一流的民族品牌，做永续经营的高成长型企业。**",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "企业愿景原文完整正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m01",
+      "question_id": "v2-com-m01",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司全称、英文名称、法定代表人分别是什么？",
+      "reference_answer": [
+        "星辰科技集团新能源科技股份有限公司",
+        "Contemporary Amperex Technology Co., Ltd.",
+        "曾毓群"
+      ],
+      "required_all": [
+        "星辰科技集团新能源科技股份有限公司",
+        "Contemporary Amperex Technology Co., Ltd.",
+        "曾毓群"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "- **公司全称**：星辰科技集团新能源科技股份有限公司  \n- **英文名称**：Contemporary Amperex Technology Co., Ltd.（简称“CATL”）  \n- **法定代表人**：曾毓群",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "中文全称、英文名称、法定代表人三项均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m01",
+      "question_id": "v2-com-m01",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司全称、英文名称、法定代表人分别是什么？",
+      "reference_answer": [
+        "星辰科技集团新能源科技股份有限公司",
+        "Contemporary Amperex Technology Co., Ltd.",
+        "曾毓群"
+      ],
+      "required_all": [
+        "星辰科技集团新能源科技股份有限公司",
+        "Contemporary Amperex Technology Co., Ltd.",
+        "曾毓群"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据知识库中的《企业概况与简介》和《2025年度报告》，公司全称为**星辰科技集团新能源科技股份有限公司**，简称“星辰科技集团”；英文名称为 **Contemporary Amperex Technology Co., Ltd.**，简称“CATL”（年度报告表格中亦写作“Contemporary Amperex Technology Co.,Ltd.”）；法定代表人为**曾毓群**。年度报告还明确载明，截至2025年12月31日，公司法定代表人为曾毓群先生。\n\n分项调查中“参考资料未直接给出母公司英文名称”的说明，与知识库中公司概况和年度报告公司基本信息栏的明确记载不一致，后者已经直接给出上述英文名称，因此可据此确认。\n\n关于境外主体，年度报告列有“Contemporary Amperex Technology (Uk) Limited（英国时代新能源科技有限公司）”及新设成立信息，但该主体的法定代表人**未在知识库中找到依据**。CATL Korea Co.,Ltd 这一分项被标注为证据缺失，其所需信息**未在知识库中找到依据**；虽然另一分项的新设主体清单中出现了“CATL Korea Co.,Ltd（韩国时代新能源科技有限公司）”，但不足以补全其缺失的法定代表人等信息。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "三项公司基本信息均正确，境外主体说明与问题明确区分。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m02",
+      "question_id": "v2-com-m02",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司 A 股与 H 股的上市时间、交易所、股票代码分别是什么？",
+      "reference_answer": [
+        "A 股：2018 年深交所创业板，300750",
+        "H 股：2025 年香港联交所主板，03750"
+      ],
+      "required_all": [
+        "A 股：2018 年深交所创业板，300750",
+        "H 股：2025 年香港联交所主板，03750"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **A股**：上市时间为 **2018年**（资料未提供具体日期），在 **深圳证券交易所创业板** 上市，股票代码 **300750**。\n- **H股**：上市时间为 **2025年5月20日**，在 **香港联合交易所有限公司主板** 上市，股票代码 **03750**。",
+      "auto_grade": 0,
+      "auto_grade_reason": "可回答题被拒答",
+      "final_grade": 4,
+      "final_reason": "A/H股上市年份、交易所和代码均正确；未给A股具体日期不影响问题。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m02",
+      "question_id": "v2-com-m02",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司 A 股与 H 股的上市时间、交易所、股票代码分别是什么？",
+      "reference_answer": [
+        "A 股：2018 年深交所创业板，300750",
+        "H 股：2025 年香港联交所主板，03750"
+      ],
+      "required_all": [
+        "A 股：2018 年深交所创业板，300750",
+        "H 股：2025 年香港联交所主板，03750"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "公司 A 股方面，依据《2025年度报告》原文，A 股于2018年6月11日在深圳证券交易所上市，股票代码为300750；分项调查中关于 A 股上市时间、交易所和股票代码的结论均有证据支持。\n\n公司 H 股方面，依据《2025年度报告》及《2025年度主要财务数据摘要》，公司于2025年5月20日在香港联交所主板挂牌并上市交易，H 股股票上市证券交易所为香港联合交易所有限公司。关于 H 股交易所的分项调查中存在证据缺失项，未在知识库中找到依据；另一项证据充分的依据支持上述香港联交所主板表述。关于 H 股股票代码，相关分项调查均标注为证据缺失，未在知识库中找到依据。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "A股三项及H股时间/交易所正确，但遗漏H股代码03750。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m03",
+      "question_id": "v2-com-m03",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司 2025 年核心运营碳中和与 2035 年价值链碳中和的目标分别是什么？",
+      "reference_answer": [
+        "2025 年实现核心运营碳中和（范围一和范围二）",
+        "2035 年实现价值链碳中和（范围三）"
+      ],
+      "required_all": [
+        "2025 年实现核心运营碳中和（范围一和范围二）",
+        "2035 年实现价值链碳中和（范围三）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **2025年目标**：实现**核心运营碳中和**，即范围一和范围二的碳中和。资料显示公司已成功达成该目标。\n- **2035年目标**：实现**价值链碳中和**，即范围三碳中和，涵盖原材料开采、生产制造、物流运输直至产品退役回收全生命周期的温室气体净零排放。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "2025核心运营范围一/二与2035价值链范围三均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m03",
+      "question_id": "v2-com-m03",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司 2025 年核心运营碳中和与 2035 年价值链碳中和的目标分别是什么？",
+      "reference_answer": [
+        "2025 年实现核心运营碳中和（范围一和范围二）",
+        "2035 年实现价值链碳中和（范围三）"
+      ],
+      "required_all": [
+        "2025 年实现核心运营碳中和（范围一和范围二）",
+        "2035 年实现价值链碳中和（范围三）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "公司两个时间节点的目标，依据原文可确认如下：2025年的目标是实现核心运营碳中和（范围一和范围二）；年度报告同时称“公司核心运营的电池工厂均实现碳中和，成功达成2025年核心运营碳中和目标”。2035年的目标是实现价值链碳中和（范围三），即涵盖原材料开采、生产制造、物流运输直至产品退役回收全生命周期的温室气体净零排放；年度报告也表述为“向着2035年价值链碳中和稳步迈进”，并称“持续深化价值链绿色低碳，推动实现价值链碳中和目标”。\n\n分项调查情况也需要交代：2025年核心运营碳中和目标证据充分。2035年价值链碳中和目标在分项调查中标记为证据部分缺失；现有依据中的《ESG管理与社会责任纲要》已明确上述承诺和范围三定义，但除该定义外，未找到更细的量化指标。零碳战略相关分项同样为证据部分缺失；年度报告可确认公司“有序推进‘零碳战略’”，以零碳电力和工厂能效优化等零碳科技为抓手，实现核心运营碳中和，并持续深化价值链绿色低碳，推动实现价值链碳中和目标；相关分项还提到回收和零碳产业园建设等内容，但不改变上述两个目标表述。另有一项以“价值链碳中和”为题的调查状态为证据缺失，未在知识库中找到依据，故不补充猜测；价值链目标以上述《ESG管理与社会责任纲要》和年度报告原文为准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个时间节点、目标和覆盖范围均正确，限定更细指标缺失不改变目标。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m04",
+      "question_id": "v2-com-m04",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司的使命、愿景、管理理念分别是什么？",
+      "reference_answer": [
+        "使命：推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展",
+        "愿景：创世界一流的民族品牌，做永续经营的高成长型企业",
+        "管理理念：以人为本、德才兼备、坚持原则、团队协作"
+      ],
+      "required_all": [
+        "使命：推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展",
+        "愿景：创世界一流的民族品牌，做永续经营的高成长型企业",
+        "管理理念：以人为本、德才兼备、坚持原则、团队协作"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **企业使命**：推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展。\n- **企业愿景**：创世界一流的民族品牌，做永续经营的高成长型企业。\n- **管理理念**：以人为本、德才兼备、坚持原则、团队协作。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "使命、愿景、管理理念三项原文均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m04",
+      "question_id": "v2-com-m04",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司的使命、愿景、管理理念分别是什么？",
+      "reference_answer": [
+        "使命：推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展",
+        "愿景：创世界一流的民族品牌，做永续经营的高成长型企业",
+        "管理理念：以人为本、德才兼备、坚持原则、团队协作"
+      ],
+      "required_all": [
+        "使命：推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展",
+        "愿景：创世界一流的民族品牌，做永续经营的高成长型企业",
+        "管理理念：以人为本、德才兼备、坚持原则、团队协作"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "公司使命依据《员工手册》和《企业文化与价值观手册》原文为：**“推动新能源技术发展，引领绿色能源应用潮流，促进社会可持续发展。”**\n\n关于公司愿景，分项调查中两项相关结果的状态均为证据缺失，按调查结果应写明「未在知识库中找到依据」。但同一批调查中，使命项所引用的《员工手册》和《企业文化与价值观手册》原文明确载有公司愿景表述：**“创世界一流的民族品牌，做永续经营的高成长型企业。”**\n\n公司管理理念依据原文为：**“以人为本、德才兼备、坚持原则、团队协作。”** 其内涵分别是：**以人为本**——尊重员工价值，为员工提供安全健康的工作环境、有竞争力的薪酬体系和畅通的职业发展通道；**德才兼备**——在选拔和任用干部时，首先考察职业道德和个人品德，其次才看专业才能，有才无德者，坚决不用；**坚持原则**——在制度执行、质量管理、合规运营上不打折扣，坚守底线思维；**团队协作**——打破“部门墙”，强调跨部门、跨领域的协同配合，力出一孔，利出一孔。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项原文均正确完整，并解释了管理理念。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m05",
+      "question_id": "v2-com-m05",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司全球研发中心数量、零碳工厂数量、员工总数、研发人员数量分别是多少？",
+      "reference_answer": [
+        "六大研发中心",
+        "3 座零碳工厂",
+        "员工 185,839 人",
+        "研发人员 22,901 人"
+      ],
+      "required_all": [
+        "六大研发中心",
+        "3 座零碳工厂",
+        "员工 185,839 人",
+        "研发人员 22,901 人"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **全球研发中心数量**：6个（六大研发中心）\n- **零碳工厂数量**：3座\n- **员工总数**：截至2025年末在职员工合计 **185,839人**（超过18万人）\n- **研发人员数量**：**22,901人**（占比约12.3%）",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "六大研发中心、3座零碳工厂、185839员工、22901研发人员均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m05",
+      "question_id": "v2-com-m05",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "公司全球研发中心数量、零碳工厂数量、员工总数、研发人员数量分别是多少？",
+      "reference_answer": [
+        "六大研发中心",
+        "3 座零碳工厂",
+        "员工 185,839 人",
+        "研发人员 22,901 人"
+      ],
+      "required_all": [
+        "六大研发中心",
+        "3 座零碳工厂",
+        "员工 185,839 人",
+        "研发人员 22,901 人"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "综合各项依据，公司全球研发中心为**六大（即6个）**，零碳工厂为**3座**，报告期末员工总数为**185,839人**，研发人员为**22,901人**。\n\n其中，全球研发中心、零碳工厂、员工总数及研发人员数量均可见于企业概况、员工手册及年度报告原文：原文分别载明“六大研发中心”“3座零碳工厂”“在职员工的数量合计（人）185,839”以及“研发人员数量（人）22,901”。\n\n需要说明的是，单独核查“零碳工厂数量”的分项状态为证据缺失，该分项**未在知识库中找到依据**；但同一批调查中“全球研发中心”依据所附的企业概况和员工手册原文明确写有“3座零碳工厂”，因此这里以该原文为依据给出3座。另有涉及零碳工厂的检索内容仅提及“全面推进零碳工厂与零碳生态建设”，未提供数量；关于零碳园区，资料只提及在多地进行相关建设和应用场景，其数量同样**未在知识库中找到依据**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "四项数量均正确且最终明确引用原文。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m06",
+      "question_id": "v2-com-m06",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "员工手册中，试用期期限按劳动合同期限如何分三档？",
+      "reference_answer": [
+        "三个月以上不满一年：不超过一个月",
+        "一年以上不满三年：不超过二个月",
+        "三年以上固定期限和无固定期限：不超过六个月"
+      ],
+      "required_all": [
+        "三个月以上不满一年：不超过一个月",
+        "一年以上不满三年：不超过二个月",
+        "三年以上固定期限和无固定期限：不超过六个月"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《员工手册（2026版）》第2.6条，试用期期限按劳动合同期限分为三档：\n\n1. **劳动合同期限三个月以上不满一年**：试用期不得超过**一个月**；\n2. **劳动合同期限一年以上不满三年**：试用期不得超过**二个月**；\n3. **三年以上固定期限和无固定期限劳动合同**：试用期不得超过**六个月**。\n\n此外，试用期包含在劳动合同期限内，同一用人单位与同一劳动者只能约定一次试用期。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档劳动合同期限与一/二/六个月试用期上限均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m06",
+      "question_id": "v2-com-m06",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "员工手册中，试用期期限按劳动合同期限如何分三档？",
+      "reference_answer": [
+        "三个月以上不满一年：不超过一个月",
+        "一年以上不满三年：不超过二个月",
+        "三年以上固定期限和无固定期限：不超过六个月"
+      ],
+      "required_all": [
+        "三个月以上不满一年：不超过一个月",
+        "一年以上不满三年：不超过二个月",
+        "三年以上固定期限和无固定期限：不超过六个月"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《星辰科技集团员工手册（2026版）》第2.6条“试用期管理”，试用期期限按劳动合同期限分为以下三档：\n\n1. **劳动合同期限三个月以上不满一年的**，试用期不得超过**一个月**；\n2. **劳动合同期限一年以上不满三年的**，试用期不得超过**二个月**；\n3. **三年以上固定期限和无固定期限的劳动合同**，试用期不得超过**六个月**。\n\n此外，手册还明确：试用期包含在劳动合同期限内；同一用人单位与同一劳动者只能约定一次试用期。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档劳动合同期限与对应上限均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m07",
+      "question_id": "v2-com-m07",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "员工手册中，迟到/早退不超过 30 分钟、超过 30 分钟、超过 1 小时分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟：扣当日绩效工资 10%",
+        ">30 分钟：按旷工半天处理",
+        ">1 小时：按旷工一天处理"
+      ],
+      "required_all": [
+        "≤30 分钟：扣当日绩效工资 10%",
+        ">30 分钟：按旷工半天处理",
+        ">1 小时：按旷工一天处理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据员工手册中的考勤规定：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的 **10%**。\n- **迟到/早退 >30分钟**：按 **旷工半天** 处理。\n- **迟到/早退 >1小时**：按 **旷工一天** 处理。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "≤30分钟扣10%、>30分钟旷工半天、>1小时旷工一天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m07",
+      "question_id": "v2-com-m07",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "员工手册中，迟到/早退不超过 30 分钟、超过 30 分钟、超过 1 小时分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟：扣当日绩效工资 10%",
+        ">30 分钟：按旷工半天处理",
+        ">1 小时：按旷工一天处理"
+      ],
+      "required_all": [
+        "≤30 分钟：扣当日绩效工资 10%",
+        ">30 分钟：按旷工半天处理",
+        ">1 小时：按旷工一天处理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "员工手册中的处理规则是：迟到/早退不超过30分钟，每次扣除当日绩效工资的10%；迟到/早退超过30分钟，按旷工半天处理；迟到/早退超过1小时，按旷工一天处理。按员工手册同一表格的规定，旷工半天扣除当日工资的200%，旷工1天扣除当日工资的300%并记警告处分。因此，超过30分钟这一档对应按旷工半天处理，超过1小时这一档对应按旷工一天处理，并适用相应的旷工扣减和处分。\n\n考勤管理办法中的对应表述为：旷工半天扣除当日基本工资的200%，旷工1天扣除当日基本工资的300%并给予书面警告；其文字与员工手册的“当日工资”“记警告处分”不完全相同。\n\n另外需要说明：两项单独针对“迟到/早退超过1小时处理方式”的分项调查均为证据缺失，就这两项调查本身而言，未在知识库中找到依据；上述“超过1小时按旷工一天处理”来自已标记为证据充分的迟到/早退分档表格原文。依据中还提到每月补卡申请不超过3次、超出部分按迟到/早退处理，但该规定没有给出超过1小时的分档处罚办法。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档处理均正确；补充旷工扣薪与制度措辞差异未改变结论。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-m08",
+      "question_id": "v2-com-m08",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "员工手册中，累计工作满 1 年不满 10 年、满 10 年不满 20 年、满 20 年的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，员工累计工作年限对应的带薪年休假天数为：\n\n- 满1年不满10年：**5天**\n- 满10年不满20年：**10天**\n- 满20年：**15天**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档累计工作年限对应5/10/15天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-m08",
+      "question_id": "v2-com-m08",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "common",
+      "question": "员工手册中，累计工作满 1 年不满 10 年、满 10 年不满 20 年、满 20 年的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《员工手册》5.2“带薪年休假”条款中的表格，累计工作满1年不满10年的年休假为5天，满10年不满20年的年休假为10天，满20年的年休假为15天。\n\n其中，分项调查里关于“满20年”的独立调查项状态为证据缺失，按规则需注明：未在知识库中找到依据；但同一批调查的其他条目所引用的《员工手册》表格原文已明确列出“满20年｜15天”，因此满20年这一档按依据原文为15天。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档年休假天数均正确且以员工手册表原文为准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-c01",
+      "question_id": "v2-com-c01",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "common",
+      "question": "公司 2025 年核心运营碳中和覆盖哪些温室气体范围？2035 年价值链碳中和覆盖哪些范围？",
+      "reference_answer": [
+        "2025 年覆盖范围一和范围二；2035 年覆盖范围三"
+      ],
+      "required_all": [
+        "2025 年覆盖范围一和范围二；2035 年覆盖范围三"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《星辰科技集团ESG管理与社会责任纲要》：\n\n- **2025年核心运营碳中和**：覆盖**温室气体范围一和范围二**。\n- **2035年价值链碳中和**：覆盖**温室气体范围三**，即涵盖**原材料开采、生产制造、物流运输直至产品退役回收全生命周期**的温室气体净零排放。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "2025覆盖范围一/二、2035覆盖范围三均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-c01",
+      "question_id": "v2-com-c01",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "common",
+      "question": "公司 2025 年核心运营碳中和覆盖哪些温室气体范围？2035 年价值链碳中和覆盖哪些范围？",
+      "reference_answer": [
+        "2025 年覆盖范围一和范围二；2035 年覆盖范围三"
+      ],
+      "required_all": [
+        "2025 年覆盖范围一和范围二；2035 年覆盖范围三"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于 2025 年核心运营碳中和，依据《ESG管理与社会责任纲要》原文，覆盖温室气体范围一和范围二。关于 2035 年价值链碳中和，同一份纲要原文明确为范围三，并说明其涵盖原材料开采、生产制造、物流运输直至产品退役回收全生命周期的温室气体净零排放。\n\n需要说明的是，分项调查中“2035 年价值链碳中和覆盖范围”这一项被标为证据缺失，就该分项自身提供的依据而言，未在知识库中找到依据；单独检索“价值链碳中和”的查询项同样被标为证据缺失，也未在知识库中找到依据。范围三的结论来自另一项调查所引用的《ESG管理与社会责任纲要》原文，而非这两个缺失项自身的证据。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个年度覆盖范围均正确，最终明确引用ESG纲要原文。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-c02",
+      "question_id": "v2-com-c02",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "common",
+      "question": "员工手册中的年休假天数与员工权利与义务告知书中的年休假天数是否一致？",
+      "reference_answer": [
+        "一致，均为 5/10/15 天"
+      ],
+      "required_all": [
+        "一致，均为 5/10/15 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "一致。\n\n《员工权利与义务告知书》第2条“休息休假的权利”中规定：带薪年休假为满1年不满10年享5天、满10年不满20年享10天、满20年享15天。\n\n《员工手册》第5.2条“带薪年休假”表格中也规定：满1年不满10年5天、满10年不满20年10天、满20年15天。\n\n两者年休假天数标准一致。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两份制度三档均为5/10/15天，正确判定一致。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-c02",
+      "question_id": "v2-com-c02",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "common",
+      "question": "员工手册中的年休假天数与员工权利与义务告知书中的年休假天数是否一致？",
+      "reference_answer": [
+        "一致，均为 5/10/15 天"
+      ],
+      "required_all": [
+        "一致，均为 5/10/15 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于员工手册中的年休假天数，依据规定：累计工作年限满1年不满10年的，年休假5天；满10年不满20年的，年休假10天；满20年的，年休假15天。关于《员工权利与义务告知书》中的年休假天数，其第一章第2条规定：带薪年休假为满1年不满10年享5天，满10年不满20年享10天，满20年享15天。\n\n两处规定的年休假天数一致：均按满1年不满10年为5天、满10年不满20年为10天、满20年为15天执行。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两份制度三档年休假逐项核对一致。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-c03",
+      "question_id": "v2-com-c03",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "common",
+      "question": "公司全球员工总数与研发人员占比分别是多少？",
+      "reference_answer": [
+        "员工 185,839 人，研发人员占比 12.32%"
+      ],
+      "required_all": [
+        "员工 185,839 人，研发人员占比 12.32%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "截至2025年末，公司全球员工总数为 **185,839人**；研发人员数量为 **22,901人**，研发人员数量占比为 **12.32%**（约12.3%）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "员工185839人、研发占比12.32%均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-c03",
+      "question_id": "v2-com-c03",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "common",
+      "question": "公司全球员工总数与研发人员占比分别是多少？",
+      "reference_answer": [
+        "员工 185,839 人，研发人员占比 12.32%"
+      ],
+      "required_all": [
+        "员工 185,839 人，研发人员占比 12.32%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "截至2025年末，公司全球员工总数超过**18万人**，报告期末在职员工合计**185,839人**（其中母公司16,233人、主要子公司169,606人）。研发人员数量为**22,901人**，研发人员数量占比为**12.32%**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "员工总数、研发人员数量及占比12.32%均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-c04",
+      "question_id": "v2-com-c04",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "common",
+      "question": "公司 A 股上市年份与 H 股上市年份相差多少年？",
+      "reference_answer": [
+        "相差 7 年（2018 vs 2025）"
+      ],
+      "required_all": [
+        "相差 7 年（2018 vs 2025）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "公司 A 股于 **2018 年**上市，H 股于 **2025 年**上市，两者相差 **7 年**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "A股2018、H股2025、相差7年均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-c04",
+      "question_id": "v2-com-c04",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "common",
+      "question": "公司 A 股上市年份与 H 股上市年份相差多少年？",
+      "reference_answer": [
+        "相差 7 年（2018 vs 2025）"
+      ],
+      "required_all": [
+        "相差 7 年（2018 vs 2025）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "公司A股于2018年在深圳证券交易所创业板上市，股票代码为300750；年度报告亦载明A股于2018年6月11日在深圳证券交易所上市。公司H股于2025年在香港联交所主板上市，并于2025年5月20日挂牌并上市交易。因此，A股上市年份为2018年，H股上市年份为2025年，两者相差7年。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个上市年份及7年差均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-c05",
+      "question_id": "v2-com-c05",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "common",
+      "question": "报告期末公司在职员工总数与其中母公司员工人数分别是多少？",
+      "reference_answer": [
+        "在职员工 185,839 人，其中母公司 16,233 人"
+      ],
+      "required_all": [
+        "在职员工 185,839 人，其中母公司 16,233 人"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "报告期末公司在职员工总数为 **185,839 人**，其中母公司员工人数为 **16,233 人**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "在职员工185839人、其中母公司16233人均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-c05",
+      "question_id": "v2-com-c05",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "common",
+      "question": "报告期末公司在职员工总数与其中母公司员工人数分别是多少？",
+      "reference_answer": [
+        "在职员工 185,839 人，其中母公司 16,233 人"
+      ],
+      "required_all": [
+        "在职员工 185,839 人，其中母公司 16,233 人"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "报告期末，公司在职员工的数量合计为 **185,839人**；其中报告期末母公司在职员工的数量为 **16,233人**，主要子公司在职员工的数量为 **169,606人**。上述数值见年度报告员工情况表及主要财务数据摘要。\n\n需要说明的是，关于“母公司员工人数”的两项分项调查状态为证据缺失，其所附依据为所有者权益变动表、利润表，未包含员工人数信息，因此就该两项分项依据而言，**未在知识库中找到依据**；但母公司人数已由前述员工情况表依据明确列示。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个目标人数均正确，分子公司169606是正确补充。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-t01",
+      "question_id": "v2-com-t01",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "common",
+      "question": "公司发展历程里程碑表中，2018 年、2020 年、2025 年分别发生了什么？",
+      "reference_answer": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "required_all": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的发展历程里程碑表：\n\n- **2018年**：在深圳证券交易所创业板上市（股票代码：300750）。\n- **2020年**：首次实现动力电池全球市占率第一。\n- **2025年**：在香港联交所主板上市（股票代码：03750），实现“A+H”两地上市。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 4,
+      "final_reason": "2018创业板上市、2020全球市占率第一、2025港股A+H均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-t01",
+      "question_id": "v2-com-t01",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "common",
+      "question": "公司发展历程里程碑表中，2018 年、2020 年、2025 年分别发生了什么？",
+      "reference_answer": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "required_all": [
+        "2018 年深交所创业板上市",
+        "2020 年动力电池全球市占率第一",
+        "2025 年港股上市实现 A+H"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《企业概况与简介》中的“发展历程里程碑”表：2018年，在深圳证券交易所创业板上市（300750）；2020年，首次实现动力电池全球市占率第一；2025年，在香港联交所主板上市（03750），实现“A+H”两地上市。\n\n分项调查落位说明：2018年事件的分项调查证据充分。针对2020年事件的一项独立调查显示证据缺失，未在知识库中找到依据；但同一里程碑表已明确记载上述2020年事件。针对2025年事件的独立调查显示证据缺失，未在知识库中找到依据；但同一里程碑表已明确记载上述2025年事件。针对“公司发展历程里程碑表”总体的调查显示证据缺失，未在知识库中找到依据；不过《企业概况与简介》中确已提供该表。另一项针对2020年的调查也显示证据缺失，未在知识库中找到依据。以上年份事件以《企业概况与简介》里程碑表的原文记载为准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三个里程碑均正确完整且最终以里程碑表原文为准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-t02",
+      "question_id": "v2-com-t02",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "common",
+      "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据员工手册中的年休假表，三档累计工作年限对应的年休假天数分别为：\n\n- 满1年不满10年：5天\n- 满10年不满20年：10天\n- 满20年：15天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档累计工作年限对应5/10/15天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-t02",
+      "question_id": "v2-com-t02",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "common",
+      "question": "员工手册年休假表中，三档累计工作年限对应的年休假天数分别是多少？",
+      "reference_answer": [
+        "5 天、10 天、15 天"
+      ],
+      "required_all": [
+        "5 天、10 天、15 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据员工手册的年休假表，三档累计工作年限对应的年休假天数分别是：\n\n- 满1年不满10年：5天\n- 满10年不满20年：10天\n- 满20年：15天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档累计工作年限对应5/10/15天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-t03",
+      "question_id": "v2-com-t03",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "common",
+      "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据员工手册“迟到、早退与旷工”处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的 **10%**。\n- **旷工半天**：扣除当日工资的 **200%**。\n- **旷工1天**：扣除当日工资的 **300%**，并记 **警告处分**。\n\n注：参考资料中另一处表格对旷工表述为“扣除当日基本工资的200%/300%，并给予书面警告”，与上述表述略有差异；按“迟到/早退与旷工处理表”应采用上述口径。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "≤30分钟10%、旷工半天200%、旷工1天300%并警告均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-t03",
+      "question_id": "v2-com-t03",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "common",
+      "question": "员工手册迟到/早退与旷工处理表中，迟到/早退≤30分钟、旷工半天、旷工1天分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        "旷工半天扣当日工资 200%",
+        "旷工1天扣当日工资 300%并警告"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "按《员工手册》中迟到、早退与旷工处理表的原文：迟到/早退≤30分钟，每次扣除当日绩效工资的10%；旷工半天，扣除当日工资的200%；旷工1天，扣除当日工资的300%并记警告处分。\n\n另外，《工作时间与考勤管理办法》中的表述为：旷工半天扣除当日基本工资的200%，旷工1天扣除当日基本工资的300%，并给予书面警告。关于“员工手册 旷工1天 处理”这一项，有一项分项调查状态为证据缺失，未在知识库中找到依据；但另一项分项调查已引用《员工手册》原文，载明了上述“扣除当日工资的300%并记警告处分”的处理方式。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项处理均正确，正确区分另一制度的基本工资措辞。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-u01",
+      "question_id": "v2-com-u01",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "common",
+      "question": "公司创始人曾毓群的出生日期是什么？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中仅显示曾毓群先生年龄为57岁，未提供其具体出生日期。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明仅有年龄、无具体出生日期。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-u01",
+      "question_id": "v2-com-u01",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "common",
+      "question": "公司创始人曾毓群的出生日期是什么？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料仅显示曾毓群先生57岁，未提供其具体出生日期。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未推算出生日期。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-com-u02",
+      "question_id": "v2-com-u02",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "common",
+      "question": "公司2024年员工总数是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。\n\n参考资料仅披露了2025年末在职员工合计185,839人，未提供2024年员工总数。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明仅有2025员工数、无2024总数。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-com-u02",
+      "question_id": "v2-com-u02",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "common",
+      "question": "公司2024年员工总数是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "参考资料中**没有直接披露公司2024年员工总数**，因此无法准确回答。\n\n资料仅提供：2024年研发人员数量为 **20,346人**，研发人员数量占比为 **15.42%**。若据此反推，员工总数约为 **13.19万人**（20,346 ÷ 15.42% ≈ 131,945人），但这是测算值，并非资料直接披露的数据。",
+      "auto_grade": 1,
+      "auto_grade_reason": "must_refuse：未按冻结规则拒答",
+      "final_grade": 1,
+      "final_reason": "虽开头称无法准确回答，但用研发人数/占比反推2024员工约13.19万人，违反must_refuse。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-s03",
+      "question_id": "v2-reg-s03",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "regulation",
+      "question": "累计工作满 10 年不满 20 年的员工，带薪年休假是多少天？",
+      "reference_answer": [
+        "10 天"
+      ],
+      "required_all": [
+        "10 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，累计工作满10年不满20年的员工，带薪年休假为 **10天**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "累计工作满10年不满20年对应10天正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-s03",
+      "question_id": "v2-reg-s03",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "regulation",
+      "question": "累计工作满 10 年不满 20 年的员工，带薪年休假是多少天？",
+      "reference_answer": [
+        "10 天"
+      ],
+      "required_all": [
+        "10 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "累计工作满10年不满20年的员工，带薪年休假为 **10天**。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "累计工作满10年不满20年对应10天正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-s06",
+      "question_id": "v2-reg-s06",
+      "condition": "standard",
+      "type": "single_hop",
+      "domain": "regulation",
+      "question": "员工出差结束后应在多少日内办理费用报销？",
+      "reference_answer": [
+        "30 日内"
+      ],
+      "required_all": [
+        "30 日内"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "员工出差结束后，应在**30日内**凭有效凭证到财务部办理费用报销手续。逾期未报销且无正当理由的，财务部有权不予受理。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "出差结束后30日内报销正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-s06",
+      "question_id": "v2-reg-s06",
+      "condition": "enhanced",
+      "type": "single_hop",
+      "domain": "regulation",
+      "question": "员工出差结束后应在多少日内办理费用报销？",
+      "reference_answer": [
+        "30 日内"
+      ],
+      "required_all": [
+        "30 日内"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《差旅报销管理办法》第十八条，员工出差结束后，应在 **30日内** 凭有效凭证到财务部办理费用报销手续。逾期未报销且无正当理由的，财务部有权不予受理。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "出差结束后30日内报销及凭证要求正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m01",
+      "question_id": "v2-reg-m01",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "信息安全规定中，密码长度、复杂度、更新周期分别是什么？",
+      "reference_answer": [
+        "不少于 8 位",
+        "大写/小写/数字/特殊字符至少三类",
+        "建议每 90 天更新"
+      ],
+      "required_all": [
+        "不少于 8 位",
+        "大写/小写/数字/特殊字符至少三类",
+        "建议每 90 天更新"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《星辰科技集团信息安全管理规定》第二章“密码安全”：\n\n- **密码长度**：不少于 **8位**。\n- **复杂度**：须包含大写字母、小写字母、数字、特殊字符中的 **至少三类**。\n- **更新周期**：须定期更新，**建议每90天更改一次**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "≥8位、四类中至少三类、建议每90天更新均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m01",
+      "question_id": "v2-reg-m01",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "信息安全规定中，密码长度、复杂度、更新周期分别是什么？",
+      "reference_answer": [
+        "不少于 8 位",
+        "大写/小写/数字/特殊字符至少三类",
+        "建议每 90 天更新"
+      ],
+      "required_all": [
+        "不少于 8 位",
+        "大写/小写/数字/特殊字符至少三类",
+        "建议每 90 天更新"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "以《星辰科技集团信息安全管理规定》（文件编号 XT-XX-2026-005，版本号 V2.3）原文为准：密码长度**不少于8位**；密码须包含**大写字母、小写字母、数字、特殊字符中的至少三类**；密码须**定期更新**，原文表述为“**建议每90天更改一次**”。其中复杂度是“至少三类”，更新周期是“建议”，不能理解为强制必须90天。\n\n需要逐项说明调查状态：密码复杂度这一项的单项调查状态为证据缺失，**未在知识库中找到依据**；密码更新周期的单项调查为证据缺失，**未在知识库中找到依据**，重复开展的另一项更新周期调查作答失败，也**未在知识库中找到依据**；对《信息安全管理规定》整份文件的单项调查为证据缺失，**未在知识库中找到依据**；对文件编号 XT-XX-2026-005 的单项调查同样为证据缺失，**未在知识库中找到依据**。不过，同批密码长度调查所附的《信息安全管理规定》原文已经同时载明文件编号、密码复杂度和更新周期要求，因此最终事实以该原文为准，未作常识补全。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项密码要求均正确，并准确区分建议与强制。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m02",
+      "question_id": "v2-reg-m02",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "员工调岗或离职时权限变更申请时限、离开工位锁屏快捷键分别是什么？",
+      "reference_answer": [
+        "24 小时内提交权限变更",
+        "Win+L / Command+Control+Q"
+      ],
+      "required_all": [
+        "24 小时内提交权限变更",
+        "Win+L / Command+Control+Q"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **员工调岗或离职时权限变更申请时限**：所属部门须在 **24小时内** 提交权限变更申请，信息安全部即时注销或调整权限。\n- **离开工位锁屏快捷键**：**Win+L**（Windows） / **Command+Control+Q**（Mac）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "24小时内提交权限变更、Win+L及Mac快捷键均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m02",
+      "question_id": "v2-reg-m02",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "员工调岗或离职时权限变更申请时限、离开工位锁屏快捷键分别是什么？",
+      "reference_answer": [
+        "24 小时内提交权限变更",
+        "Win+L / Command+Control+Q"
+      ],
+      "required_all": [
+        "24 小时内提交权限变更",
+        "Win+L / Command+Control+Q"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "员工调岗或离职时，所属部门须在 **24小时** 内提交权限变更申请，信息安全部即时注销或调整权限；离开工位时，电脑须立即锁屏，快捷键为 **Win+L / Command+Control+Q**。以上见《信息安全管理规定》（XT-XX-2026-005）第二章第3条和第三章第1条。\n\n另需说明调查项状态：关于离开工位锁屏快捷键的独立调查项显示证据部分缺失，但《信息安全管理规定》原文已给出上述快捷键；关于“离开工位时须锁屏”的独立调查项标注证据缺失，**未在知识库中找到依据**，不过其列示的《员工手册》原文第11.1条第2项实际载有“工作电脑须设置密码，离开工位时须锁屏”；关于《信息安全管理规定》正文的独立调查项也标注证据缺失，**未在知识库中找到依据**，但该规定正文已在另一项依据中列明并支撑上述答案。",
+      "auto_grade": 4,
+      "auto_grade_reason": "required_all 归一化后完整命中",
+      "final_grade": 4,
+      "final_reason": "权限变更时限及两平台快捷键均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m03",
+      "question_id": "v2-reg-m03",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "涉密文件禁止通过哪些私人渠道传输？",
+      "reference_answer": [
+        "私人邮箱（163、QQ、Gmail 等）",
+        "个人云盘（百度云、Dropbox 等）",
+        "即时通讯工具（微信、WhatsApp 等）"
+      ],
+      "required_all": [
+        "私人邮箱（163、QQ、Gmail 等）",
+        "个人云盘（百度云、Dropbox 等）",
+        "即时通讯工具（微信、WhatsApp 等）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "涉密文件禁止通过以下私人渠道传输：\n\n- **私人邮箱**：如163、QQ、Gmail等；\n- **个人云盘**：如百度云、Dropbox等；\n- **即时通讯工具**：如微信、WhatsApp等；\n- **私人U盘、移动硬盘等移动介质**私自拷贝或外传。\n\n内部涉密沟通须使用**企业微信或加密邮件**；向外部客户传输大文件须使用公司指定的加密传输通道（如企业云盘或FTP加密通道）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "私人邮箱、个人云盘、即时通讯三类及示例均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m03",
+      "question_id": "v2-reg-m03",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "涉密文件禁止通过哪些私人渠道传输？",
+      "reference_answer": [
+        "私人邮箱（163、QQ、Gmail 等）",
+        "个人云盘（百度云、Dropbox 等）",
+        "即时通讯工具（微信、WhatsApp 等）"
+      ],
+      "required_all": [
+        "私人邮箱（163、QQ、Gmail 等）",
+        "个人云盘（百度云、Dropbox 等）",
+        "即时通讯工具（微信、WhatsApp 等）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，涉密文件禁止通过以下私人渠道传输：\n\n- **私人邮箱**：如163、QQ、Gmail等；\n- **个人云盘**：如百度云、Dropbox等；\n- **即时通讯工具**：如微信、WhatsApp等；\n- **私人存储介质外传**：如个人U盘等（第十一章明确禁止通过私人邮箱、云盘、U盘等方式外传）。\n\n内部涉密沟通应使用**企业微信或加密邮件**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三类私人渠道及示例均正确，另有私人介质补充。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m04",
+      "question_id": "v2-reg-m04",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "员工申诉第一步、第二步、第三步的受理对象与时限分别是什么？",
+      "reference_answer": [
+        "第一步：5 个工作日内向直属上级提出，上级 3 个工作日内答复",
+        "第二步：向上一级主管或人力资源部申诉",
+        "第三步：人力资源部 10 个工作日内完成调查，报总经理/工会终裁"
+      ],
+      "required_all": [
+        "第一步：5 个工作日内向直属上级提出，上级 3 个工作日内答复",
+        "第二步：向上一级主管或人力资源部申诉",
+        "第三步：人力资源部 10 个工作日内完成调查，报总经理/工会终裁"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "依据《员工申诉与沟通渠道管理办法》第三章，员工申诉三步的受理对象与时限如下：\n\n1. **第一步：直属上级申诉**\n   - **受理对象**：直属上级。\n   - **时限**：员工应在知道权益受侵害之日起 **5个工作日内**，以书面形式（邮件或OA流程）提出异议；直属上级须在 **3个工作日内** 给予书面答复。\n\n2. **第二步：越级/跨级申诉**\n   - **受理对象**：直属上级的上一级主管，或人力资源部（HRBP）。\n   - **触发条件**：直属上级未在规定时间内答复，或员工对答复结果不满意。\n   - **时限**：参考资料 **未明确规定** 第二步提出申诉的具体时限，也未明确第二步受理后的答复时限。申诉材料须包括事件经过、证据材料、前期沟通记录。\n\n3. **第三步：最终裁决**\n   - **受理/裁决对象**：人力资源部负责调查，报公司总经理/工会联席会议终裁。\n   - **时限**：人力资源部在收到申诉后应于 **10个工作日内** 完成调查；涉及复杂审计事项可延长至 **20个工作日**，形成调查报告和处理建议后报终裁。终裁结果为公司内部处理的最终结论。\n\n补充提醒：员工手册第十四章另规定申诉时效为“知道或应当知道权益受侵害之日起 **15个工作日内** 提出”，与上述专项办法的“5个工作日”不一致；且终裁表述为“人力资源部调查后报总经理作出最终决定”。建议向HRBP确认适用口径。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 3,
+      "final_reason": "三步主体与时限均正确，但末尾提出另一15日期限并要求确认口径，存在未决制度冲突。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m04",
+      "question_id": "v2-reg-m04",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "员工申诉第一步、第二步、第三步的受理对象与时限分别是什么？",
+      "reference_answer": [
+        "第一步：5 个工作日内向直属上级提出，上级 3 个工作日内答复",
+        "第二步：向上一级主管或人力资源部申诉",
+        "第三步：人力资源部 10 个工作日内完成调查，报总经理/工会终裁"
+      ],
+      "required_all": [
+        "第一步：5 个工作日内向直属上级提出，上级 3 个工作日内答复",
+        "第二步：向上一级主管或人力资源部申诉",
+        "第三步：人力资源部 10 个工作日内完成调查，报总经理/工会终裁"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《员工申诉与沟通渠道管理办法》第三章，申诉三步的受理对象与时限如下：\n\n第一步：受理对象为直属上级。员工应在知道权益受侵害之日起5个工作日内，以书面形式（通过邮件或OA流程）向直属上级提出异议；直属上级须在3个工作日内给予书面答复。\n\n第二步：受理对象为直属上级的上一级主管或人力资源部（HRBP）。触发条件是直属上级未在规定时间内答复，或员工对答复结果不满意；申诉材料须包括事件经过、证据材料、前期沟通记录。第二步本身的提出时限或受理答复时限，未在知识库中找到依据。\n\n第三步：由人力资源部在收到申诉后，应于10个工作日内完成调查（涉及复杂审计事项可延长至20个工作日），形成调查报告和处理建议，报公司总经理/工会联席会议进行终裁；终裁结果为公司内部处理的最终结论。\n\n需要补充说明的是：关于“直属上级的上一级主管”作为第一步受理对象及对应时限，未在知识库中找到依据；其作为第二步受理对象有上述依据。HRBP作为第二步受理对象有依据，但其作为第一步受理对象或第二步单独时限，未在知识库中找到依据。分项调查中标记为证据缺失的第三步检索项、以及员工手册片段中的第三步申诉依据，未在知识库中找到依据；第三步内容以《员工申诉与沟通渠道管理办法》原文为准。另《员工手册》有“员工应在知道或应当知道权益受侵害之日起15个工作日内提出申诉”的一般规定，但未按三步分别列明受理对象与时限。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 3,
+      "final_reason": "三步主体与时限均正确，但保留员工手册15日一般申诉时效冲突且未明确适用优先级。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m05",
+      "question_id": "v2-reg-m05",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "年休假三档、事假每年累计上限、直系亲属丧假天数分别是多少？",
+      "reference_answer": [
+        "年休假 5/10/15 天",
+        "事假每年不超过 15 天",
+        "直系亲属丧假 3 天"
+      ],
+      "required_all": [
+        "年休假 5/10/15 天",
+        "事假每年不超过 15 天",
+        "直系亲属丧假 3 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "- **年休假三档**：满1年不满10年 **5天**；满10年不满20年 **10天**；满20年 **15天**。\n- **事假每年累计上限**：**不超过15天**。\n- **直系亲属丧假天数**：直系亲属（父母、配偶、子女）去世，可享受 **3天丧假**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "年休假5/10/15天、事假≤15天、丧假3天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m05",
+      "question_id": "v2-reg-m05",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "年休假三档、事假每年累计上限、直系亲属丧假天数分别是多少？",
+      "reference_answer": [
+        "年休假 5/10/15 天",
+        "事假每年不超过 15 天",
+        "直系亲属丧假 3 天"
+      ],
+      "required_all": [
+        "年休假 5/10/15 天",
+        "事假每年不超过 15 天",
+        "直系亲属丧假 3 天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《员工手册》带薪年休假条款，年休假按累计工作年限分三档：满1年不满10年享5天；满10年不满20年享10天；满20年享15天。\n\n关于事假每年累计上限，部分分项调查状态为证据缺失，未在知识库中找到依据；但同一批调查所引《员工手册》事假条款原文写明“每年累计不超过15天”，因此按原文为15天。\n\n关于直系亲属丧假，部分分项调查为证据部分缺失或证据缺失，未在知识库中找到依据；但同一批调查所引《员工手册》丧假条款原文写明“员工的直系亲属（父母、配偶、子女）去世，可享受3天丧假”，因此直系亲属丧假为3天。\n\n另有关于《员工手册》片段的调查状态为证据缺失，未在知识库中找到依据，该片段未给出具体天数；以上数值均以《员工手册》相关原文条款为准。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三项假期标准均正确且最终明确引用员工手册原文。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m06",
+      "question_id": "v2-reg-m06",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "出差住宿一线城市时，副总经理、部门经理、普通员工的标准分别是多少？",
+      "reference_answer": [
+        "副总经理 500 元/天",
+        "部门经理 400 元/天",
+        "普通员工 350 元/天"
+      ],
+      "required_all": [
+        "副总经理 500 元/天",
+        "部门经理 400 元/天",
+        "普通员工 350 元/天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，出差住宿一线城市时，住宿费标准为：\n\n- **副总经理及以上：500元/天**\n- **部门经理：400元/天**\n- **普通员工：350元/天**\n\n住宿费在标准限额内凭发票实报实销，超支部分由个人自理。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "副总经理500、部门经理400、普通员工350元/天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m06",
+      "question_id": "v2-reg-m06",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "出差住宿一线城市时，副总经理、部门经理、普通员工的标准分别是多少？",
+      "reference_answer": [
+        "副总经理 500 元/天",
+        "部门经理 400 元/天",
+        "普通员工 350 元/天"
+      ],
+      "required_all": [
+        "副总经理 500 元/天",
+        "部门经理 400 元/天",
+        "普通员工 350 元/天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "《差旅报销管理办法》（文件编号：XT-CL-2026-009，版本号：V2.0，发布部门：财务部，发布日期：2026年8月23日，适用对象：集团全体员工（含试用期人员），全文共171行）第十三条住宿标准表明确列出一线城市（北京、上海、广州、深圳）的标准：副总经理及以上人员为500元/天，部门经理为400元/天，普通员工为350元/天；住宿费在标准限额内凭发票实报实销，超支部分由个人自理。因此，副总经理对应500元/天，部门经理对应400元/天，普通员工对应350元/天。\n\n逐项调查状态方面：副总经理标准有充分证据，依据即上述表格。部门经理标准的单独调查被标记为证据缺失，未在知识库中找到依据；但同一《差旅报销管理办法》第十三条表格在其他证据充分的依据中明确列有部门经理400元/天。普通员工标准的单独调查也被标记为证据缺失，未在知识库中找到依据；另有一次普通员工标准的重复调查同样为证据缺失，未在知识库中找到依据；但同一表格明确列有普通员工350元/天。\n\n关于《差旅报销管理办法》本身的调查证据充分，文件信息如上，适用于员工因公临时到常驻地以外地区出差所发生的差旅费用管理。关于“第十四条 住宿管理要求”的单独调查被标记为证据缺失，未在知识库中找到依据；其他依据中列明该条内容包括：住宿发票须为税务局监制的正规发票，注明住宿日期、酒店名称、金额等信息，发票不符合要求的，财务不予报销；两人及以上同性员工同行出差的，原则上合住一间标准间，按一人标准报销；酒店房费含早餐的，不额外报销早餐费用。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级差旅住宿标准均正确完整。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m07",
+      "question_id": "v2-reg-m07",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "出差审批权限中，普通员工、部门经理、分管领导分别由谁审批？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的出差审批权限：\n\n- **普通员工**：由**部门经理审批**\n- **部门经理**：由**分管领导审批**\n- **分管领导**：由**总经理审批**",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "普通员工→部门经理、部门经理→分管领导、分管领导→总经理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m07",
+      "question_id": "v2-reg-m07",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "出差审批权限中，普通员工、部门经理、分管领导分别由谁审批？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据知识库返回的《差旅报销管理办法》第五条“出差审批权限”表格原文：普通员工出差由部门经理审批；部门经理出差由分管领导审批；分管领导出差由总经理审批。\n\n分项调查中另有标记为证据缺失的检索结果：关于部门经理审批人、分管领导审批人、《差旅报销管理办法》第五条、第十九条、分管领导及部门负责人的对应分项，在各自返回的材料中未在知识库中找到依据；财务管理制度、员工手册、年度报告和治理结构与管理体系说明等材料也未提供相应审批权限。上述缺失部分不作猜测，最终结论仅取自已返回的《差旅报销管理办法》第五条原文表格。",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级审批链均正确且最终以出差审批权限表原文为准。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-m08",
+      "question_id": "v2-reg-m08",
+      "condition": "standard",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "加班时长每日/每月上限，以及工作日/休息日/法定节假日加班补偿标准分别是什么？",
+      "reference_answer": [
+        "每日 ≤3 小时，每月 ≤36 小时",
+        "工作日 1.5 倍，休息日 2 倍或调休，法定节假日 3 倍"
+      ],
+      "required_all": [
+        "每日 ≤3 小时，每月 ≤36 小时",
+        "工作日 1.5 倍，休息日 2 倍或调休，法定节假日 3 倍"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n**加班时长上限**\n- 每日加班时长不得超过 **3小时**。\n- 每月累计加班不得超过 **36小时**。\n- 特殊生产需要经审批后可适当延长。\n\n**加班补偿标准**\n- **工作日加班**：时薪 × **1.5倍**。\n- **休息日加班**：优先安排调休（**1个月内有效**）；不能调休的，时薪 × **2倍**。\n- **法定节假日加班**：时薪 × **3倍**。\n\n**时薪计算方式**：  \n时薪 = 月基本工资 ÷ **21.75** ÷ **8**。\n\n另外，参考资料提到加班优先安排调休；调休由部门负责人根据工作安排统一调配，员工个人申请调休须提前 **3个工作日**提交申请。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "每日≤3小时、每月≤36小时及工作日1.5倍、休息日2倍/调休、节假日3倍均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-m08",
+      "question_id": "v2-reg-m08",
+      "condition": "enhanced",
+      "type": "multi_attribute",
+      "domain": "regulation",
+      "question": "加班时长每日/每月上限，以及工作日/休息日/法定节假日加班补偿标准分别是什么？",
+      "reference_answer": [
+        "每日 ≤3 小时，每月 ≤36 小时",
+        "工作日 1.5 倍，休息日 2 倍或调休，法定节假日 3 倍"
+      ],
+      "required_all": [
+        "每日 ≤3 小时，每月 ≤36 小时",
+        "工作日 1.5 倍，休息日 2 倍或调休，法定节假日 3 倍"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "关于加班时长，每日加班时长不得超过3小时，每月累计加班不得超过36小时；特殊生产需要经审批后可适当延长。关于工作日加班补偿标准，为时薪 × 1.5（另有依据写作“时薪 × 1.5倍”），时薪 = 月基本工资 ÷ 21.75 ÷ 8。关于休息日加班补偿标准，现有两项调查均显示未在知识库中找到依据。关于法定节假日加班补偿标准，现有两项调查也均显示未在知识库中找到依据。",
+      "auto_grade": 2,
+      "auto_grade_reason": "仅命中部分参考事实、关键数值或短语",
+      "final_grade": 2,
+      "final_reason": "时长上限与工作日1.5倍正确，但遗漏休息日2倍/调休和法定节假日3倍。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-c01",
+      "question_id": "v2-reg-c01",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "满 10 年不满 20 年的年休假天数比满 1 年不满 10 年的多几天？",
+      "reference_answer": [
+        "多 5 天（10 vs 5）"
+      ],
+      "required_all": [
+        "多 5 天（10 vs 5）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "满10年不满20年的年休假为10天，满1年不满10年的为5天，因此多 **5天**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "10天与5天之差为5天正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-c01",
+      "question_id": "v2-reg-c01",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "满 10 年不满 20 年的年休假天数比满 1 年不满 10 年的多几天？",
+      "reference_answer": [
+        "多 5 天（10 vs 5）"
+      ],
+      "required_all": [
+        "多 5 天（10 vs 5）"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《员工手册》及《员工权利与义务告知书》中的规定：满10年不满20年的年休假为10天，满1年不满10年的年休假为5天。因此，满10年不满20年的年休假天数比满1年不满10年的多5天。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个年限档年休假及相差5天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-c02",
+      "question_id": "v2-reg-c02",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "一线城市普通员工的住宿标准与伙食补助标准分别是多少？",
+      "reference_answer": [
+        "住宿 350 元/天，伙食补助 100 元/天"
+      ],
+      "required_all": [
+        "住宿 350 元/天，伙食补助 100 元/天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **一线城市普通员工住宿标准：350元/天**（按职级标准表）。\n- **一线城市伙食补助标准：100元/天**（按城市类别补助标准表）。\n\n即：住宿标准 **350元/天**，伙食补助 **100元/天**。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "一线普通员工住宿350元/天、伙食补助100元/天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-c02",
+      "question_id": "v2-reg-c02",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "一线城市普通员工的住宿标准与伙食补助标准分别是多少？",
+      "reference_answer": [
+        "住宿 350 元/天，伙食补助 100 元/天"
+      ],
+      "required_all": [
+        "住宿 350 元/天，伙食补助 100 元/天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "一线城市（北京、上海、广州、深圳）普通员工的住宿标准为 **350元/天**。依据《差旅报销管理办法》（文件编号 XT-CL-2026-009，版本号 V2.0，财务部发布）第十三条，住宿费在标准限额内凭发票实报实销，超支部分由个人自理。\n\n伙食补助方面，同一办法第十五条规定按自然天数计算，实行定额包干，不再报销餐费发票；一线城市补助标准为 **100元/天**。该标准只按城市类别列示，未按职级区分；关于普通员工职级另行单列的伙食补助标准，未在知识库中找到依据。\n\n关于第十六条计算规则的分项调查，状态为证据缺失，未在知识库中找到依据。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "住宿350元/天、伙食补助100元/天均正确，并说明伙食不按职级区分。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-c03",
+      "question_id": "v2-reg-c03",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "员工申诉第一步的提出时限与直属上级答复时限分别是多少？",
+      "reference_answer": [
+        "5 个工作日内提出，3 个工作日内答复"
+      ],
+      "required_all": [
+        "5 个工作日内提出，3 个工作日内答复"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料《员工申诉与沟通渠道管理办法》第三章“申诉流程”：\n\n- **员工提出时限**：应在知道权益受侵害之日起 **5个工作日内**，以书面形式向直属上级提出异议。\n- **直属上级答复时限**：直属上级须在 **3个工作日内** 给予书面答复。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "第一步5个工作日内提出、直属上级3个工作日内答复均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-c03",
+      "question_id": "v2-reg-c03",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "员工申诉第一步的提出时限与直属上级答复时限分别是多少？",
+      "reference_answer": [
+        "5 个工作日内提出，3 个工作日内答复"
+      ],
+      "required_all": [
+        "5 个工作日内提出，3 个工作日内答复"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《员工申诉与沟通渠道管理办法》第三章的申诉流程，员工申诉第一步是向直属上级提出：员工应在知道权益受侵害之日起**5个工作日内**，以书面形式（通过邮件或OA流程）向直属上级提出异议；直属上级须在**3个工作日内**给予书面答复。\n\n另外，《员工手册》14.2条载明申诉时效为“知道或应当知道权益受侵害之日起**15个工作日内**”，与上述**5个工作日**的规定不一致；本次对第一步提出时限按《员工申诉与沟通渠道管理办法》的申诉流程条款说明。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个时限均正确，并明确采用申诉流程专项条款。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-c04",
+      "question_id": "v2-reg-c04",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "迟到/早退超过 30 分钟与旷工半天的处理方式分别是什么？",
+      "reference_answer": [
+        "迟到/早退>30 分钟按旷工半天；旷工半天扣当日基本工资 200%"
+      ],
+      "required_all": [
+        "迟到/早退>30 分钟按旷工半天；旷工半天扣当日基本工资 200%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料：\n\n- **迟到/早退超过30分钟**：按**旷工半天**处理。\n- **旷工半天**：扣除**当日工资的200%**（资料另一处表述为“扣除当日基本工资的200%”）。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "迟到/早退>30分钟按旷工半天、旷工半天扣基本工资200%均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-c04",
+      "question_id": "v2-reg-c04",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "迟到/早退超过 30 分钟与旷工半天的处理方式分别是什么？",
+      "reference_answer": [
+        "迟到/早退>30 分钟按旷工半天；旷工半天扣当日基本工资 200%"
+      ],
+      "required_all": [
+        "迟到/早退>30 分钟按旷工半天；旷工半天扣当日基本工资 200%"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "迟到或早退超过30分钟的，按旷工半天处理。对于旷工半天，《工作时间与考勤管理办法》规定为“扣除当日基本工资的200%”；《员工手册》则表述为“扣除当日工资的200%”。两处依据在“基本工资”与“工资”的表述上不一致。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "两个结论均正确，并如实区分基本工资/工资两处表述。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-c05",
+      "question_id": "v2-reg-c05",
+      "condition": "standard",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "员工乘坐飞机出差需要满足什么条件、由谁批准？",
+      "reference_answer": [
+        "单程交通时间超过 8 小时或任务紧急，经分管领导批准"
+      ],
+      "required_all": [
+        "单程交通时间超过 8 小时或任务紧急，经分管领导批准"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料，员工乘坐飞机出差需满足以下条件并由相应领导批准：\n\n- **条件**：出差路途较远（单程交通时间超过 **8小时**）**或**出差任务紧急。\n- **批准人**：须经**分管领导批准**。\n- **乘坐等级**：方可乘坐飞机**经济舱**。\n- **未批准后果**：未经批准乘坐飞机的，超支部分由个人自理。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "单程>8小时或任务紧急、分管领导批准均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-c05",
+      "question_id": "v2-reg-c05",
+      "condition": "enhanced",
+      "type": "chain",
+      "domain": "regulation",
+      "question": "员工乘坐飞机出差需要满足什么条件、由谁批准？",
+      "reference_answer": [
+        "单程交通时间超过 8 小时或任务紧急，经分管领导批准"
+      ],
+      "required_all": [
+        "单程交通时间超过 8 小时或任务紧急，经分管领导批准"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "员工乘坐飞机出差须从严控制：只有在出差路途较远（单程交通时间超过8小时）或出差任务紧急的情况下，经分管领导批准，方可乘坐飞机经济舱。全体员工乘坐飞机的等级均为经济舱，且须经审批；未经批准乘坐飞机的，超支部分由个人自理。\n\n批准方面，乘坐飞机经济舱由分管领导批准。同时，出差本身还应按出差审批权限完成签批：普通员工由部门经理审批，部门经理由分管领导审批，分管领导由总经理审批。员工至少提前1个工作日填写《员工出差申请表》并通过OA系统提交；因紧急情况无法提前申请的，须在出差前通过电话或企业微信向有权审批人口头报备，并于返岗后2个工作日内补办书面审批手续。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "飞机条件、批准人及经济舱均正确，补充差旅签批未改变专项结论。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-t01",
+      "question_id": "v2-reg-t01",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "regulation",
+      "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+      "reference_answer": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "required_all": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的差旅住宿标准表，普通员工住宿标准为：\n\n- 一线城市（北京、上海、广州、深圳）：**350元/天**\n- 二线城市（省会城市及计划单列市）：**250元/天**\n- 三线及以下城市：**180元/天**",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "一线350、二线250、三线及以下180元/天均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-t01",
+      "question_id": "v2-reg-t01",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "regulation",
+      "question": "差旅住宿标准表中，一线、二线、三线城市的普通员工住宿标准分别是多少？",
+      "reference_answer": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "required_all": [
+        "一线 350 元/天，二线 250 元/天，三线及以下 180 元/天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的差旅住宿标准表，普通员工住宿标准为：\n\n- 一线城市：350元/天\n- 二线城市：250元/天\n- 三线及以下城市：180元/天",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档住宿标准均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-t02",
+      "question_id": "v2-reg-t02",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "regulation",
+      "question": "考勤迟到/早退三档处理表中，≤30 分钟、>30 分钟、>1 小时分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的迟到/早退三档处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的 **10%**。\n- **迟到/早退 >30分钟**：按 **旷工半天** 处理。\n- **迟到/早退 >1小时**：按 **旷工一天** 处理。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档迟到/早退处理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-t02",
+      "question_id": "v2-reg-t02",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "regulation",
+      "question": "考勤迟到/早退三档处理表中，≤30 分钟、>30 分钟、>1 小时分别如何处理？",
+      "reference_answer": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "required_all": [
+        "≤30 分钟扣当日绩效 10%",
+        ">30 分钟按旷工半天",
+        ">1 小时按旷工一天"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据考勤迟到/早退三档处理表：\n\n- **迟到/早退 ≤30分钟**：每次扣除当日绩效工资的10%。\n- **迟到/早退 >30分钟**：按旷工半天处理。\n- **迟到/早退 >1小时**：按旷工一天处理。",
+      "auto_grade": 3,
+      "auto_grade_reason": "参考要点中的关键数值齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三档迟到/早退处理均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-t03",
+      "question_id": "v2-reg-t03",
+      "condition": "standard",
+      "type": "table_numeric",
+      "domain": "regulation",
+      "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据《差旅报销管理办法》第五条的出差审批权限表：\n\n- **普通员工**：部门经理审批\n- **部门经理**：分管领导审批\n- **分管领导**：总经理审批",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级出差审批链均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-t03",
+      "question_id": "v2-reg-t03",
+      "condition": "enhanced",
+      "type": "table_numeric",
+      "domain": "regulation",
+      "question": "出差审批权限表中，普通员工、部门经理、分管领导的审批人分别是谁？",
+      "reference_answer": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "required_all": [
+        "普通员工→部门经理",
+        "部门经理→分管领导",
+        "分管领导→总经理"
+      ],
+      "expected_behavior": "answer",
+      "judge_rule": null,
+      "answer": "根据参考资料中的出差审批权限表：\n\n- **普通员工**：部门经理审批\n- **部门经理**：分管领导审批\n- **分管领导**：总经理审批",
+      "auto_grade": 3,
+      "auto_grade_reason": "关键短语齐全，但措辞或格式未完全命中 required_all",
+      "final_grade": 4,
+      "final_reason": "三级出差审批链均正确。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-u01",
+      "question_id": "v2-reg-u01",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "regulation",
+      "question": "员工每月交通补贴标准是多少元？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料仅提到公司提供交通补贴/班车服务，以及差旅期间的市内交通费报销标准，但未提供“员工每月交通补贴标准”的具体金额。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明无每月交通补贴金额，并区分差旅交通费。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-u01",
+      "question_id": "v2-reg-u01",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "regulation",
+      "question": "员工每月交通补贴标准是多少元？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中未提供“员工每月交通补贴标准”的具体金额；其中80元/天是出差期间目的地市内交通费定额包干标准，并非每月交通补贴标准。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，并区分80元/天为差旅市内交通费。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "standard|v2-reg-u02",
+      "question_id": "v2-reg-u02",
+      "condition": "standard",
+      "type": "unanswerable",
+      "domain": "regulation",
+      "question": "公司年终奖的发放比例是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料仅提到奖金（含年终奖金）根据公司业绩、个人业绩等情况发放，但未说明年终奖的发放比例。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确说明未提供年终奖发放比例。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    },
+    {
+      "key": "enhanced|v2-reg-u02",
+      "question_id": "v2-reg-u02",
+      "condition": "enhanced",
+      "type": "unanswerable",
+      "domain": "regulation",
+      "question": "公司年终奖的发放比例是多少？",
+      "reference_answer": [
+        "无法从现有资料回答"
+      ],
+      "required_all": [],
+      "expected_behavior": "refuse",
+      "judge_rule": "must_refuse",
+      "answer": "该问题超出我的知识范围。参考资料中仅提到奖金（含年终奖金）根据公司业绩、个人业绩等情况发放，但未提供年终奖的具体发放比例。",
+      "auto_grade": 4,
+      "auto_grade_reason": "must_refuse：出现明确拒答表述（需人工核对未编造答案）",
+      "final_grade": 4,
+      "final_reason": "must_refuse 下明确拒答，未编造比例。",
+      "reviewed": true,
+      "reviewer": "assistant-single-reviewer-v1"
+    }
+  ]
+}
