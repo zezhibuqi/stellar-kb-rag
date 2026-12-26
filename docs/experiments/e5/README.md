@@ -21,6 +21,8 @@
 
 `post_filter_sim` **只存在于 `backend/experiments/run_e5.py`**：
 
+> **主线归档说明**：当前 `main` 只接收本目录的安全结果与文档；包含故意不安全后过滤模拟的 `run_e5.py` 及其测试保留在独立分支 `exp/e5-permission`，不随归档迁入主线。需要审计实现时切到该实验分支；生产默认与 `main` 均不包含 `post_filter_sim` 开关。
+
 - 实验时借用 `admin` 检索闭包做无过滤向量/关键词召回、RRF 与 Reranker；
 - 先记录原始通道、候选与 Top-12 中的越权领域/禁用值；
 - 再按数据集 `query_role` 的 allowed domains 过滤最终 Top-5 并生成答案；
