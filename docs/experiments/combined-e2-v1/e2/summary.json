@@ -1,0 +1,106 @@
+{
+  "experiment": "combined-e2-v1 E2",
+  "protocol": "single repeat paired accuracy pilot; auto grade, no manual review",
+  "questions": 124,
+  "records": 248,
+  "standard": {
+    "n": 124,
+    "full4": 37,
+    "level3": 64,
+    "partial": 10,
+    "zero": 13,
+    "avg_level": 2.89,
+    "avg_ms": 2801.7,
+    "chain_triggers": 0,
+    "fallbacks": 0,
+    "by_source": {
+      "original_e2": {
+        "n": 99,
+        "full4": 21,
+        "level3": 64,
+        "partial": 9,
+        "zero": 5,
+        "avg_level": 2.96,
+        "avg_ms": 2678.8,
+        "chain_triggers": 0,
+        "fallbacks": 0
+      },
+      "hard_multihop": {
+        "n": 15,
+        "full4": 11,
+        "level3": 0,
+        "partial": 0,
+        "zero": 4,
+        "avg_level": 2.93,
+        "avg_ms": 2719.2,
+        "chain_triggers": 0,
+        "fallbacks": 0
+      },
+      "combined_cm": {
+        "n": 10,
+        "full4": 5,
+        "level3": 0,
+        "partial": 1,
+        "zero": 4,
+        "avg_level": 2.1,
+        "avg_ms": 4142.5,
+        "chain_triggers": 0,
+        "fallbacks": 0
+      }
+    }
+  },
+  "enhanced": {
+    "n": 124,
+    "full4": 47,
+    "level3": 62,
+    "partial": 6,
+    "zero": 9,
+    "avg_level": 3.1,
+    "avg_ms": 4273.3,
+    "chain_triggers": 11,
+    "fallbacks": 82,
+    "by_source": {
+      "original_e2": {
+        "n": 99,
+        "full4": 25,
+        "level3": 62,
+        "partial": 6,
+        "zero": 6,
+        "avg_level": 3.0,
+        "avg_ms": 3489.7,
+        "chain_triggers": 0,
+        "fallbacks": 71
+      },
+      "hard_multihop": {
+        "n": 15,
+        "full4": 14,
+        "level3": 0,
+        "partial": 0,
+        "zero": 1,
+        "avg_level": 3.73,
+        "avg_ms": 8335.5,
+        "chain_triggers": 9,
+        "fallbacks": 3
+      },
+      "combined_cm": {
+        "n": 10,
+        "full4": 8,
+        "level3": 0,
+        "partial": 0,
+        "zero": 2,
+        "avg_level": 3.2,
+        "avg_ms": 5938.3,
+        "chain_triggers": 2,
+        "fallbacks": 8
+      }
+    }
+  },
+  "paired": {
+    "enhanced_wins": 13,
+    "standard_wins": 2,
+    "ties": 109,
+    "full4_enhanced_only": 11,
+    "full4_standard_only": 1,
+    "mcnemar_full4_p": 0.006348
+  }
+}

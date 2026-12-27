@@ -1,0 +1,9 @@
+{
+  "collection": "combined_e2_v1",
+  "root": "D:\\Code_Maven\\Project\\stellar-kb-rag\\backend\\data\\combined-e2-v1",
+  "documents": 34,
+  "chunks": 963,
+  "keyword_rows": 963,
+  "failed": 0,
+  "chroma": 963
+}

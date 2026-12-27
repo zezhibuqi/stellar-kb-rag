@@ -1,0 +1,67 @@
+{
+  "version": "combined-e2-v1-corpus",
+  "source": "hard-multihop-v1/corpus",
+  "output": "docs/experiments/combined-e2-v1/corpus",
+  "documents": 12,
+  "files": [
+    {
+      "filename": "01_product_compatibility.md",
+      "sha256": "3343b128f3eb948161615440a4dc82c84db9382738c602e50ff200cec4437726"
+    },
+    {
+      "filename": "02_spare_parts_catalog.md",
+      "sha256": "4399c2e8fa410fcb1f0d95848c7ffdf09f38c88c007da9661c49b08acb411abe"
+    },
+    {
+      "filename": "03a_supplier_directory.md",
+      "sha256": "71427ef9c3b7b8c57937dc9cf0baf0956e7f10531447ff09889040a504b85ae6"
+    },
+    {
+      "filename": "03b_supplier_certificates.md",
+      "sha256": "a9a0d59822c1b45f263e6497a0d696cb777808b85e0681726dc9e3cebc4edfbd"
+    },
+    {
+      "filename": "05_glossary_abbreviations.md",
+      "sha256": "ac11010dde9f87e6fa69188c981ba1a8610c005315cea6f45c76aec5992b6664"
+    },
+    {
+      "filename": "06_product_compatibility_regional.md",
+      "sha256": "a9da1f65998d9ecd352cf851c23d0f72e721b984e48c90193c48d56faa98c065"
+    },
+    {
+      "filename": "07_spare_parts_legacy.md",
+      "sha256": "1f4af6bb7031960953d8e3db8e18b6c5978743936b80eb1952d21f4a36c96a5d"
+    },
+    {
+      "filename": "08_supplier_archive_hc.md",
+      "sha256": "516346a5fed81d0ec9c3cb4176f634f660a0e94895719d8af5e34506f3ecd63e"
+    },
+    {
+      "filename": "08_supplier_archive_xh.md",
+      "sha256": "f5b046f2457224540c82b3666a07f67500614a5498c9d3235d9acff4e9e14ca4"
+    },
+    {
+      "filename": "10_glossary_extended.md",
+      "sha256": "b3a2cac5497e6914796217552da2628ec035c42df500d90a8e35f2b652e5a164"
+    },
+    {
+      "filename": "11_project_contract_archive.md",
+      "sha256": "6d426cdcb245e5627fbba2117330b0624e5bb8f65b0031f30e9ee621cbabbb32"
+    },
+    {
+      "filename": "12_finance_tables_archive.md",
+      "sha256": "dce67864088c191dc5bf7a6fb18e1fdd09a7913f2c6f75deb029d5e9618ff110"
+    }
+  ],
+  "resolutions": {
+    "company_name": "星穹科技/星穹 -> 星辰科技集团/星辰",
+    "sc400_conflict": "扩展语料 SC-400 -> SC-450，保留主库 SC-400 固态电池",
+    "policy_conflict": "排除 04a_policy_current.md 与 09_policy_archive_old_versions.md，主库政策文档为唯一版本",
+    "finance_conflict": "删除 2025（旧口径）行，仅保留 2023/2024 历史数据"
+  },
+  "checks": {
+    "star_dome_left": false,
+    "sc400_left": false,
+    "old_2025_left": false
+  }
+}

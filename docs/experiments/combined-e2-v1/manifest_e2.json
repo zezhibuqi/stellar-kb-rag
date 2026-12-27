@@ -1,0 +1,24 @@
+{
+  "version": "combined-e2-v1-e2",
+  "questions": 124,
+  "types": {
+    "multi_attribute": 47,
+    "chain": 35,
+    "table_numeric": 19,
+    "unanswerable": 10,
+    "single_hop": 13
+  },
+  "sources": {
+    "original_e2": 99,
+    "hard_multihop": 15,
+    "combined_cm": 10
+  },
+  "excluded_hard": [
+    "HM-02",
+    "HM-04",
+    "HM-07",
+    "HC-03"
+  ],
+  "exclusion_reason": "combined-e2 中 SC-400 改为 SC-450、制度当前/旧版文档已排除、员工手册主版本为 V3.1",
+  "sha256": "b60447f31aa00b06a9c8839f88f97ed66e4d2e1310c5efd7116e8c075aa2bf68"
+}
