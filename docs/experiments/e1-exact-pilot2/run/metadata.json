@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-27T17:56:18.075369+08:00",
+  "code_commit": "ef96caa4de681116fc46f1c5c09aa4ca09e10c5e",
+  "branch": "exp/e1-exact-pilot",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "llm_called": false,
+  "configured_llm_model": "deepseek-flash",
+  "model_id": null,
+  "model": null,
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "temperature": null,
+  "rrf_k": 60,
+  "vector_top_k": 30,
+  "keyword_top_k": 80,
+  "fusion_top_n": 30,
+  "rerank_top_n": 12,
+  "returned_top_k": 5,
+  "keyword_reserved": 2,
+  "chunk_size": 1024,
+  "chunk_overlap": 50,
+  "evidence_max_chars": 3000,
+  "fused_dedup_key": [
+    "doc_id",
+    "start_line"
+  ],
+  "returned_dedup_key": [
+    "doc_id",
+    "parent_start_line",
+    "parent_end_line",
+    "chunk_id_if_oversized"
+  ],
+  "documents": 13,
+  "chunks": 102,
+  "chroma_collection": "e1_exact_pilot2_v1",
+  "chroma_count": 102,
+  "keyword_rows": 102,
+  "missing_keyword": 0,
+  "database_bytes": 401408,
+  "data_version": "13 docs / 102 chunks / keyword 102 / missing 0"
+}

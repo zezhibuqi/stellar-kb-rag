@@ -1,0 +1,9 @@
+{
+  "collection": "e1_exact_pilot_v1",
+  "root": "D:\\Code_Maven\\Project\\stellar-kb-rag\\backend\\data\\e1-exact-pilot-v1",
+  "documents": 5,
+  "chunks": 30,
+  "keyword_rows": 30,
+  "failed": 0,
+  "chroma": 30
+}

@@ -1,0 +1,1013 @@
+{
+  "summary": {
+    "vector": {
+      "overall": {
+        "n": 26,
+        "hit": 25,
+        "hit_rate": 0.961538,
+        "mrr": 0.858974,
+        "raw_top30": 26,
+        "raw_rate": 1.0,
+        "fused": 26,
+        "fused_rate": 1.0
+      },
+      "exact": {
+        "n": 18,
+        "hit": 18,
+        "hit_rate": 1.0,
+        "mrr": 0.907407,
+        "raw_top30": 18,
+        "raw_rate": 1.0,
+        "fused": 18,
+        "fused_rate": 1.0
+      },
+      "semantic": {
+        "n": 8,
+        "hit": 7,
+        "hit_rate": 0.875,
+        "mrr": 0.75,
+        "raw_top30": 8,
+        "raw_rate": 1.0,
+        "fused": 8,
+        "fused_rate": 1.0
+      }
+    },
+    "bm25": {
+      "overall": {
+        "n": 26,
+        "hit": 22,
+        "hit_rate": 0.846154,
+        "mrr": 0.782051,
+        "raw_top30": 23,
+        "raw_rate": 0.884615,
+        "fused": 23,
+        "fused_rate": 0.884615
+      },
+      "exact": {
+        "n": 18,
+        "hit": 18,
+        "hit_rate": 1.0,
+        "mrr": 0.907407,
+        "raw_top30": 18,
+        "raw_rate": 1.0,
+        "fused": 18,
+        "fused_rate": 1.0
+      },
+      "semantic": {
+        "n": 8,
+        "hit": 4,
+        "hit_rate": 0.5,
+        "mrr": 0.5,
+        "raw_top30": 5,
+        "raw_rate": 0.625,
+        "fused": 5,
+        "fused_rate": 0.625
+      }
+    },
+    "keyword": {
+      "overall": {
+        "n": 26,
+        "hit": 25,
+        "hit_rate": 0.961538,
+        "mrr": 0.858974,
+        "raw_top30": 26,
+        "raw_rate": 1.0,
+        "fused": 26,
+        "fused_rate": 1.0
+      },
+      "exact": {
+        "n": 18,
+        "hit": 18,
+        "hit_rate": 1.0,
+        "mrr": 0.907407,
+        "raw_top30": 18,
+        "raw_rate": 1.0,
+        "fused": 18,
+        "fused_rate": 1.0
+      },
+      "semantic": {
+        "n": 8,
+        "hit": 7,
+        "hit_rate": 0.875,
+        "mrr": 0.75,
+        "raw_top30": 8,
+        "raw_rate": 1.0,
+        "fused": 8,
+        "fused_rate": 1.0
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "n": 26,
+        "hit": 25,
+        "hit_rate": 0.961538,
+        "mrr": 0.858974,
+        "raw_top30": 26,
+        "raw_rate": 1.0,
+        "fused": 26,
+        "fused_rate": 1.0
+      },
+      "exact": {
+        "n": 18,
+        "hit": 18,
+        "hit_rate": 1.0,
+        "mrr": 0.907407,
+        "raw_top30": 18,
+        "raw_rate": 1.0,
+        "fused": 18,
+        "fused_rate": 1.0
+      },
+      "semantic": {
+        "n": 8,
+        "hit": 7,
+        "hit_rate": 0.875,
+        "mrr": 0.75,
+        "raw_top30": 8,
+        "raw_rate": 1.0,
+        "fused": 8,
+        "fused_rate": 1.0
+      }
+    }
+  },
+  "pairs": {
+    "C4_vs_C1": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 26,
+      "rows": [
+        {
+          "question_id": "pil-ex-01",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-02",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-03",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 3,
+          "right_rank": 3,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-04",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-05",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-06",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-07",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-08",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-09",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-10",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-11",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-12",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-13",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-14",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-15",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-16",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-17",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-18",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-01",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-02",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-03",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-04",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-05",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": false,
+          "right_hit": false,
+          "left_rank": null,
+          "right_rank": null,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-06",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-07",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-08",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        }
+      ]
+    },
+    "C4_vs_C3": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 26,
+      "rows": [
+        {
+          "question_id": "pil-ex-01",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-02",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-03",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 3,
+          "right_rank": 3,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-04",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-05",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-06",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-07",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-08",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-09",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-10",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-11",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-12",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-13",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-14",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-15",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-16",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-17",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-18",
+          "subset": "exact",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-01",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-02",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-03",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-04",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-05",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": false,
+          "right_hit": false,
+          "left_rank": null,
+          "right_rank": null,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-06",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-07",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-08",
+          "subset": "semantic",
+          "left": "hybrid",
+          "right": "keyword",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        }
+      ]
+    },
+    "C3_vs_C1": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 26,
+      "rows": [
+        {
+          "question_id": "pil-ex-01",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-02",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-03",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 3,
+          "right_rank": 3,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-04",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-05",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-06",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-07",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-08",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-09",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-10",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-11",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-12",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-13",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-14",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-15",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-16",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-17",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-ex-18",
+          "subset": "exact",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-01",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-02",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-03",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 2,
+          "right_rank": 2,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-04",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-05",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": false,
+          "right_hit": false,
+          "left_rank": null,
+          "right_rank": null,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-06",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-07",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        },
+        {
+          "question_id": "pil-sem-08",
+          "subset": "semantic",
+          "left": "keyword",
+          "right": "vector",
+          "left_hit": true,
+          "right_hit": true,
+          "left_rank": 1,
+          "right_rank": 1,
+          "diff": "tie"
+        }
+      ]
+    }
+  }
+}
