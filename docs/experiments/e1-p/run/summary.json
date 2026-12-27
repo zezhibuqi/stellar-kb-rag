@@ -1,0 +1,67 @@
+{
+  "experiment": "E1-P",
+  "status": "post_hoc_probe",
+  "note": "不并入 E1 主表；不用于修改 E0/E1 结果。",
+  "corpus": "main 22 docs / 865 chunks",
+  "conditions": [
+    "vector",
+    "hybrid"
+  ],
+  "setting": {
+    "keyword_seat": false,
+    "rerank": true,
+    "role": "admin"
+  },
+  "repeats": 3,
+  "n_questions": 12,
+  "n_records": 72,
+  "overall": {
+    "vector_hits": 10,
+    "hybrid_hits": 10,
+    "hybrid_only": [
+      "probe-com-06"
+    ],
+    "vector_only": [
+      "probe-pro-02"
+    ],
+    "both": [
+      "probe-com-01",
+      "probe-com-02",
+      "probe-com-03",
+      "probe-com-04",
+      "probe-com-05",
+      "probe-pro-01",
+      "probe-pro-03",
+      "probe-pro-04",
+      "probe-pro-06"
+    ],
+    "neither": [
+      "probe-pro-05"
+    ]
+  },
+  "subsets": {
+    "product_table": {
+      "n": 6,
+      "vector_hits": 5,
+      "hybrid_hits": 4,
+      "hybrid_only": [],
+      "vector_only": [
+        "probe-pro-02"
+      ]
+    },
+    "profile": {
+      "n": 6,
+      "vector_hits": 5,
+      "hybrid_hits": 6,
+      "hybrid_only": [
+        "probe-com-06"
+      ],
+      "vector_only": []
+    }
+  },
+  "examples": {
+    "hybrid_only": "probe-com-06",
+    "vector_only": "probe-pro-02",
+    "neither": "probe-pro-05"
+  }
+}

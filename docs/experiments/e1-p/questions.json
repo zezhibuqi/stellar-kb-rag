@@ -1,0 +1,134 @@
+[
+  {
+    "id": "probe-com-01",
+    "domain": "common",
+    "type": "exact",
+    "subset": "profile",
+    "question": "公司的注册地址在哪里？",
+    "reference_answer": ["福建省宁德市蕉城区漳湾镇新港路2号"],
+    "answer_must_contain": ["宁德市", "新港路2号"],
+    "required_all": ["福建省宁德市蕉城区漳湾镇新港路2号"],
+    "gold_anchor": "**注册地址**：福建省宁德市蕉城区漳湾镇新港路2号"
+  },
+  {
+    "id": "probe-com-02",
+    "domain": "common",
+    "type": "exact",
+    "subset": "profile",
+    "question": "公司成立时间是什么时候？",
+    "reference_answer": ["2011年12月16日"],
+    "answer_must_contain": ["2011", "12月16日"],
+    "required_all": ["2011年12月16日"],
+    "gold_anchor": "**成立时间**：2011年12月16日"
+  },
+  {
+    "id": "probe-com-03",
+    "domain": "common",
+    "type": "exact",
+    "subset": "profile",
+    "question": "公司 A 股股票代码是多少？",
+    "reference_answer": ["300750"],
+    "answer_must_contain": ["300750"],
+    "required_all": ["300750"],
+    "gold_anchor": "**A股上市信息**：2018年在深圳证券交易所创业板上市，股票代码300750"
+  },
+  {
+    "id": "probe-com-04",
+    "domain": "common",
+    "type": "exact",
+    "subset": "profile",
+    "question": "公司 H 股股票代码是多少？",
+    "reference_answer": ["03750"],
+    "answer_must_contain": ["03750"],
+    "required_all": ["03750"],
+    "gold_anchor": "**H股上市信息**：2025年在香港联合交易所有限公司主板上市，股票代码03750"
+  },
+  {
+    "id": "probe-com-05",
+    "domain": "common",
+    "type": "exact",
+    "subset": "profile",
+    "question": "公司英文名称的简称是什么？",
+    "reference_answer": ["CATL"],
+    "answer_must_contain": ["CATL"],
+    "required_all": ["CATL"],
+    "gold_anchor": "**英文名称**：Contemporary Amperex Technology Co., Ltd.（简称“CATL”）"
+  },
+  {
+    "id": "probe-com-06",
+    "domain": "common",
+    "type": "exact",
+    "subset": "profile",
+    "question": "公司 2022 年向特定对象发行股票募集了多少资金？",
+    "reference_answer": ["450亿元"],
+    "answer_must_contain": ["450亿元"],
+    "required_all": ["450亿元"],
+    "gold_anchor": "2022年 | 完成向特定对象发行股票，募集资金450亿元"
+  },
+  {
+    "id": "probe-pro-01",
+    "domain": "product",
+    "type": "multi_attribute",
+    "subset": "product_table",
+    "question": "SC-400 的标称容量、标称电压和循环寿命分别是多少？",
+    "reference_answer": ["≥45 Ah", "3.70 V", "≥1500 次"],
+    "answer_must_contain": ["45 Ah", "3.70 V", "1500"],
+    "required_all": ["≥ 45 Ah", "3.70 V", "≥ 1500 次"],
+    "gold_anchor": "| 标称容量 | 0.2C 充 / 0.2C 放 | ≥ 45 Ah |"
+  },
+  {
+    "id": "probe-pro-02",
+    "domain": "product",
+    "type": "multi_attribute",
+    "subset": "product_table",
+    "question": "SC-400 在 -30℃ 下的低温容量保持率和初始内阻分别是多少？",
+    "reference_answer": ["≥80%", "≤0.6 mΩ"],
+    "answer_must_contain": ["80%", "0.6 mΩ"],
+    "required_all": ["≥ 80%", "≤ 0.6 mΩ"],
+    "gold_anchor": "| 低温容量保持率 | -30 ℃，0.2C 放电 | ≥ 80% |"
+  },
+  {
+    "id": "probe-pro-03",
+    "domain": "product",
+    "type": "multi_attribute",
+    "subset": "product_table",
+    "question": "SC-400 的针刺测试和挤压测试结果分别是什么？",
+    "reference_answer": ["不起火、不冒烟", "不起火、不爆炸"],
+    "answer_must_contain": ["不起火", "不冒烟", "不爆炸"],
+    "required_all": ["不起火、不冒烟", "不起火、不爆炸"],
+    "gold_anchor": "| 针刺测试 | Φ3 mm 钨针贯穿 | 不起火、不冒烟 |"
+  },
+  {
+    "id": "probe-pro-04",
+    "domain": "product",
+    "type": "multi_attribute",
+    "subset": "product_table",
+    "question": "SC-300 的最大持续充电电流、初始内阻和重量分别是多少？",
+    "reference_answer": ["0.5C（294 A）", "≤0.25 mΩ", "9.9 kg"],
+    "answer_must_contain": ["294 A", "0.25 mΩ", "9.9 kg"],
+    "required_all": ["0.5C（294 A）", "≤ 0.25 mΩ", "9.9 kg"],
+    "gold_anchor": "| 最大持续充电电流 | 常温 | 0.5C（294 A） |"
+  },
+  {
+    "id": "probe-pro-05",
+    "domain": "product",
+    "type": "multi_attribute",
+    "subset": "product_table",
+    "question": "SC-300 在 35℃ 和 25℃ 下的循环寿命分别是多少？",
+    "reference_answer": ["≥8000 次", "≥12000 次"],
+    "answer_must_contain": ["8000", "12000"],
+    "required_all": ["≥ 8000 次", "≥ 12000 次"],
+    "gold_anchor": "| 循环寿命 | 0.5C/0.5C，35 ℃，SOH≥70% | ≥ 8000 次 |"
+  },
+  {
+    "id": "probe-pro-06",
+    "domain": "product",
+    "type": "multi_attribute",
+    "subset": "product_table",
+    "question": "SC-300 的 20 尺集装箱总能量和系统能量效率分别是多少？",
+    "reference_answer": ["≥6.2 MWh", "≥90%"],
+    "answer_must_contain": ["6.2 MWh", "90%"],
+    "required_all": ["≥ 6.2 MWh", "≥ 90%"],
+    "gold_anchor": "| 20 尺集装箱总能量 | ≥ 6.2 MWh |"
+  }
+]
