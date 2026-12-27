@@ -203,6 +203,7 @@ def invoke(
     temperature: float | None = None,
     max_tokens: int | None = None,
     usage: dict | None = None,
+    provider: ModelProvider | None = None,
 ) -> str:
     """非流式生成；返回空内容时显式报错（多为思考型模型推理耗尽 max_tokens）。
 
@@ -215,7 +216,7 @@ def invoke(
         temperature = Config.LLM_TEMPERATURE
     if max_tokens is None:
         max_tokens = Config.LLM_MAX_TOKENS
-    provider = get_active_provider()
+    provider = provider or get_active_provider()
     response = get_client(provider).chat.completions.create(
         model=provider.model,
         messages=[{"role": "user", "content": prompt}],
@@ -234,12 +235,13 @@ def invoke_json(
     temperature: float = 0.0,
     max_tokens: int | None = None,
     usage: dict | None = None,
+    provider: ModelProvider | None = None,
 ) -> dict:
     """JSON 输出调用封装（意图路由/规划/子答案用）；兼容不支持 response_format 的提供方。
 
     usage：可选字典，调用方传入后由本函数填入本次调用的 token 用量（供 trace 记录）。
     """
-    provider = get_active_provider()
+    provider = provider or get_active_provider()
     if max_tokens is None:
         max_tokens = provider.router_max_tokens
     common = {
@@ -281,13 +283,14 @@ def stream(
     temperature: float | None = None,
     max_tokens: int | None = None,
     usage: dict | None = None,
+    provider: ModelProvider | None = None,
 ):
     """流式生成；传入 usage 字典时尽力采集 token 用量（端点不支持则留空）。"""
     if temperature is None:
         temperature = Config.LLM_TEMPERATURE
     if max_tokens is None:
         max_tokens = Config.LLM_MAX_TOKENS
-    provider = get_active_provider()
+    provider = provider or get_active_provider()
     request = {
         "model": provider.model,
         "messages": [{"role": "user", "content": prompt}],

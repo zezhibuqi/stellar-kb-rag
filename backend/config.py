@@ -70,6 +70,14 @@ class Config:
     AGENT_EVIDENCE_PER_SUB = int(os.getenv("AGENT_EVIDENCE_PER_SUB", "3"))
     AGENT_EVIDENCE_GLOBAL = int(os.getenv("AGENT_EVIDENCE_GLOBAL", "10"))
     AGENT_SEARCH_CANDIDATES = int(os.getenv("AGENT_SEARCH_CANDIDATES", "5"))
+    # 真依赖增强计划先按原问题检索一次，作为所有子答案与合成共享的全局证据。
+    # 只影响新的 dependency_required 路由；历史实验显式走 legacy_parallel 时不启用。
+    AGENT_GLOBAL_EVIDENCE_ENABLED = os.getenv(
+        "AGENT_GLOBAL_EVIDENCE_ENABLED", "true"
+    ).strip().lower() in ("1", "true", "yes", "on")
+    AGENT_GLOBAL_EVIDENCE_TOP_K = int(
+        os.getenv("AGENT_GLOBAL_EVIDENCE_TOP_K", "5")
+    )
     # 重排后保留的候选数：实测目标块可能排在密集召回的 8~10 名，
     # 留太窄会在重排阶段被挤掉（它是候选生成之后、注入之前的最后一道闸）
     AGENT_RERANK_TOP_N = int(os.getenv("AGENT_RERANK_TOP_N", "12"))

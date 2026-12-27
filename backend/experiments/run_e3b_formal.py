@@ -89,6 +89,7 @@ def run_case(
                     enable_chain_pool=config["enable_chain_pool"],
                     enable_gap_pool=config["enable_gap_pool"],
                     allow_derived_arithmetic=False,
+                    routing_policy=orchestrator.ROUTING_LEGACY_PARALLEL,
                 ):
                     events.append(json.loads(raw))
             except Exception as exc:  # noqa: BLE001

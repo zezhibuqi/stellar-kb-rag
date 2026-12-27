@@ -598,6 +598,7 @@ def _stream_mode(
                 trigger_rule=orchestrator.TRIGGER_RULE_EXPLICIT,
                 enable_chain_pool=True,
                 enable_gap_pool=True,
+                routing_policy=orchestrator.ROUTING_LEGACY_PARALLEL,
             )
         for raw in events:
             payload = _event_payload(raw)

@@ -14,7 +14,7 @@
 - **细粒度权限控制**：5 类角色（普通员工、财务、销售、售后、管理员），按角色自动过滤可访问领域
 - **混合检索增强**：向量检索（bge-m3）+ 重排序（bge-reranker-v2-m3），提升答案准确性
 - **双通道混合检索**：标准模式、增强模式与检索评测共用向量 + BM25 关键词通道（SQLite FTS5 + trigram，专治型号、数字等字面目标），按 RRF 融合后重排；关键词索引随灌库增量维护，`/api/health` 暴露未入索引的文档数
-- **增强模式（编排式问答）**：把问题拆成可独立检索的子问题并行作答，再做有界第二轮补充检索（链式延伸 + 缺口补查），最后逐项合成；前端「分析过程」容器实时展示子问题与证据覆盖，来源按子问题分组；仅支持流式，且要求当前模型具备 `agent_capable`
+- **增强模式（真依赖问答）**：整轮固定请求开始时的模型；只有规划给出结构合法、无环的顺序依赖时才进入拆解，纯并列计划复用规划路由回退标准模式。真依赖计划先按原问题检索一份全局证据，与子问题证据去重后共享给子答案和合成，第二轮不再重复检索原问题；第二跳前校验中间实体必须覆盖充分、证据落证、出现在子答案且不是首跳已有实体。子问题超时后主请求立即返回缺失结果，多分支链式按“依赖 + 意图”分别展开。系统保留模型自报 coverage，并用证据原文审计明显的假 missing；未通过校验的链式延伸在 trace 中记录原因，第二跳缺目标证据标记 `chain_target_miss`。前端「分析过程」展示子问题与覆盖状态，来源按子问题分组并单列原问题综合证据；仅支持流式，且要求当前模型具备 `agent_capable`
 - **会话与消息**：每用户最多保留 5 个会话，上下文由服务端统一截取最近 10 轮；消息带模式与状态（`streaming` / `completed` / `failed` / `aborted`），可回放分析与来源
 - **管理员查询角色模拟**：管理员可在问答页切换 `admin` / `employee` / `finance` / `sales` / `aftersale` 查询角色，在不切换账号的情况下演示知识领域与订单权限隔离；登录身份和管理员后台权限不变，模型历史按查询角色隔离
 - **结构化表格处理**：Markdown 表格完整保留，避免切片破坏语义
@@ -83,7 +83,7 @@ stellar-kb-rag/
 │   ├── demo_retrieve.py    # 离线检索演示脚本（权限过滤 + 重排）
 │   ├── data/               # 运行时数据（app.db/chroma，gitignored；原文档全文存于 app.db）
 │   ├── markdown_src/       # 源 Markdown（按领域分目录，gitignored）
-│   └── tests/              # 自动化测试（280 个用例）
+│   └── tests/              # 自动化测试（用 pytest 收集并运行）
 ├── frontend/
 │   ├── app/                # login / chat / knowledge / users / viewer / orders / settings 页面
 │   ├── components/         # LayoutWrapper / ChatBox / ConversationList / AnalysisPanel / SourceCard / ThemeProvider
@@ -236,7 +236,7 @@ LLM 通过 `backend/llm.py` 中的**预设提供方注册表**管理，全部走
 ## 测试与评测
 
 ```bash
-# 单元/接口/评测逻辑测试（280 个用例）
+# 单元/接口/评测逻辑测试（用例数随代码演进，以实际收集结果为准）
 .\.venv\Scripts\python.exe -m pytest backend/tests -q
 
 # 本地端到端联调（需先启动后端）

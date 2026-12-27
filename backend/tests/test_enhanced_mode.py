@@ -60,6 +60,36 @@ def _plan() -> dict:
     }
 
 
+def _dependent_plan() -> dict:
+    """构造包含真实顺序依赖的两跳规划。"""
+    return {
+        "needs_decomposition": True,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": None,
+        "sub_questions": [
+            {
+                "id": 1,
+                "query": "SC-500 工商业储能一体柜 配套 电芯 型号",
+                "source": "knowledge",
+                "filters": {},
+                "aggregation": None,
+                "depends_on": None,
+            },
+            {
+                "id": 2,
+                "query": "{1} 单体质量能量密度 25℃ 循环寿命",
+                "source": "knowledge",
+                "filters": {},
+                "aggregation": None,
+                "depends_on": 1,
+            },
+        ],
+        "truncated": 0,
+        "fallback": False,
+    }
+
+
 def _sub_results() -> list[dict]:
     """构造一条已完成的子问题结果（含一条表格证据）。"""
     return [
@@ -155,8 +185,32 @@ def test_enhanced_stream_emits_stage_events_and_persists_trace(monkeypatch, clie
     monkeypatch.setattr(
         llm, "get_active_provider", lambda: SimpleNamespace(agent_capable=True)
     )
-    monkeypatch.setattr(orchestrator, "plan_question", lambda q, history=None: _plan())
-    monkeypatch.setattr(orchestrator, "answer_sub_questions", lambda *a, **k: _sub_results())
+    monkeypatch.setattr(
+        orchestrator,
+        "plan_question",
+        lambda q, history=None, **k: _dependent_plan(),
+    )
+
+    def fake_sub_answers(sub_plan, *args, **kwargs):
+        base = _sub_results()[0]
+        base = {
+            **base,
+            "answer": "SC-300",
+            "key_entities": ["SC-300"],
+            "evidence": [
+                {
+                    **base["evidence"][0],
+                    "text": "第一跳证据：配套电芯型号为 SC-300",
+                    "evidence_scope": "sub_question",
+                }
+            ],
+        }
+        return [
+            {**base, "id": item["id"], "query": item["query"]}
+            for item in sub_plan["sub_questions"]
+        ]
+
+    monkeypatch.setattr(orchestrator, "answer_sub_questions", fake_sub_answers)
     monkeypatch.setattr(orchestrator.llm, "stream", lambda *a, **k: iter(["答", "案"]))
 
     token = _login(client)
@@ -186,8 +240,11 @@ def test_enhanced_stream_emits_stage_events_and_persists_trace(monkeypatch, clie
     assert assistant["mode"] == "enhanced"
     assert assistant["status"] == "completed"
     assert assistant["content"] == "答案"
-    assert assistant["trace"]["rounds"] == 1
-    assert assistant["trace"]["sub_questions"][0]["query"] == "2025 动力电池系统 营收"
+    assert assistant["trace"]["rounds"] == 2
+    assert (
+        assistant["trace"]["sub_questions"][0]["query"]
+        == "SC-500 工商业储能一体柜 配套 电芯 型号"
+    )
     assert assistant["sources"][0]["sub_question_id"] == 1
 
 
@@ -199,7 +256,7 @@ def test_planner_fallback_prefixes_and_keeps_standard_answer(monkeypatch, client
     monkeypatch.setattr(
         orchestrator,
         "plan_question",
-        lambda q, history=None: {
+        lambda q, history=None, **k: {
             "needs_decomposition": False,
             "intent": "knowledge",
             "filters": {},
@@ -240,6 +297,464 @@ def test_planner_fallback_prefixes_and_keeps_standard_answer(monkeypatch, client
     assert messages[1]["trace"]["fallback"] is True
 
 
+def test_enhanced_request_pins_one_provider_across_plan_and_fallback(monkeypatch):
+    """请求开始固定提供方；运行中切换当前模型不得影响本轮规划或标准回退。"""
+    provider_a = SimpleNamespace(
+        id="provider-a", model="model-a", agent_capable=True
+    )
+    provider_b = SimpleNamespace(
+        id="provider-b", model="model-b", agent_capable=True
+    )
+    active_calls = {"n": 0}
+
+    def changing_active_provider():
+        active_calls["n"] += 1
+        return provider_a if active_calls["n"] == 1 else provider_b
+
+    monkeypatch.setattr(llm, "get_active_provider", changing_active_provider)
+    observed: dict = {}
+
+    def fake_plan(question, history=None, *, provider=None):
+        observed["plan"] = provider
+        return {
+            "needs_decomposition": False,
+            "intent": "knowledge",
+            "filters": {},
+            "aggregation": None,
+            "sub_questions": [],
+            "truncated": 0,
+            "fallback": False,
+            "usage": {},
+        }
+
+    def fake_standard(*args, provider=None, **kwargs):
+        observed["standard"] = provider
+        return iter(
+            ['{"token": "回答"}', '{"done": true, "sources": []}']
+        )
+
+    monkeypatch.setattr(orchestrator, "plan_question", fake_plan)
+    monkeypatch.setattr(orchestrator.rag, "answer_question", fake_standard)
+    trace: dict = {}
+    events = [
+        json.loads(event)
+        for event in orchestrator.run_enhanced("问题", "admin", None, trace)
+    ]
+
+    assert "".join(event.get("token", "") for event in events) == "回答"
+    assert observed == {"plan": provider_a, "standard": provider_a}
+    assert active_calls["n"] == 1
+    assert trace["model"] == {"id": "provider-a", "model": "model-a"}
+
+
+def test_parallel_plan_without_dependency_falls_back_to_standard(monkeypatch):
+    """只有并列子问题、没有顺序依赖时，增强模式直接复用标准问答。"""
+    plan = {
+        "needs_decomposition": True,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": None,
+        "sub_questions": [
+            {
+                "id": 1,
+                "query": "2025 动力电池系统 营收",
+                "source": "knowledge",
+                "filters": {},
+                "aggregation": None,
+                "depends_on": None,
+            },
+            {
+                "id": 2,
+                "query": "2025 动力电池系统 毛利率",
+                "source": "knowledge",
+                "filters": {},
+                "aggregation": None,
+                "depends_on": None,
+            },
+        ],
+        "truncated": 0,
+        "fallback": False,
+    }
+    trace: dict = {}
+    monkeypatch.setattr(orchestrator, "plan_question", lambda *a, **k: plan)
+    monkeypatch.setattr(
+        orchestrator.rag,
+        "answer_question",
+        lambda *a, **k: iter(
+            ['{"token": "标准回答"}', '{"done": true, "sources": []}']
+        ),
+    )
+
+    def forbidden_sub_answers(*args, **kwargs):
+        raise AssertionError("并列计划不得进入子问题作答")
+
+    monkeypatch.setattr(
+        orchestrator, "answer_sub_questions", forbidden_sub_answers
+    )
+
+    events = [
+        json.loads(event)
+        for event in orchestrator.run_enhanced("问题", "admin", None, trace)
+    ]
+
+    assert "".join(event.get("token", "") for event in events) == "标准回答"
+    assert not any(event.get("stage") == "sub_answer" for event in events)
+    assert trace["fallback"] is True
+    assert trace["fallback_reason"] == "parallel_plan"
+    assert trace["single_hop"] is True
+    assert trace["trigger_decision"]["reasons"] == ["parallel_plan"]
+
+
+def test_parallel_fallback_reuses_plan_route_without_second_routing_call(monkeypatch):
+    """并列计划回标准时直接复用规划器的意图/过滤条件，不再多调一次路由模型。"""
+    plan = {
+        "needs_decomposition": True,
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": None,
+        "sub_questions": [
+            {
+                "id": 1,
+                "query": "营收",
+                "source": "knowledge",
+                "filters": {},
+                "aggregation": None,
+                "depends_on": None,
+            },
+            {
+                "id": 2,
+                "query": "毛利率",
+                "source": "knowledge",
+                "filters": {},
+                "aggregation": None,
+                "depends_on": None,
+            },
+        ],
+        "truncated": 0,
+        "fallback": False,
+    }
+    observed: dict = {}
+    monkeypatch.setattr(
+        orchestrator, "plan_question", lambda q, history=None, **k: plan
+    )
+
+    def fake_standard(*args, route=None, **kwargs):
+        observed["route"] = route
+        return iter(['{"done": true, "sources": []}'])
+
+    monkeypatch.setattr(orchestrator.rag, "answer_question", fake_standard)
+    list(orchestrator.run_enhanced("问题", "admin", None, {}))
+
+    assert observed["route"] == {
+        "intent": "knowledge",
+        "filters": {},
+        "aggregation": None,
+        "fallback": False,
+    }
+
+
+def test_cyclic_dependency_plan_falls_back_to_standard(monkeypatch):
+    """互相依赖的无效环不能冒充顺序依赖进入增强链路。"""
+    plan = _dependent_plan()
+    plan["sub_questions"][0]["depends_on"] = 2
+    trace: dict = {}
+    monkeypatch.setattr(orchestrator, "plan_question", lambda *a, **k: plan)
+    monkeypatch.setattr(
+        orchestrator.rag,
+        "answer_question",
+        lambda *a, **k: iter(
+            ['{"token": "标准回答"}', '{"done": true, "sources": []}']
+        ),
+    )
+
+    def forbidden_sub_answers(*args, **kwargs):
+        raise AssertionError("循环依赖计划不得进入子问题作答")
+
+    monkeypatch.setattr(
+        orchestrator, "answer_sub_questions", forbidden_sub_answers
+    )
+
+    events = [
+        json.loads(event)
+        for event in orchestrator.run_enhanced("问题", "admin", None, trace)
+    ]
+
+    assert "".join(event.get("token", "") for event in events) == "标准回答"
+    assert trace["fallback"] is True
+    assert trace["fallback_reason"] == "invalid_dependency_plan"
+    assert trace["trigger_decision"]["reasons"] == ["invalid_dependency_plan"]
+
+
+def test_dependent_plan_shares_original_question_evidence_with_synthesis(monkeypatch):
+    """真依赖计划只检索一次原问题，全局证据进入子答案、合成、来源与 trace。"""
+    plan = _dependent_plan()
+    question = "那款电芯的能量密度和循环寿命是多少？"
+    global_item = {
+        "doc_id": 9,
+        "chunk_id": 3,
+        "filename": "全局证据.md",
+        "domain": "product",
+        "chunk_type": "table",
+        "start_line": 20,
+        "parent_start_line": 20,
+        "parent_end_line": 24,
+        "text": "全局证据：能量密度 195 Wh/kg，循环寿命 8000 次",
+        "matched_text": "能量密度 195 Wh/kg",
+    }
+    searched: list[str] = []
+    answer_calls: list[dict] = []
+    synthesis_prompts: list[str] = []
+
+    def fake_search_tool(query):
+        searched.append(query)
+        return {
+            "status": "ok",
+            "items": [global_item],
+            "retrieval": {"vector_hits": 30, "keyword_hits": 12, "injected": 1},
+        }
+
+    monkeypatch.setattr(
+        orchestrator.agent_tools,
+        "build_knowledge_search",
+        lambda *a, **k: fake_search_tool,
+    )
+
+    def fake_sub_answers(sub_plan, *args, **kwargs):
+        answer_calls.append(kwargs)
+        supplied_global = kwargs.get("global_evidence") or []
+        results = []
+        for item in sub_plan["sub_questions"]:
+            result = orchestrator._base_result(item)
+            result["answer"] = "SC-300"
+            result["coverage"] = "sufficient"
+            result["key_entities"] = ["SC-300"]
+            local_evidence = [
+                {
+                    "doc_id": 11,
+                    "chunk_id": 2,
+                    "parent_start_line": 10,
+                    "parent_end_line": 14,
+                    "filename": "第一跳证据.md",
+                    "domain": "product",
+                    "text": "SC-500 配套电芯型号为 SC-300。",
+                    "evidence_scope": "sub_question",
+                }
+            ]
+            local_evidence.extend(
+                {**entry, "evidence_scope": "global"}
+                for entry in supplied_global
+            )
+            result["evidence"] = local_evidence
+            results.append(result)
+        return results
+
+    monkeypatch.setattr(orchestrator, "plan_question", lambda *a, **k: plan)
+    monkeypatch.setattr(orchestrator, "answer_sub_questions", fake_sub_answers)
+
+    def fake_stream(prompt, **kwargs):
+        synthesis_prompts.append(prompt)
+        return iter(["答案"])
+
+    monkeypatch.setattr(orchestrator.llm, "stream", fake_stream)
+    trace: dict = {}
+    events = [
+        json.loads(event)
+        for event in orchestrator.run_enhanced(question, "admin", None, trace)
+    ]
+
+    assert searched == [question]
+    assert len(answer_calls) == 2
+    assert all(len(call["global_evidence"]) == 1 for call in answer_calls)
+    assert "原问题全局证据" in synthesis_prompts[0]
+    assert "能量密度 195 Wh/kg" in synthesis_prompts[0]
+    assert trace["global_evidence"]["used"] is True
+    assert trace["global_evidence"]["count"] == 1
+    done = next(event for event in events if event.get("done"))
+    assert done["sources"][-1]["filename"] == "全局证据.md"
+    assert done["sources"][-1]["sub_question_id"] is None
+
+
+def test_ungrounded_chain_entity_does_not_trigger_second_hop(monkeypatch):
+    """第一跳自称的中间实体若不在其所见证据中，不得填进第二跳查询。"""
+    plan = _dependent_plan()
+    calls: list[list[int]] = []
+    synthesis_prompts: list[str] = []
+    monkeypatch.setattr(
+        orchestrator.agent_tools,
+        "build_knowledge_search",
+        lambda *a, **k: lambda query: {
+            "status": "ok",
+            "items": [
+                {
+                    "doc_id": 9,
+                    "chunk_id": 0,
+                    "parent_start_line": 1,
+                    "parent_end_line": 2,
+                    "filename": "全局证据.md",
+                    "domain": "common",
+                    "text": "原问题可直接检索到的综合证据。",
+                    "evidence_scope": "global",
+                }
+            ],
+            "retrieval": {"injected": 1},
+        },
+    )
+    monkeypatch.setattr(orchestrator, "plan_question", lambda *a, **k: plan)
+
+    def fake_sub_answers(sub_plan, *args, **kwargs):
+        ids = [item["id"] for item in sub_plan["sub_questions"]]
+        calls.append(ids)
+        results = []
+        for item in sub_plan["sub_questions"]:
+            result = orchestrator._base_result(item)
+            result["answer"] = "SC-999"
+            result["coverage"] = "sufficient"
+            result["key_entities"] = ["SC-999"]
+            result["evidence"] = [
+                {
+                    "doc_id": 1,
+                    "chunk_id": 0,
+                    "parent_start_line": 1,
+                    "parent_end_line": 4,
+                    "filename": "供应商目录.md",
+                    "domain": "common",
+                    "text": "SC-500 的液冷板由瀚川精密热管理有限公司供应。",
+                }
+            ]
+            results.append(result)
+        return results
+
+    monkeypatch.setattr(orchestrator, "answer_sub_questions", fake_sub_answers)
+
+    def fake_stream(prompt, **kwargs):
+        synthesis_prompts.append(prompt)
+        return iter(["综合回答"])
+
+    monkeypatch.setattr(orchestrator.llm, "stream", fake_stream)
+    trace: dict = {}
+    list(orchestrator.run_enhanced("问题", "admin", None, trace))
+
+    assert calls == [[1]]
+    assert trace["rounds"] == 1
+    assert trace["trigger_decision"]["unresolved_reasons"] == {
+        "2": "entity_not_grounded"
+    }
+    assert trace["sub_questions"][1]["chain_target_miss"] is True
+    assert (
+        trace["sub_questions"][1]["error"]
+        == "中间实体未在证据中出现，未执行下一跳"
+    )
+    assert trace["sub_questions"][0]["entity_validation"]["accepted"] == []
+    assert synthesis_prompts
+
+
+def test_chain_second_hop_without_local_target_evidence_is_marked_miss(monkeypatch):
+    """第二跳只有全局证据或覆盖不足时，trace 标记 chain_target_miss。"""
+    plan = _dependent_plan()
+    calls: list[list[int]] = []
+    monkeypatch.setattr(
+        orchestrator.agent_tools,
+        "build_knowledge_search",
+        lambda *a, **k: lambda query: {"status": "empty", "items": [], "retrieval": {}},
+    )
+    monkeypatch.setattr(orchestrator, "plan_question", lambda *a, **k: plan)
+
+    def fake_sub_answers(sub_plan, *args, **kwargs):
+        ids = [item["id"] for item in sub_plan["sub_questions"]]
+        calls.append(ids)
+        results = []
+        for item in sub_plan["sub_questions"]:
+            result = orchestrator._base_result(item)
+            result["answer"] = "SC-300"
+            result["coverage"] = "sufficient" if item["id"] == 1 else "missing"
+            result["key_entities"] = ["SC-300"]
+            result["evidence"] = [
+                {
+                    "doc_id": 1,
+                    "chunk_id": 0,
+                    "parent_start_line": 1,
+                    "parent_end_line": 2,
+                    "filename": "第一跳证据.md",
+                    "domain": "product",
+                    "text": "第一跳证据：配套电芯型号为 SC-300",
+                }
+            ]
+            results.append(result)
+        return results
+
+    monkeypatch.setattr(orchestrator, "answer_sub_questions", fake_sub_answers)
+    monkeypatch.setattr(orchestrator.llm, "stream", lambda *a, **k: iter(["回答"]))
+    trace: dict = {}
+    list(orchestrator.run_enhanced("问题", "admin", None, trace))
+
+    assert calls == [[1], [2]]
+    assert trace["sub_questions"][1]["pool"] == "chain"
+    assert trace["sub_questions"][1]["chain_target_miss"] is True
+    assert trace["trigger_decision"]["chain_target_miss_ids"] == [2]
+
+
+def test_chain_sufficient_answer_without_target_number_is_marked_miss(monkeypatch):
+    """第二跳即使自报充分且有本地证据，缺少目标里的 25℃ 数字也不能算命中。"""
+    plan = _dependent_plan()
+    monkeypatch.setattr(
+        orchestrator.agent_tools,
+        "build_knowledge_search",
+        lambda *a, **k: lambda query: {"status": "empty", "items": [], "retrieval": {}},
+    )
+    monkeypatch.setattr(
+        orchestrator, "plan_question", lambda *a, **k: plan
+    )
+
+    def fake_sub_answers(sub_plan, *args, **kwargs):
+        results = []
+        for item in sub_plan["sub_questions"]:
+            result = orchestrator._base_result(item)
+            result["answer"] = "SC-300"
+            result["coverage"] = "sufficient"
+            result["key_entities"] = ["SC-300"]
+            result["evidence"] = [
+                {
+                    "doc_id": 1,
+                    "chunk_id": 0,
+                    "parent_start_line": 1,
+                    "parent_end_line": 2,
+                    "filename": "证据.md",
+                    "domain": "product",
+                    "text": "第一跳证据：配套电芯型号为 SC-300。",
+                    "evidence_scope": "sub_question",
+                }
+            ]
+            results.append(result)
+        return results
+
+    monkeypatch.setattr(orchestrator, "answer_sub_questions", fake_sub_answers)
+    monkeypatch.setattr(
+        orchestrator.rag,
+        "answer_question",
+        lambda *a, **k: iter(
+            ['{"token": "标准回答"}', '{"done": true, "sources": []}']
+        ),
+    )
+
+    def forbidden_synthesis(*args, **kwargs):
+        raise AssertionError("目标缺失且无全局证据时不得直接合成")
+
+    monkeypatch.setattr(orchestrator.llm, "stream", forbidden_synthesis)
+    trace: dict = {}
+    events = [
+        json.loads(event)
+        for event in orchestrator.run_enhanced("问题", "admin", None, trace)
+    ]
+
+    assert trace["sub_questions"][1]["pool"] == "chain"
+    assert trace["sub_questions"][1]["chain_target_miss"] is True
+    assert trace["sub_questions"][1]["chain_target_missing_anchors"] == ["25"]
+    assert trace["trigger_decision"]["chain_target_miss_ids"] == [2]
+    assert "".join(event.get("token", "") for event in events) == "标准回答"
+    assert trace["fallback"] is True
+    assert trace["fallback_reason"] == "chain_target_miss"
+
+
 def test_chain_triggers_round_two_even_when_round_one_succeeds(monkeypatch, client):
     """链式问题的第二跳由 depends_on 占位符驱动，与第一轮覆盖是否充分无关。"""
     monkeypatch.setattr(
@@ -271,7 +786,9 @@ def test_chain_triggers_round_two_even_when_round_one_succeeds(monkeypatch, clie
         "truncated": 0,
         "fallback": False,
     }
-    monkeypatch.setattr(orchestrator, "plan_question", lambda q, history=None: plan)
+    monkeypatch.setattr(
+        orchestrator, "plan_question", lambda q, history=None, **k: plan
+    )
     monkeypatch.setattr(
         orchestrator,
         "answer_sub_questions",
@@ -285,7 +802,17 @@ def test_chain_triggers_round_two_even_when_round_one_succeeds(monkeypatch, clie
                 "coverage": "sufficient",
                 "evidence_ids": [],
                 "key_entities": ["SC-300"],
-                "evidence": [],
+                    "evidence": [
+                        {
+                            "doc_id": 1,
+                            "chunk_id": 0,
+                            "parent_start_line": 1,
+                            "parent_end_line": 2,
+                            "filename": "第一跳证据.md",
+                            "domain": "product",
+                            "text": "第一跳证据：配套电芯型号为 SC-300",
+                        }
+                    ],
                 "retrieval": [],
                 "order": None,
                 "error": None,
@@ -322,6 +849,8 @@ def test_chain_triggers_round_two_even_when_round_one_succeeds(monkeypatch, clie
     )
     assert trace["budgets"]["chain_limit"] > 0
     assert trace["sub_questions"][1]["pool"] == "chain"
+    assert trace["sub_questions"][1]["chain_target_miss"] is False
+    assert trace["trigger_decision"]["chain_target_miss_ids"] == []
 
 
 # ── 编排层失败语义与预算（设计文档 2.6 / 7.8）─────────────────────────────
@@ -330,7 +859,9 @@ def test_chain_triggers_round_two_even_when_round_one_succeeds(monkeypatch, clie
 def _consume(monkeypatch, plan, sub_results, *, question="问题", role="admin",
              stream_impl=None, trace=None):
     """直接消费 run_enhanced 事件流（不经 HTTP），用于失败分支测试。"""
-    monkeypatch.setattr(orchestrator, "plan_question", lambda q, history=None: plan)
+    monkeypatch.setattr(
+        orchestrator, "plan_question", lambda q, history=None, **k: plan
+    )
     monkeypatch.setattr(
         orchestrator,
         "answer_sub_questions",
@@ -339,7 +870,11 @@ def _consume(monkeypatch, plan, sub_results, *, question="问题", role="admin",
     if stream_impl is not None:
         monkeypatch.setattr(orchestrator.llm, "stream", stream_impl)
     events = [json.loads(event) for event in orchestrator.run_enhanced(
-        question, role, None, trace
+        question,
+        role,
+        None,
+        trace,
+        routing_policy=orchestrator.ROUTING_LEGACY_PARALLEL,
     )]
     return events
 
@@ -487,9 +1022,22 @@ def test_total_budget_exhausted_skips_round_two(monkeypatch):
         item["answer"] = "SC-300"
         item["coverage"] = "sufficient"
         item["key_entities"] = ["SC-300"]
+        item["evidence"] = [
+            {
+                "doc_id": 1,
+                "chunk_id": 0,
+                "parent_start_line": 1,
+                "parent_end_line": 2,
+                "filename": "第一跳证据.md",
+                "domain": "product",
+                "text": "第一跳证据：配套电芯型号为 SC-300",
+            }
+        ]
         return [item]
 
-    monkeypatch.setattr(orchestrator, "plan_question", lambda q, history=None: plan)
+    monkeypatch.setattr(
+        orchestrator, "plan_question", lambda q, history=None, **k: plan
+    )
     monkeypatch.setattr(orchestrator, "answer_sub_questions", answer)
     monkeypatch.setattr(orchestrator.llm, "stream", lambda *a, **k: iter(["答"]))
 

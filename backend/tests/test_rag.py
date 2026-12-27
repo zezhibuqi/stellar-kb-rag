@@ -27,7 +27,7 @@ def _default_knowledge_route(monkeypatch):
     monkeypatch.setattr(
         order_qa,
         "route_question",
-        lambda question, history=None: {
+        lambda question, history=None, **kwargs: {
             "intent": "knowledge",
             "filters": {},
             "aggregation": None,
@@ -70,6 +70,29 @@ def _seed_docs(monkeypatch, *items):
 def _identity_rerank(documents, query, top_n=5):
     """重排替身：保持召回顺序（用例只关心上下文与来源组装）。"""
     return list(documents[:top_n])
+
+
+def test_answer_question_uses_precomputed_route_without_rerouting(monkeypatch):
+    """已有规划路由时，标准链路直接执行意图，不再调用一次路由模型。"""
+    monkeypatch.setattr(
+        order_qa,
+        "route_question",
+        lambda *a, **k: pytest.fail("预计算路由存在时不得重新路由"),
+    )
+    monkeypatch.setattr(rag, "hybrid_search_with_permission", lambda *a, **k: [])
+
+    result = rag.answer_question(
+        "问题",
+        user_role="admin",
+        route={
+            "intent": "knowledge",
+            "filters": {},
+            "aggregation": None,
+            "fallback": False,
+        },
+    )
+
+    assert result["answer"] == rag.NO_ANSWER
 
 
 def _order_route(filters=None, aggregation=None, intent="order"):
@@ -280,7 +303,7 @@ def test_history_included_in_prompt(monkeypatch, client):
 def test_order_route_unauthorized_returns_refusal(monkeypatch, client):
     """纯订单意图越权：直接返回固定拒绝话术，绝不调用 LLM。"""
     monkeypatch.setattr(
-        order_qa, "route_question", lambda q, history=None: _order_route(
+        order_qa, "route_question", lambda q, history=None, **k: _order_route(
             {"order_no": "DD20260315004"}
         )
     )
@@ -306,7 +329,7 @@ def test_order_route_unauthorized_returns_refusal(monkeypatch, client):
 def test_order_route_authorized_hit(monkeypatch, client):
     """有权限的订单查询：答案来自模型，来源标记为数据库来源。"""
     monkeypatch.setattr(
-        order_qa, "route_question", lambda q, history=None: _order_route(
+        order_qa, "route_question", lambda q, history=None, **k: _order_route(
             {"order_no": "DD20260315004"}
         )
     )
@@ -330,7 +353,7 @@ def test_order_route_authorized_hit(monkeypatch, client):
 def test_order_route_no_result_fixed(monkeypatch, client):
     """订单查不到结果：返回固定话术（不调用 LLM），来源里注明命中 0 条。"""
     monkeypatch.setattr(
-        order_qa, "route_question", lambda q, history=None: _order_route(
+        order_qa, "route_question", lambda q, history=None, **k: _order_route(
             {"order_no": "DD99999999"}
         )
     )
@@ -355,7 +378,7 @@ def test_order_route_no_result_fixed(monkeypatch, client):
 def test_mixed_unauthorized_returns_refusal_then_knowledge(monkeypatch, client):
     """混合意图越权：订单部分给拒绝前缀，知识部分照常回答（来源只含向量来源）。"""
     monkeypatch.setattr(
-        order_qa, "route_question", lambda q, history=None: _order_route(
+        order_qa, "route_question", lambda q, history=None, **k: _order_route(
             {"order_no": "DD20260315004"}, intent="mixed"
         )
     )
@@ -378,7 +401,7 @@ def test_mixed_unauthorized_returns_refusal_then_knowledge(monkeypatch, client):
 def test_mixed_authorized_sources_both(monkeypatch, client):
     """混合意图有权限：来源同时包含 vector 与 database 两类。"""
     monkeypatch.setattr(
-        order_qa, "route_question", lambda q, history=None: _order_route(
+        order_qa, "route_question", lambda q, history=None, **k: _order_route(
             {"order_no": "DD20260315004"}, intent="mixed"
         )
     )
@@ -401,7 +424,7 @@ def test_mixed_authorized_sources_both(monkeypatch, client):
 def test_mixed_order_no_result_with_knowledge(monkeypatch, client):
     """混合意图但订单无结果：拼「未查询到订单」前缀后继续回答知识部分。"""
     monkeypatch.setattr(
-        order_qa, "route_question", lambda q, history=None: _order_route(
+        order_qa, "route_question", lambda q, history=None, **k: _order_route(
             {"order_no": "DD99999999"}, intent="mixed"
         )
     )
@@ -426,7 +449,7 @@ def test_router_fallback_prefix(monkeypatch, client):
     monkeypatch.setattr(
         order_qa,
         "route_question",
-        lambda q, history=None: {
+        lambda q, history=None, **k: {
             "intent": "knowledge",
             "filters": {},
             "aggregation": None,
@@ -450,7 +473,7 @@ def test_router_fallback_prefix(monkeypatch, client):
 def test_order_route_sse(monkeypatch, client):
     """订单问答的流式路径：token 正常下发，done 事件里带数据库来源。"""
     monkeypatch.setattr(
-        order_qa, "route_question", lambda q, history=None: _order_route(
+        order_qa, "route_question", lambda q, history=None, **k: _order_route(
             {"order_no": "DD20260315004"}
         )
     )

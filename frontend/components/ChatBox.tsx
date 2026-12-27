@@ -83,13 +83,21 @@ function traceProcess(item: StoredMessage): SubProcess[] {
     | { sub_questions?: Array<Record<string, unknown>> }
     | null;
   if (!trace?.sub_questions) return [];
-  return trace.sub_questions.map((entry) => ({
-    id: Number(entry.id ?? 0),
-    text: String(entry.query ?? ""),
-    answer: entry.answer ? String(entry.answer) : undefined,
-    coverage: entry.coverage ? String(entry.coverage) : undefined,
-    error: entry.error ? String(entry.error) : null,
-  }));
+  return trace.sub_questions.map((entry) => {
+    const pool = String(entry.pool ?? "");
+    const followUpOf = Number.isInteger(entry.follow_up_of)
+      ? Number(entry.follow_up_of)
+      : null;
+    return {
+      id: Number(entry.id ?? 0),
+      text: String(entry.query ?? ""),
+      answer: entry.answer ? String(entry.answer) : undefined,
+      coverage: entry.coverage ? String(entry.coverage) : undefined,
+      error: entry.error ? String(entry.error) : null,
+      followUp: followUpOf !== null || pool === "chain" || pool === "gap",
+      dependsOn: followUpOf,
+    };
+  });
 }
 
 /**
@@ -248,7 +256,7 @@ export default function ChatBox() {
     const finishWith = (text: string) => {
       // 中断/失败时把已产出的内容保留下来，并在末尾补一句状态说明
       answer = answer ? `${answer}\n\n（${text}）` : text;
-      updateLast((item) => ({ ...item, content: answer }));
+      updateLast((item) => ({ ...item, content: answer, planning: false }));
     };
 
     try {
@@ -260,9 +268,20 @@ export default function ChatBox() {
         {
           onToken: (token) => {
             answer += token;
-            updateLast((item) => ({ ...item, content: answer }));
+            // 并列/非法计划会静默回退标准模式，不再发送 planned/synthesizing；
+            // 首个 token 到达即结束“正在分析问题”，避免占位条永久停留。
+            updateLast((item) => ({
+              ...item,
+              content: answer,
+              planning: false,
+            }));
           },
-          onDone: (sources) => updateLast((item) => ({ ...item, sources })),
+          onDone: (sources) =>
+            updateLast((item) => ({
+              ...item,
+              sources,
+              planning: false,
+            })),
           onError: (text) => {
             finishWith(text);
             message.error(text);

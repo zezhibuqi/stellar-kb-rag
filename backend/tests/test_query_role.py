@@ -161,9 +161,9 @@ def test_enhanced_chat_uses_query_role(monkeypatch, client):
 def test_admin_order_query_obeys_simulated_role(monkeypatch, client):
     """管理员模拟 employee 时，订单问题仍按 employee 权限拒绝且不调用 LLM。"""
     monkeypatch.setattr(
-        order_qa,
-        "route_question",
-        lambda question, history=None: {
+            order_qa,
+            "route_question",
+            lambda question, history=None, **kwargs: {
             "intent": "order",
             "filters": {"order_no": "DD20260315004"},
             "aggregation": None,

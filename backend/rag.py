@@ -203,6 +203,7 @@ def _prefixed_llm_answer(
     stream: bool,
     temperature=None,
     usage: dict | None = None,
+    provider=None,
 ):
     """前缀 + LLM 生成（前缀先作为 token 输出）。
 
@@ -219,6 +220,8 @@ def _prefixed_llm_answer(
                 stream_kwargs["temperature"] = temperature
             if usage is not None:
                 stream_kwargs["usage"] = usage
+            if provider is not None:
+                stream_kwargs["provider"] = provider
             tokens = llm.stream(prompt, **stream_kwargs)
             for token in tokens:
                 yield json.dumps({"token": token}, ensure_ascii=False)
@@ -233,6 +236,8 @@ def _prefixed_llm_answer(
         invoke_kwargs["temperature"] = temperature
     if usage is not None:
         invoke_kwargs["usage"] = usage
+    if provider is not None:
+        invoke_kwargs["provider"] = provider
     answer = llm.invoke(prompt, **invoke_kwargs)
     result = {
         "answer": (prefix + "\n\n" + answer) if prefix else answer,
@@ -249,13 +254,16 @@ def answer_question(
     user_role: str = "employee",
     stream: bool = False,
     usage: dict | None = None,
+    provider=None,
+    route: dict | None = None,
 ):
     """意图路由 → 订单查询 / 知识检索 → 合并上下文 → LLM 生成。
 
     usage：可选的调用方字典。显式传入时，生成步骤的 token 用量写入该字典，并随
     非流式结果 / 流式 done 事件回传；默认 None 时请求与返回结构与生产路径一致。
     """
-    route = order_qa.route_question(question, history)
+    provider = provider or llm.get_active_provider()
+    route = route or order_qa.route_question(question, history, provider=provider)
     intent = route["intent"]
 
     refusal_prefix = ""
@@ -309,6 +317,7 @@ def answer_question(
             stream,
             answer_temperature,
             usage=usage,
+            provider=provider,
         )
 
     if intent == "order":
@@ -324,6 +333,7 @@ def answer_question(
             stream,
             answer_temperature,
             usage=usage,
+            provider=provider,
         )
 
     # intent == "mixed"
@@ -338,6 +348,7 @@ def answer_question(
             stream,
             answer_temperature,
             usage=usage,
+            provider=provider,
         )
 
     if not order_hit and not vector_sources:
@@ -354,6 +365,7 @@ def answer_question(
             stream,
             answer_temperature,
             usage=usage,
+            provider=provider,
         )
 
     context_parts = [order_context]
@@ -367,4 +379,5 @@ def answer_question(
         stream,
         answer_temperature,
         usage=usage,
+        provider=provider,
     )

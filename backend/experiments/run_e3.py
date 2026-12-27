@@ -656,6 +656,7 @@ def run_question(
                     trigger_rule=config["trigger_rule"],
                     enable_chain_pool=config["enable_chain_pool"],
                     enable_gap_pool=config["enable_gap_pool"],
+                    routing_policy=orchestrator.ROUTING_LEGACY_PARALLEL,
                 ):
                     events.append(json.loads(raw_event))
             except Exception as exc:  # noqa: BLE001 - 实验必须落盘失败记录

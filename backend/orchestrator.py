@@ -1,19 +1,23 @@
 """增强模式编排（设计文档 7.8）。
 
-链路：规划（一次 LLM 调用）→ 第一轮子问题并行检索作答 → 有界第二轮（链式池 +
-缺口池）→ 逐项合成流式输出。规划连续两次解析失败、整轮时间预算耗尽、全部子问题
-作答失败、合成未吐字即失败，四种情况都退回标准模式单跳并显式说明；全部子问题被
-订单工具拒绝时不调用 LLM，直接返回固定话术。
+链路：规划（一次 LLM 调用）→ 只放行结构合法的真依赖计划 → 原问题全局检索 →
+第一轮子问题检索作答 → 有界第二轮（链式池 + 缺口池）→ 逐项合成流式输出。
+并列、单子问题或非法依赖计划直接回退标准模式；规划连续两次解析失败、整轮时间预算
+耗尽、全部子问题作答失败、合成未吐字即失败，也都退回标准模式单跳并显式说明。
+全部子问题被订单工具拒绝时不调用 LLM，直接返回固定话术。
 """
 
 import logging
 import json
 import re
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor, wait
+from decimal import Decimal, InvalidOperation
 
 import agent_tools
 import chroma_store
+from enhanced_sources import collect_sources
 import llm
 import order_qa
 import rag
@@ -44,10 +48,25 @@ TRIGGER_RULE_EXPLICIT = "explicit"
 TRIGGER_RULE_COVERAGE_ONLY = "coverage_only"
 TRIGGER_RULES = (TRIGGER_RULE_EXPLICIT, TRIGGER_RULE_COVERAGE_ONLY)
 
+# 增强模式准入策略。生产默认只让存在顺序依赖的计划进入拆解链路；
+# legacy_parallel 仅用于复现 E2/E3 等历史实验。
+ROUTING_DEPENDENCY_REQUIRED = "dependency_required"
+ROUTING_LEGACY_PARALLEL = "legacy_parallel"
+ROUTING_POLICIES = (ROUTING_DEPENDENCY_REQUIRED, ROUTING_LEGACY_PARALLEL)
+
 # 单次子答案调用的 token 预算。同样要给足：推理型模型会先花掉大量预算再输出
 # JSON，实测 800 在证据较长（如年报片段）时会被耗尽并抛错，表现为子答案
 # 空空如也、覆盖状态为缺失。取值走配置，便于按实际用量调整。
 SUB_ANSWER_MAX_TOKENS = Config.AGENT_SUB_ANSWER_MAX_TOKENS
+
+_COVERAGE_REFUSAL_RE = re.compile(
+    r"未提供|未包含|未给出|未披露|未涉及|未找到|无法回答|没有相关|证据不足|缺少|"
+    r"未在知识库中找到|无相关"
+)
+_COVERAGE_ANCHOR_RE = re.compile(
+    r"[A-Za-z][A-Za-z0-9]*(?:[-_.][A-Za-z0-9]+)+|"
+    r"\d[\d,]*(?:\.\d+)?"
+)
 
 # 规划调用的 token 预算。不能沿用提供方的 router_max_tokens（默认 300）：
 # 那是给标准模式的短路由提示词配的。实测 DeepSeek-V4-Flash 在链式问题上
@@ -199,14 +218,25 @@ def _normalize(data: dict) -> dict:
     }
 
 
-def plan_question(question: str, history: list | None = None) -> dict:
+def plan_question(
+    question: str,
+    history: list | None = None,
+    *,
+    provider=None,
+) -> dict:
     """规划一次；解析失败重试一次，仍失败返回 fallback 标记。"""
     prompt = build_plan_prompt(question, history)
     usage: dict = {}
+    provider = provider or llm.get_active_provider()
     for attempt in range(2):
         try:
             plan = _normalize(
-                llm.invoke_json(prompt, max_tokens=PLAN_MAX_TOKENS, usage=usage)
+                llm.invoke_json(
+                    prompt,
+                    max_tokens=PLAN_MAX_TOKENS,
+                    usage=usage,
+                    provider=provider,
+                )
             )
             plan["usage"] = usage
             return plan
@@ -425,10 +455,30 @@ def _base_result(sub_question: dict) -> dict:
         "query": sub_question["query"],
         "source": sub_question["source"],
         "pool": sub_question.get("pool", POOL_ROUND_ONE),
+        "follow_up_of": sub_question.get("follow_up_of"),
         "answer": "",
         "coverage": COVERAGE_MISSING,
+        "model_coverage": COVERAGE_MISSING,
+        "coverage_source": "model",
+        "coverage_audit": {
+            "model_coverage": COVERAGE_MISSING,
+            "effective_coverage": COVERAGE_MISSING,
+            "supported_anchors": [],
+        },
         "evidence_ids": [],
+        "citation_audit": {"model": [], "valid": [], "invalid": []},
         "key_entities": [],
+        "model_key_entities": [],
+        "entity_validation": {
+            "model": [],
+            "accepted": [],
+            "rejected": [],
+            "reason": "entity_missing",
+        },
+        "chain_target_miss": None,
+        "target_anchors": list(sub_question.get("target_anchors") or []),
+        "chain_target_missing_anchors": [],
+        "unresolved_reason": None,
         "evidence": [],
         "retrieval": [],
         "order": None,
@@ -446,7 +496,9 @@ def _normalize_sub_answer(data: dict) -> dict:
     answer = (data.get("answer") or "").strip()
     coverage = data.get("coverage")
     if coverage not in COVERAGES:
-        coverage = COVERAGE_SUFFICIENT if answer else COVERAGE_MISSING
+        # coverage 枚举不可信时不能因“有正文”就升为充分；有正文最多保守记为
+        # partial，仍进入缺口补查与合成提示，空正文才是 missing。
+        coverage = COVERAGE_PARTIAL if answer else COVERAGE_MISSING
     evidence_ids = [
         value
         for value in (data.get("evidence_ids") or [])
@@ -465,6 +517,93 @@ def _normalize_sub_answer(data: dict) -> dict:
     }
 
 
+def _merge_sub_answer_evidence(
+    local_items: list[dict], global_items: list[dict] | None
+) -> list[dict]:
+    """合并子问题证据与原问题全局证据，按证据单元去重并标明来源范围。"""
+    if not global_items:
+        return list(local_items)
+    merged: list[dict] = []
+    seen: set[tuple] = set()
+    for scope, items in (
+        ("sub_question", local_items),
+        ("global", global_items),
+    ):
+        for item in items:
+            key = chroma_store.evidence_unit_key(
+                item.get("doc_id"),
+                item.get("parent_start_line"),
+                item.get("parent_end_line"),
+                item.get("chunk_id"),
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+            merged.append({**item, "evidence_scope": scope})
+    return merged
+
+
+def _normalized_anchor(token: str) -> str:
+    """把型号/数值锚点归一成可比较形式（大小写、千分位、尾零不影响匹配）。"""
+    token = unicodedata.normalize("NFKC", token).strip()
+    if token[:1].isalpha():
+        return token.lower()
+    try:
+        value = Decimal(token.replace(",", ""))
+    except InvalidOperation:
+        return token
+    return format(value.normalize(), "f")
+
+
+def _extract_anchor_tokens(text: str) -> list[str]:
+    """从文本中按出现顺序抽取型号/编码与数值锚点。"""
+    normalized = unicodedata.normalize("NFKC", text or "")
+    anchors: list[str] = []
+    for match in _COVERAGE_ANCHOR_RE.finditer(normalized):
+        value = _normalized_anchor(match.group(0))
+        if value and value not in anchors:
+            anchors.append(value)
+    return anchors
+
+
+def _audit_sub_answer_coverage(result: dict, evidence_items: list[dict]) -> dict:
+    """用证据原文审计模型自报 coverage，返回独立审计字段。
+
+    只处理一种明确矛盾：模型报 missing，却在非拒答句中给出了被证据原文支持的
+    型号或数值。此时至少应为 partial；不会把 partial 擅自升级成 sufficient，
+    也不会覆盖或丢弃模型原始判断。
+    """
+    model_coverage = result["coverage"]
+    supported: list[str] = []
+    answer = result.get("answer") or ""
+    evidence_text = "\n".join(str(item.get("text") or "") for item in evidence_items)
+    evidence_tokens = set(_extract_anchor_tokens(evidence_text))
+    if model_coverage == COVERAGE_MISSING and evidence_tokens:
+        normalized_answer = unicodedata.normalize("NFKC", answer)
+        for sentence in re.split(r"[。！？!?；;\n]+", normalized_answer):
+            if _COVERAGE_REFUSAL_RE.search(sentence):
+                continue
+            for anchor in _extract_anchor_tokens(sentence):
+                if anchor in evidence_tokens and anchor not in supported:
+                    supported.append(anchor)
+
+    effective = model_coverage
+    source = "model"
+    if supported:
+        effective = COVERAGE_PARTIAL
+        source = "evidence_check"
+    return {
+        "coverage": effective,
+        "model_coverage": model_coverage,
+        "coverage_source": source,
+        "coverage_audit": {
+            "model_coverage": model_coverage,
+            "effective_coverage": effective,
+            "supported_anchors": supported,
+        },
+    }
+
+
 def answer_sub_questions(
     plan: dict,
     question: str,
@@ -473,17 +612,24 @@ def answer_sub_questions(
     history: list | None = None,
     state: dict | None = None,
     timeout: float | None = None,
+    global_evidence: list[dict] | None = None,
+    provider=None,
+    validate_entities: bool = True,
+    audit_coverage: bool = True,
 ) -> list[dict]:
     """并行取得每个子问题的子答案；单个子问题失败不影响其他子问题。
 
     timeout：本批等待上限（秒），默认 `AGENT_SUB_TIMEOUT`；编排器会用整轮剩余
     预算进一步收紧，避免一批等待吃掉整个循环的时间预算。
+    global_evidence：由用户原问题检索得到的共享证据；与局部证据去重合并后进入
+    提示词，并单独标记 evidence_scope，供 coverage 审计与合成去重使用。
     """
     sub_questions = plan.get("sub_questions") or []
     if not sub_questions:
         return []
 
     evidence_map = collect_evidence(sub_questions, search_tool, order_tool, state)
+    provider = provider or llm.get_active_provider()
     results = [_base_result(sub_question) for sub_question in sub_questions]
     wait_timeout = Config.AGENT_SUB_TIMEOUT if timeout is None else max(0.0, timeout)
 
@@ -497,7 +643,6 @@ def answer_sub_questions(
         try:
             sub_question = sub_questions[index]
             evidence = evidence_map[sub_question["id"]]
-            result["evidence"] = evidence["items"]
             result["retrieval"] = evidence.get("variants") or []
             if evidence["kind"] == SOURCE_ORDER:
                 order_result = evidence["result"]
@@ -506,19 +651,78 @@ def answer_sub_questions(
                     return result
                 evidence_text = order_qa.format_order_context(order_result)
             else:
-                evidence_text = _format_knowledge_evidence(evidence["items"])
-                if not evidence["items"]:
+                prompt_evidence = _merge_sub_answer_evidence(
+                    evidence["items"], global_evidence
+                )
+                result["evidence"] = prompt_evidence
+                evidence_text = _format_knowledge_evidence(prompt_evidence)
+                if not prompt_evidence:
                     return result
 
             prompt = build_sub_answer_prompt(question, sub_question, evidence_text)
             usage: dict = {}
-            result.update(
-                _normalize_sub_answer(
-                    llm.invoke_json(
-                        prompt, max_tokens=SUB_ANSWER_MAX_TOKENS, usage=usage
-                    )
+            normalized_answer = _normalize_sub_answer(
+                llm.invoke_json(
+                    prompt,
+                    max_tokens=SUB_ANSWER_MAX_TOKENS,
+                    usage=usage,
+                    provider=provider,
                 )
             )
+            result.update(normalized_answer)
+            result["model_key_entities"] = list(
+                normalized_answer["key_entities"]
+            )
+            if evidence["kind"] == SOURCE_KNOWLEDGE:
+                model_citations = list(normalized_answer["evidence_ids"])
+                valid_citations = [
+                    value
+                    for value in model_citations
+                    if 1 <= value <= len(prompt_evidence)
+                ]
+                result["evidence_ids"] = valid_citations
+                result["citation_audit"] = {
+                    "model": model_citations,
+                    "valid": valid_citations,
+                    "invalid": [
+                        value
+                        for value in model_citations
+                        if value not in valid_citations
+                    ],
+                }
+            if audit_coverage:
+                result.update(
+                    _audit_sub_answer_coverage(
+                        result,
+                        prompt_evidence
+                        if evidence["kind"] == SOURCE_KNOWLEDGE
+                        else [],
+                    )
+                )
+            else:
+                result.update(
+                    {
+                        "model_coverage": result["coverage"],
+                        "coverage_source": "model",
+                        "coverage_audit": {
+                            "model_coverage": result["coverage"],
+                            "effective_coverage": result["coverage"],
+                            "supported_anchors": [],
+                        },
+                    }
+                )
+            if validate_entities:
+                entity_validation = _validate_chain_entities(
+                    result,
+                    question=question,
+                    evidence_items=(
+                        prompt_evidence
+                        if evidence["kind"] == SOURCE_KNOWLEDGE
+                        else [{"text": evidence_text}]
+                    ),
+                )
+                result["entity_validation"] = entity_validation
+                result["key_entities"] = list(entity_validation["accepted"])
             result["usage"] = usage
             return result
         except Exception as exc:  # noqa: BLE001 - 单个子问题失败不阻塞其他
@@ -529,14 +733,18 @@ def answer_sub_questions(
             # 失败也要留下耗时：排查「时好时坏」时先看这里
             result["elapsed_ms"] = int((time.monotonic() - started) * 1000)
 
-    with ThreadPoolExecutor(
+    executor = ThreadPoolExecutor(
         max_workers=max(1, min(len(sub_questions), Config.AGENT_MAX_SUB_QUESTIONS)),
         thread_name_prefix="agent-sub",
-    ) as executor:
+    )
+    futures: dict = {}
+    all_done = False
+    try:
         futures = {
             executor.submit(run, index): index for index in range(len(sub_questions))
         }
         done, not_done = wait(futures.keys(), timeout=wait_timeout)
+        all_done = not not_done
         for future in done:
             index = futures[future]
             try:
@@ -548,6 +756,14 @@ def answer_sub_questions(
             index = futures[future]
             logger.warning("子问题 %s 超时", index + 1)
             results[index]["error"] = "子问题作答超时"
+    finally:
+        # 标准库上下文管理器会 shutdown(wait=True)，即使 wait() 已超时也会继续
+        # 等待慢线程结束。请求线程必须在预算到点时立即返回；运行中的上游调用无法
+        # 强制取消，但取消排队任务并让线程在后台自然收尾。
+        for future in futures:
+            if not future.done():
+                future.cancel()
+        executor.shutdown(wait=all_done, cancel_futures=True)
 
     return results
 
@@ -579,6 +795,7 @@ def build_synthesis_prompt(
     history: list | None = None,
     *,
     allow_derived_arithmetic: bool = False,
+    global_evidence: list[dict] | None = None,
 ) -> str:
     """合成提示词：按子问题逐项落位，缺项显式写「未在知识库中找到依据」。
 
@@ -596,12 +813,27 @@ def build_synthesis_prompt(
             f"状态：{state}",
             f"子答案：{item['answer'] or '（无）'}",
         ]
-        if item["evidence"]:
-            block.append("依据：" + _format_knowledge_evidence(item["evidence"]))
+        evidence_items = item["evidence"]
+        if global_evidence:
+            # 全局证据在提示词末尾单独列一次；这里只保留该子问题自己的依据，避免重复。
+            evidence_items = [
+                evidence
+                for evidence in evidence_items
+                if evidence.get("evidence_scope") != "global"
+            ]
+        if evidence_items:
+            block.append("依据：" + _format_knowledge_evidence(evidence_items))
         elif item.get("order") and item["order"].get("status") == "ok":
             block.append("依据：" + order_qa.format_order_context(item["order"]))
         blocks.append("\n".join(block))
 
+    global_rule = (
+        "原问题全局证据由用户原问题直接检索得到，可用于补全或纠错子答案。"
+        "某项子问题虽标为证据部分缺失或缺失，但全局证据已明确给出该属性时，"
+        f"必须按全局证据回答，不得再写「{NO_EVIDENCE_NOTE}」。\n\n"
+        if global_evidence
+        else ""
+    )
     calculation_rule = (
         "3. 若问题要求比较、差值、合计、占比等计算，必须依据上述原值完成基本算术并"
         "给出结果；参与运算的原值必须逐字来自依据，运算结果无需在原文中逐字出现，"
@@ -619,9 +851,23 @@ def build_synthesis_prompt(
         "2. 子答案只是线索，事实以「依据」中的原文为准；回答里出现的数值必须能在依据中"
         "逐字找到，不要四舍五入或换算单位。\n"
         f"{calculation_rule}"
+        f"{global_rule}"
         f"{order_qa._format_history(history)}"
         f"用户问题：{question}\n\n分项调查结果：\n"
         + "\n\n".join(blocks)
+        + (
+            "\n\n原问题全局证据：\n"
+            + "\n\n".join(
+                f"[G{index}] {evidence.get('filename', '')}"
+                f"（{evidence.get('domain', '')}，第 "
+                f"{evidence.get('parent_start_line')}-"
+                f"{evidence.get('parent_end_line')} 行）\n"
+                f"{evidence.get('text', '')}"
+                for index, evidence in enumerate(global_evidence, start=1)
+            )
+            if global_evidence
+            else ""
+        )
     )
 
 
@@ -631,16 +877,18 @@ def synthesize(
     history: list | None = None,
     *,
     allow_derived_arithmetic: bool = False,
+    global_evidence: list[dict] | None = None,
+    provider=None,
 ) -> str:
     """非流式合成；流式输出在接口层用同一份 prompt 走 llm.stream。"""
-    return llm.invoke(
-        build_synthesis_prompt(
-            question,
-            sub_results,
-            history,
-            allow_derived_arithmetic=allow_derived_arithmetic,
-        )
+    prompt = build_synthesis_prompt(
+        question,
+        sub_results,
+        history,
+        allow_derived_arithmetic=allow_derived_arithmetic,
+        global_evidence=global_evidence,
     )
+    return llm.invoke(prompt, provider=provider)
 
 
 # ── 有界第二轮与编排入口 ──────────────────────────────────────────────────
@@ -649,6 +897,73 @@ def synthesize(
 def _event(payload: dict) -> str:
     """把编排事件序列化成 SSE data 帧（与标准模式共用同一种线格式）。"""
     return json.dumps(payload, ensure_ascii=False)
+
+
+_UNRESOLVED_CHAIN_MESSAGES = {
+    "dependency_missing": "依赖子问题不存在，未执行下一跳",
+    "dependency_error": "依赖子问题作答失败，未执行下一跳",
+    "dependency_not_sufficient": "依赖子问题证据不足，未执行下一跳",
+    "dependency_evidence_missing": "依赖子问题没有局部证据，未执行下一跳",
+    "entity_missing": "未找到可用的中间实体，未执行下一跳",
+    "generic_entity": "中间实体只是泛称，未执行下一跳",
+    "entity_not_grounded": "中间实体未在证据中出现，未执行下一跳",
+    "entity_not_new": "模型未给出新的中间实体，未执行下一跳",
+    "entity_not_in_answer": "中间实体未出现在子答案中，未执行下一跳",
+    "round_two_limit": "补充检索超过子问题上限，未执行下一跳",
+}
+
+
+def _dependency_plan_status(sub_questions: list[dict]) -> str:
+    """判定规划中的顺序依赖是 none、valid 还是 invalid。
+
+    规划输出不可信：依赖必须指向本计划内的其他子问题，且整个依赖图无环。
+    这里只做结构校验；中间实体是否真实仍由后续证据校验负责。
+    """
+    ids: list[int] = []
+    dependencies: dict[int, int] = {}
+    for item in sub_questions:
+        item_id = item.get("id")
+        if not isinstance(item_id, int) or isinstance(item_id, bool):
+            return "invalid"
+        if item_id in dependencies:
+            return "invalid"
+        dependencies[item_id] = item.get("depends_on")
+        ids.append(item_id)
+
+    declared = [dep for dep in dependencies.values() if dep is not None]
+    if not declared:
+        return "none"
+    id_set = set(ids)
+    for item_id, dependency in dependencies.items():
+        if dependency is None:
+            continue
+        if (
+            not isinstance(dependency, int)
+            or isinstance(dependency, bool)
+            or dependency == item_id
+            or dependency not in id_set
+        ):
+            return "invalid"
+
+    visiting: set[int] = set()
+    visited: set[int] = set()
+
+    def has_cycle(item_id: int) -> bool:
+        if item_id in visiting:
+            return True
+        if item_id in visited:
+            return False
+        visiting.add(item_id)
+        dependency = dependencies[item_id]
+        if dependency is not None and has_cycle(dependency):
+            return True
+        visiting.remove(item_id)
+        visited.add(item_id)
+        return False
+
+    if any(has_cycle(item_id) for item_id in ids):
+        return "invalid"
+    return "valid"
 
 
 def _fill_placeholder(query: str, dependency_id, entity: str) -> str:
@@ -678,6 +993,133 @@ def _normalize_query(query: str) -> str:
     return " ".join((query or "").split()).lower()
 
 
+_GENERIC_CHAIN_ENTITIES = {
+    "供应商",
+    "制造商",
+    "生产商",
+    "公司",
+    "企业",
+    "产品",
+    "型号",
+    "部件",
+    "系统",
+    "证书",
+    "编号",
+    "报告",
+    "文件",
+    "文档",
+    "部门",
+    "客户",
+    "答案",
+    "证据",
+    "数据",
+    "信息",
+}
+
+
+def _compact_entity_text(value: object) -> str:
+    """实体比较用的紧凑形式：全半角、大小写、空白和标点差异不参与比较。"""
+    normalized = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    return "".join(char for char in normalized if char.isalnum())
+
+
+def _entity_text_contains(text: str, entity: str) -> bool:
+    """判断实体是否出现在文本中；ASCII 型号/数字按完整 token 匹配。
+
+    例如 SC-300 可以命中“型号 SC-300。”，但不会命中 SC-3000。中文实体则允许
+    在连续文本中出现，不受原始空格或全半角标点影响。
+    """
+    needle = _compact_entity_text(entity)
+    if not needle:
+        return False
+    if needle.isascii():
+        normalized = unicodedata.normalize("NFKC", text or "").casefold()
+        tokens = re.findall(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*", normalized)
+        return any(_compact_entity_text(token) == needle for token in tokens)
+    return needle in _compact_entity_text(text)
+
+
+def _validate_chain_entities(
+    result: dict,
+    *,
+    question: str | None = None,
+    evidence_items: list[dict] | None = None,
+) -> dict:
+    """校验可驱动下一跳的中间实体，返回 accepted/rejected 审计。
+
+    中间实体必须同时满足：依赖子问题有效且覆盖充分；不是泛称；出现在依赖子问题
+    的局部证据与答案中；且不是首跳查询或用户原问题里已有的实体。全局证据不参与
+    落证，避免原问题直接看到的答案冒充第一跳中间结果。
+    """
+    model_entities = result.get("model_key_entities")
+    if not model_entities:
+        model_entities = result.get("key_entities") or []
+    candidates = []
+    for value in model_entities:
+        text = str(value or "").strip()
+        if text and text not in candidates:
+            candidates.append(text)
+
+    audit = {
+        "model": list(candidates),
+        "accepted": [],
+        "rejected": [],
+        "reason": None,
+    }
+
+    def reject(entity: str, reason: str) -> None:
+        audit["rejected"].append({"entity": entity, "reason": reason})
+        if audit["reason"] is None:
+            audit["reason"] = reason
+
+    if result.get("error"):
+        for entity in candidates:
+            reject(entity, "dependency_error")
+        audit["reason"] = audit["reason"] or "dependency_error"
+        return audit
+    if result.get("coverage") != COVERAGE_SUFFICIENT:
+        for entity in candidates:
+            reject(entity, "dependency_not_sufficient")
+        audit["reason"] = "dependency_not_sufficient"
+        return audit
+    if not candidates:
+        audit["reason"] = "entity_missing"
+        return audit
+
+    items = evidence_items
+    if items is None:
+        items = [
+            item
+            for item in (result.get("evidence") or [])
+            if item.get("evidence_scope") != "global"
+        ]
+    evidence_text = "\n".join(str(item.get("text") or "") for item in items)
+    if not _compact_entity_text(evidence_text):
+        for entity in candidates:
+            reject(entity, "dependency_evidence_missing")
+        return audit
+
+    query_text = " ".join(
+        part for part in (result.get("query"), question) if part
+    )
+    answer_text = str(result.get("answer") or "")
+    for entity in candidates:
+        compact = _compact_entity_text(entity)
+        if len(compact) < 2 or entity in _GENERIC_CHAIN_ENTITIES:
+            reject(entity, "generic_entity")
+        elif not _entity_text_contains(evidence_text, entity):
+            reject(entity, "entity_not_grounded")
+        elif _entity_text_contains(query_text, entity):
+            reject(entity, "entity_not_new")
+        elif not answer_text or not _entity_text_contains(answer_text, entity):
+            reject(entity, "entity_not_in_answer")
+        else:
+            audit["accepted"].append(entity)
+    if audit["accepted"]:
+        audit["reason"] = None
+    return audit
+
+
 def _is_redundant(query: str, existing: list[str]) -> bool:
     """同一轮内已经查过（或被更宽的查询覆盖）就不再重复检索。
 
@@ -697,6 +1139,8 @@ def build_round_two_plan(
     pending: list[dict] | None = None,
     limit: int | None = None,
     question: str | None = None,
+    validate_entities: bool = True,
+    reuse_original_evidence: bool = False,
 ) -> dict:
     """第二轮计划，由两部分组成：
 
@@ -704,17 +1148,19 @@ def build_round_two_plan(
        中间实体填实占位符后执行——这正是链式问题的第二跳。
     2. **缺口补充**：对覆盖为部分/缺失的子问题，直接用其关键实体再查一轮。
 
-    待定项若无法展开（依赖无结果或没有中间实体），优先回退用**用户原问题**检索一次
-    （原问题的措辞通常比规划器事先写好的占位查询更贴原文）；连原问题都没有时，
-    才在 unresolved_pending 里返回，由调用方作为「证据缺失」写入结果，避免静默漏项。
+    默认只允许通过证据校验的中间实体驱动链式延伸；没有合格实体时写入
+    unresolved_pending 并记录原因。validate_entities=False 仅供历史实验复现旧版
+    “无实体时直接用原问题/意图词检索”的行为。
     """
     sub_questions: list[dict] = []
     unresolved_pending: list[dict] = []
+    unresolved_reasons: dict[str, str] = {}
     added_queries: list[str] = []
-    seen_intents: set = set()
+    seen_intents: set[tuple] = set()
     offset = len(sub_results)
     results_by_id = {item["id"]: item for item in sub_results}
     fallback_used = False
+    original_alt_query = None if reuse_original_evidence else question
 
     def add(
         query: str,
@@ -737,20 +1183,40 @@ def build_round_two_plan(
             }
         )
 
+    def mark_unresolved(item: dict, reason: str) -> None:
+        """把无法展开的待定项记为显式缺失，并保留机器可读原因。"""
+        unresolved_reasons[str(item["id"])] = reason
+        unresolved_pending.append({**item, "unresolved_reason": reason})
+
     for item in pending or []:
         intent_key = _normalize_query(_strip_placeholders(item["query"]))
-        if intent_key and intent_key in seen_intents:
-            # 同一意图的重复待定项（例如「SC-500 年报释义 正式全称」与
-            # 「SC-300 年报释义 正式全称」）只保留第一个，避免无谓占用链式池
+        # 只对“同一个依赖 + 同一个目标意图”去重。不同依赖即使去掉占位符后的
+        # 意图文本相同（如两家供应商都要查 ISO 9001），也是两条独立分支。
+        dedupe_key = (item.get("depends_on"), intent_key)
+        if intent_key and dedupe_key in seen_intents:
             logger.info("待定子问题意图重复，跳过：%s", item["query"])
             continue
         if intent_key:
-            seen_intents.add(intent_key)
+            seen_intents.add(dedupe_key)
         dependency = results_by_id.get(item.get("depends_on"))
-        entities = dependency["key_entities"] if dependency else []
+        if dependency is None:
+            entities = []
+            entity_reason = "dependency_missing"
+        elif validate_entities:
+            validation = _validate_chain_entities(dependency, question=question)
+            dependency["model_key_entities"] = list(validation["model"])
+            dependency["entity_validation"] = validation
+            dependency["key_entities"] = list(validation["accepted"])
+            entities = list(validation["accepted"])
+            entity_reason = validation["reason"] or "entity_not_validated"
+        else:
+            entities = list(dependency.get("key_entities") or [])
+            entity_reason = "entity_missing"
         if not entities:
-            # 拿不到中间实体：优先用该子问题**去掉占位符的意图词**检索
-            # （它比整条原问题更贴近文档用词），实在没有再退回原问题
+            if validate_entities:
+                mark_unresolved(item, entity_reason)
+                continue
+            # 历史实验开关：拿不到中间实体时，用去掉占位符的意图词或原问题直接检索。
             intent_terms = _strip_placeholders(item["query"])
             fallback_query = intent_terms or question or ""
             if fallback_query and not fallback_used and not _is_redundant(
@@ -760,23 +1226,27 @@ def build_round_two_plan(
                 add(
                     fallback_query,
                     item.get("depends_on"),
-                    alt_query=question,
+                    alt_query=original_alt_query,
                     pool=POOL_CHAIN,
                 )
             else:
-                unresolved_pending.append(item)
+                mark_unresolved(item, entity_reason)
             continue
         for entity in entities[:2]:
             if limit is not None and len(sub_questions) >= limit:
-                unresolved_pending.append(item)
+                mark_unresolved(item, "round_two_limit")
                 break
             add(
                 _fill_placeholder(item["query"], item.get("depends_on"), entity),
                 item.get("depends_on"),
-                alt_query=question,
+                alt_query=original_alt_query,
                 pool=POOL_CHAIN,
             )
-            sub_questions[-1]["stripped_query"] = _strip_placeholders(item["query"])
+            target_terms = _strip_placeholders(item["query"])
+            sub_questions[-1]["stripped_query"] = target_terms
+            sub_questions[-1]["target_anchors"] = _extract_anchor_tokens(
+                target_terms
+            )
 
     for item in sub_results:
         if item["id"] not in unresolved_ids:
@@ -795,7 +1265,7 @@ def build_round_two_plan(
             add(
                 fallback_query,
                 item["id"],
-                alt_query=question,
+                alt_query=original_alt_query,
                 pool=POOL_GAP,
             )
             continue
@@ -804,49 +1274,26 @@ def build_round_two_plan(
                 return {
                     "sub_questions": sub_questions,
                     "unresolved_pending": unresolved_pending,
+                    "unresolved_reasons": unresolved_reasons,
                 }
             if _is_redundant(entity, added_queries):
                 continue
-            add(entity, item["id"], alt_query=question)
+            add(entity, item["id"], alt_query=original_alt_query)
 
     return {
         "sub_questions": sub_questions,
         "unresolved_pending": unresolved_pending,
+        "unresolved_reasons": unresolved_reasons,
     }
 
 
-def collect_sources(sub_results: list[dict]) -> list[dict]:
-    """按子问题分组来源：每条来源带 sub_question_id，供前端分区渲染。"""
-    sources: list[dict] = []
-    for item in sub_results:
-        for evidence in item["evidence"]:
-            sources.append(
-                {
-                    "source_type": "vector",
-                    "filename": evidence.get("filename", ""),
-                    "domain": evidence.get("domain", ""),
-                    "content_preview": (
-                        evidence.get("matched_text")
-                        or evidence.get("text")
-                        or ""
-                    )[:200],
-                    "doc_id": evidence.get("doc_id"),
-                    "chunk_id": evidence.get("chunk_id"),
-                    "chunk_type": evidence.get("chunk_type"),
-                    "start_line": evidence.get("start_line"),
-                    "sub_question_id": item["id"],
-                }
-            )
-        order_result = item.get("order")
-        if order_result and order_result.get("status") == "ok":
-            source = order_qa.build_database_source(order_result)
-            source["sub_question_id"] = item["id"]
-            sources.append(source)
-    return sources
-
-
-def _model_info() -> dict:
+def _model_info(provider=None) -> dict:
     """当前模型标识（trace 用）；取不到时留空，不影响回答。"""
+    if provider is not None:
+        return {
+            "id": getattr(provider, "id", None),
+            "model": getattr(provider, "model", None),
+        }
     try:
         provider = llm.get_active_provider()
     except Exception:  # noqa: BLE001 - trace 记录不得影响问答
@@ -879,10 +1326,11 @@ def _timing_extra(
     round_two_ms: int | None = None,
     synthesis_ms: int | None = None,
     budget_exhausted: bool = False,
+    provider=None,
 ) -> dict:
     """trace 的模型、每步耗时、token 用量三块（设计文档 7.8 的 trace 要求）。"""
     return {
-        "model": _model_info(),
+        "model": _model_info(provider),
         "timings": {
             "plan_ms": plan_ms,
             "round_two_ms": round_two_ms,
@@ -952,10 +1400,26 @@ def build_trace(
                 "query": item["query"],
                 "source": item["source"],
                 "pool": item.get("pool"),
+                "follow_up_of": item.get("follow_up_of"),
                 "answer": item["answer"],
                 "coverage": item["coverage"],
+                "coverage_source": item.get("coverage_source", "model"),
+                "coverage_audit": item.get("coverage_audit") or {},
+                "evidence_ids": item.get("evidence_ids") or [],
+                "citation_audit": item.get("citation_audit") or {},
                 "error": item["error"],
                 "key_entities": item["key_entities"],
+                "model_key_entities": item.get(
+                    "model_key_entities", item["key_entities"]
+                ),
+                "entity_validation": item.get("entity_validation") or {},
+                "chain_target_miss": item.get("chain_target_miss"),
+                "target_anchors": item.get("target_anchors") or [],
+                "chain_target_missing_anchors": item.get(
+                    "chain_target_missing_anchors"
+                )
+                or [],
+                "unresolved_reason": item.get("unresolved_reason"),
                 "elapsed_ms": item.get("elapsed_ms"),
                 "usage": item.get("usage") or {},
                 "retrieval": item.get("retrieval") or [],
@@ -965,6 +1429,9 @@ def build_trace(
                         "chunk_id": evidence.get("chunk_id"),
                         "parent_start_line": evidence.get("parent_start_line"),
                         "parent_end_line": evidence.get("parent_end_line"),
+                        "evidence_scope": evidence.get(
+                            "evidence_scope", "sub_question"
+                        ),
                     }
                     for evidence in item["evidence"]
                 ],
@@ -981,6 +1448,7 @@ def _new_trigger_decision(
     trigger_rule: str,
     enable_chain_pool: bool,
     enable_gap_pool: bool,
+    routing_policy: str = ROUTING_DEPENDENCY_REQUIRED,
 ) -> dict:
     """E3 trace 的触发决策骨架：配置、实际生效范围与判定结果分开记录。"""
     chain_effective = bool(
@@ -988,6 +1456,7 @@ def _new_trigger_decision(
     )
     return {
         "rule": trigger_rule,
+        "routing_policy": routing_policy,
         "configured": {
             "trigger_rule": trigger_rule,
             "enable_chain_pool": bool(enable_chain_pool),
@@ -1022,11 +1491,16 @@ def run_enhanced(
     enable_chain_pool: bool = True,
     enable_gap_pool: bool = True,
     allow_derived_arithmetic: bool = False,
+    routing_policy: str = ROUTING_DEPENDENCY_REQUIRED,
 ):
     """编排入口：产出 JSON 事件字符串（stage / token / done）。
 
     trace 通过 trace_out 回传——生成器无法 return 值，接口层传入一个字典，
     消费完事件流后即可拿到过程记录并随消息落库。
+
+    默认 routing_policy=dependency_required：只有结构合法且无环的顺序依赖计划
+    才进入增强链路；并列/单子问题/非法依赖计划直接回标准模式。真依赖计划会按
+    原问题检索一次全局证据并共享给子答案与合成；legacy_parallel 仅用于历史实验。
 
     整轮时间预算（`AGENT_TOTAL_BUDGET`）覆盖规划与两轮检索：规划后若已耗尽直接
     退回标准模式单跳；第二轮开始前耗尽则跳过补充检索（缺项显式写入结果）；
@@ -1034,15 +1508,36 @@ def run_enhanced(
     """
     if trigger_rule not in TRIGGER_RULES:
         raise ValueError(f"未知 trigger_rule：{trigger_rule}")
+    if routing_policy not in ROUTING_POLICIES:
+        raise ValueError(f"未知 routing_policy：{routing_policy}")
 
+    # 一轮增强问答的全部 LLM 调用固定使用同一提供方；管理员在请求进行中切换模型
+    # 只影响后续请求，不能让规划、子答案与合成混用不同模型。
+    request_provider = llm.get_active_provider()
     started = time.monotonic()
     deadline = started + Config.AGENT_TOTAL_BUDGET
     usage: dict = {"plan": {}, "sub_answers": [], "synthesis": {}}
+    plan: dict | None = None
     round_two_ms: int | None = None
     budget_exhausted = False
     executed_round_two_results: list[dict] = []
+    global_evidence: list[dict] = []
+    global_evidence_summary: dict = {
+        "enabled": bool(
+            routing_policy == ROUTING_DEPENDENCY_REQUIRED
+            and Config.AGENT_GLOBAL_EVIDENCE_ENABLED
+        ),
+        "configured_top_k": Config.AGENT_GLOBAL_EVIDENCE_TOP_K,
+        "used": False,
+        "count": 0,
+        "query": question,
+        "status": None,
+        "elapsed_ms": None,
+        "retrieval": {},
+        "error": None,
+    }
     trigger_decision = _new_trigger_decision(
-        trigger_rule, enable_chain_pool, enable_gap_pool
+        trigger_rule, enable_chain_pool, enable_gap_pool, routing_policy
     )
 
     def remaining() -> float:
@@ -1079,17 +1574,39 @@ def run_enhanced(
                     round_two_ms,
                     synthesis_ms,
                     budget_exhausted,
+                    request_provider,
                 ),
                 trigger_decision=trigger_decision,
             )
         )
+        trace_out["global_evidence"] = {
+            **global_evidence_summary,
+            "retrieval": dict(global_evidence_summary.get("retrieval") or {}),
+        }
 
     def standard_fallback(prefix: str):
         """退回标准模式单跳；prefix 非空时先以 token 形式说明原因（故障不静默）。"""
         if prefix:
             yield _event({"token": prefix})
+        planned_route = None
+        if (
+            plan
+            and not plan.get("fallback")
+            and plan.get("intent") in INTENTS
+        ):
+            planned_route = {
+                "intent": plan["intent"],
+                "filters": _clean_filters(plan.get("filters")),
+                "aggregation": _clean_aggregation(plan.get("aggregation")),
+                "fallback": False,
+            }
         for event in rag.answer_question(
-            question, history=history, user_role=user_role, stream=True
+            question,
+            history=history,
+            user_role=user_role,
+            stream=True,
+            provider=request_provider,
+            route=planned_route,
         ):
             yield event
 
@@ -1100,7 +1617,7 @@ def run_enhanced(
 
     yield _event({"stage": "planning"})
     plan_started = time.monotonic()
-    plan = plan_question(question, history)
+    plan = plan_question(question, history, provider=request_provider)
     plan_ms = int((time.monotonic() - plan_started) * 1000)
     usage["plan"] = plan.get("usage") or {}
 
@@ -1135,6 +1652,31 @@ def run_enhanced(
         return
 
     sub_questions = plan["sub_questions"]
+    dependency_status = _dependency_plan_status(sub_questions)
+    if routing_policy == ROUTING_DEPENDENCY_REQUIRED:
+        if dependency_status == "invalid":
+            trigger_decision["reasons"] = ["invalid_dependency_plan"]
+            write_trace(
+                plan,
+                [],
+                single_hop=True,
+                fallback=True,
+                reason="invalid_dependency_plan",
+            )
+            yield from standard_fallback("")
+            return
+        if dependency_status == "none":
+            reason = "parallel_plan" if len(sub_questions) > 1 else "non_dependent_plan"
+            trigger_decision["reasons"] = [reason]
+            write_trace(
+                plan,
+                [],
+                single_hop=True,
+                fallback=True,
+                reason=reason,
+            )
+            yield from standard_fallback("")
+            return
     pending = [item for item in sub_questions if item.get("depends_on")]
     immediate = [item for item in sub_questions if not item.get("depends_on")]
     if not immediate:
@@ -1154,7 +1696,37 @@ def run_enhanced(
         }
     )
 
+    if global_evidence_summary["enabled"]:
+        global_started = time.monotonic()
+        try:
+            global_result = search_tool(question)
+            global_evidence = list(global_result.get("items") or [])[
+                : Config.AGENT_GLOBAL_EVIDENCE_TOP_K
+            ]
+            global_evidence_summary.update(
+                {
+                    "used": True,
+                    "count": len(global_evidence),
+                    "status": global_result.get("status"),
+                    "retrieval": dict(global_result.get("retrieval") or {}),
+                }
+            )
+        except Exception as exc:  # noqa: BLE001 - 补充证据失败不阻断子问题检索
+            global_evidence_summary["error"] = str(exc)
+            logger.warning("原问题全局证据检索失败：%s", exc)
+        finally:
+            global_evidence_summary["elapsed_ms"] = int(
+                (time.monotonic() - global_started) * 1000
+            )
+
     state = new_evidence_state()
+    enable_new_audits = routing_policy == ROUTING_DEPENDENCY_REQUIRED
+    sub_answer_kwargs = {
+        "validate_entities": enable_new_audits,
+        "audit_coverage": enable_new_audits,
+    }
+    if global_evidence_summary["enabled"]:
+        sub_answer_kwargs["global_evidence"] = global_evidence
     results = answer_sub_questions(
         {"sub_questions": immediate},
         question,
@@ -1163,6 +1735,8 @@ def run_enhanced(
         history,
         state,
         timeout=min(Config.AGENT_SUB_TIMEOUT, max(1.0, remaining())),
+        provider=request_provider,
+        **sub_answer_kwargs,
     )
     for item in results:
         yield _event(
@@ -1197,6 +1771,12 @@ def run_enhanced(
         pending=pending if chain_enabled else [],
         limit=Config.AGENT_MAX_SUB_QUESTIONS,
         question=question,
+        validate_entities=(routing_policy == ROUTING_DEPENDENCY_REQUIRED),
+        reuse_original_evidence=bool(
+            routing_policy == ROUTING_DEPENDENCY_REQUIRED
+            and global_evidence_summary["used"]
+            and global_evidence_summary["error"] is None
+        ),
     )
     planned_round_two = round_two_plan["sub_questions"]
     matched_pools = list(
@@ -1219,20 +1799,32 @@ def run_enhanced(
             "unresolved_dependency_ids": [
                 item["id"] for item in round_two_plan["unresolved_pending"]
             ],
+            "unresolved_reasons": dict(
+                round_two_plan.get("unresolved_reasons") or {}
+            ),
             "scheduled_sub_questions": len(planned_round_two),
         }
     )
-    # 连原问题回退都没能展开的待定项：按证据缺失写入结果，并发事件告知前端，
-    # 避免出现「无声消失的子问题」
+    # 缺少合格中间实体或超过上限的待定项：按证据缺失写入结果，并发事件告知前端。
     for item in round_two_plan["unresolved_pending"]:
-        results.append(_base_result(item))
+        reason = item.get("unresolved_reason")
+        message = _UNRESOLVED_CHAIN_MESSAGES.get(
+            reason, "依赖未满足，未执行检索"
+        )
+        missing = _base_result(item)
+        missing["pool"] = item.get("pool") or POOL_CHAIN
+        missing["chain_target_miss"] = True
+        missing["unresolved_reason"] = reason
+        missing["error"] = message
+        results.append(missing)
         yield _event(
             {
                 "stage": "sub_answer",
                 "sub_question_id": item["id"],
                 "answer": "",
                 "coverage": COVERAGE_MISSING,
-                "error": "依赖未满足，未执行检索",
+                "error": message,
+                "unresolved_reason": reason,
                 "follow_up": True,
             }
         )
@@ -1246,6 +1838,7 @@ def run_enhanced(
             for item in round_two_plan["sub_questions"]:
                 skipped = _base_result(item)
                 skipped["error"] = "超出整轮时间预算，未执行补充检索"
+                skipped["chain_target_miss"] = item.get("pool") == POOL_CHAIN
                 results.append(skipped)
                 yield _event(
                     {
@@ -1269,17 +1862,50 @@ def run_enhanced(
                 ]
                 if not batch:
                     continue
-                extra_results.extend(
-                    answer_sub_questions(
-                        {"sub_questions": batch},
-                        question,
-                        search_tool,
-                        order_tool,
-                        history,
-                        state,
-                        timeout=min(Config.AGENT_SUB_TIMEOUT, max(1.0, remaining())),
-                    )
+                batch_results = answer_sub_questions(
+                    {"sub_questions": batch},
+                    question,
+                    search_tool,
+                    order_tool,
+                    history,
+                    state,
+                    timeout=min(Config.AGENT_SUB_TIMEOUT, max(1.0, remaining())),
+                    provider=request_provider,
+                    **sub_answer_kwargs,
                 )
+                if batch_pool == POOL_CHAIN:
+                    for chain_result in batch_results:
+                        local_evidence = [
+                            evidence
+                            for evidence in (chain_result.get("evidence") or [])
+                            if evidence.get("evidence_scope") != "global"
+                        ]
+                        local_anchors = {
+                            anchor
+                            for anchor in _extract_anchor_tokens(
+                                "\n".join(
+                                    str(evidence.get("text") or "")
+                                    for evidence in local_evidence
+                                )
+                            )
+                        }
+                        missing_anchors = [
+                            anchor
+                            for anchor in (
+                                chain_result.get("target_anchors") or []
+                            )
+                            if anchor not in local_anchors
+                        ]
+                        chain_result[
+                            "chain_target_missing_anchors"
+                        ] = missing_anchors
+                        chain_result["chain_target_miss"] = bool(
+                            chain_result.get("error")
+                            or chain_result.get("coverage") != COVERAGE_SUFFICIENT
+                            or not local_evidence
+                            or missing_anchors
+                        )
+                extra_results.extend(batch_results)
             executed_round_two_results = extra_results
             results.extend(extra_results)
             for item in extra_results:
@@ -1306,6 +1932,11 @@ def run_enhanced(
                 bool(item.get("usage"))
                 for item in executed_round_two_results
             ),
+            "chain_target_miss_ids": [
+                item["id"]
+                for item in executed_round_two_results
+                if item.get("chain_target_miss")
+            ],
         }
     )
 
@@ -1341,6 +1972,24 @@ def run_enhanced(
         yield _event({"done": True, "sources": []})
         return
 
+    chain_target_missed = any(
+        item.get("chain_target_miss") for item in results
+    )
+    if chain_target_missed and not global_evidence:
+        # 第二跳没有拿到目标证据，又没有原问题全局证据可供合成兜底：不能再让
+        # 模型凭缺失子结果直接写最终答案，改用标准模式单跳重试。
+        write_trace(
+            plan,
+            results,
+            round_two_count=round_two_count,
+            single_hop=True,
+            fallback=True,
+            reason="chain_target_miss",
+            state=state,
+        )
+        yield from standard_fallback("")
+        return
+
     write_trace(plan, results, round_two_count=round_two_count, state=state)
 
     yield _event({"stage": "synthesizing"})
@@ -1349,6 +1998,7 @@ def run_enhanced(
         results,
         history,
         allow_derived_arithmetic=allow_derived_arithmetic,
+        global_evidence=global_evidence if global_evidence_summary["enabled"] else None,
     )
     synthesis_started = time.monotonic()
     synthesis_usage: dict = {}
@@ -1358,6 +2008,7 @@ def run_enhanced(
             prompt,
             max_tokens=Config.AGENT_SYNTHESIS_MAX_TOKENS,
             usage=synthesis_usage,
+            provider=request_provider,
         ):
             emitted = True
             yield _event({"token": token})
