@@ -1,0 +1,69 @@
+{
+  "version": "hard-multihop-v1",
+  "status": "frozen_for_second_e3_e2",
+  "diagnostic_only": true,
+  "frozen_at": "2026-12-27T21:16:32.510784+08:00",
+  "corpus": {
+    "source": "pilot1 + pilot2 merged",
+    "collection": "hard_multihop_v1",
+    "root": "backend/data/hard-multihop-v1",
+    "documents": 14,
+    "chunks": 110,
+    "keyword_rows": 110,
+    "changes": [
+      "供应商目录与供应商证书清单拆分",
+      "当前制度与旧版制度归档拆分"
+    ]
+  },
+  "questions": {
+    "total": 19,
+    "sequential_dependency": 8,
+    "multi_fact_parallel": 7,
+    "single_hop": 4,
+    "e3_view": "questions_e3.json",
+    "e2_view": "questions_e2.json"
+  },
+  "dev_gate": {
+    "version": "hard-multihop-v1-dev",
+    "sequential": 8,
+    "intermediate_visible": 8,
+    "first_round_leak": 0,
+    "planning_runs": 24,
+    "stable_dependency_count": 8,
+    "stable_dependency_ids": [
+      "HS-01",
+      "HS-02",
+      "HS-03",
+      "HS-04",
+      "HS-05",
+      "HS-06",
+      "HS-07",
+      "HS-08"
+    ],
+    "questions": [
+      "HS-01",
+      "HS-02",
+      "HS-03",
+      "HS-04",
+      "HS-05",
+      "HS-06",
+      "HS-07",
+      "HS-08"
+    ]
+  },
+  "hashes": {
+    "questions_json": "e5207c46a74aac8d7d77c574b88cc55e2de4da5070a8a1c2712f25dddc30a51f",
+    "questions_enriched_json": "34e3e7ecee3529601fc34473a0c56dce08c324d63f9d05801502b820243e5195",
+    "questions_e3_json": "9884f14248e6f50404d709463af5d1d1c352149b2c2f27384defa822eda3c28b",
+    "questions_e2_json": "01249a63aed980676a768a52d8edb820467b727ed068457b26e093f2f2a762f2"
+  },
+  "usage": {
+    "E3": "8 sequential_dependency + 7 multi_fact_parallel + 4 single_hop；先跑 dev 规划，再做 Before/After。",
+    "E2": "19 道高难度多跳/多事实题，按 required_all 判完整正确。"
+  },
+  "limitations": [
+    "8 条链式题都是供应商-证书二跳模板，难度中等，不代表所有链式类型。",
+    "语料为 pilot1+pilot2 合并后的人工诊断语料，不是生产主库。",
+    "E3/E2 尚未正式运行；本 manifest 只冻结题集和 dev gate。"
+  ]
+}

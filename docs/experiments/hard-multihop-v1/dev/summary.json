@@ -1,0 +1,28 @@
+{
+  "version": "hard-multihop-v1-dev",
+  "sequential": 8,
+  "intermediate_visible": 8,
+  "first_round_leak": 0,
+  "planning_runs": 24,
+  "stable_dependency_count": 8,
+  "stable_dependency_ids": [
+    "HS-01",
+    "HS-02",
+    "HS-03",
+    "HS-04",
+    "HS-05",
+    "HS-06",
+    "HS-07",
+    "HS-08"
+  ],
+  "questions": [
+    "HS-01",
+    "HS-02",
+    "HS-03",
+    "HS-04",
+    "HS-05",
+    "HS-06",
+    "HS-07",
+    "HS-08"
+  ]
+}

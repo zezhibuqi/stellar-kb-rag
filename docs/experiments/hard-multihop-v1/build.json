@@ -1,0 +1,9 @@
+{
+  "collection": "hard_multihop_v1",
+  "root": "D:\\Code_Maven\\Project\\stellar-kb-rag\\backend\\data\\hard-multihop-v1",
+  "documents": 14,
+  "chunks": 110,
+  "keyword_rows": 110,
+  "failed": 0,
+  "chroma": 110
+}

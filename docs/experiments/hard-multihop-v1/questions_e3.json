@@ -1,0 +1,608 @@
+{
+  "version": "hard-multihop-v1-e3",
+  "questions": [
+    {
+      "id": "HS-01",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 的标准 PCS 供应商，其 UL 1973 证书编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "星海电气有限公司",
+      "first_hop_query": "SC-500 的标准 PCS 是哪家供应商供货？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "XH-UL-1973-2026-118"
+      ],
+      "required_all": [
+        "XH-UL-1973-2026-118"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 3,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 23,
+          "anchor": "| UL 1973 储能电池系统认证 | XH-UL-1973-2026-118 | 2027-05-31 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出 SC-500 PCS 模块由星海电气供货；第二跳：证书清单给出 UL 编号。"
+    },
+    {
+      "id": "HS-02",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 液冷板的主供应商，其 ISO 9001 证书编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "瀚川精密热管理有限公司",
+      "first_hop_query": "SC-500 液冷板的主供应商是哪家？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "HC-QMS-2027-042"
+      ],
+      "required_all": [
+        "HC-QMS-2027-042"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 1,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 11,
+          "anchor": "| ISO 9001 质量管理体系 | HC-QMS-2027-042 | 2027-11-30 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出 SC-500 液冷板由瀚川精密供货；第二跳：证书清单给出 ISO 9001 编号。"
+    },
+    {
+      "id": "HS-03",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 消防系统的供应商，其 CCCF 证书编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "瑞达消防科技有限公司",
+      "first_hop_query": "SC-500 消防系统的供应商是哪家？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "RD-CCCF-2025-009"
+      ],
+      "required_all": [
+        "RD-CCCF-2025-009"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 5,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 35,
+          "anchor": "| CCCF 消防产品认证 | RD-CCCF-2025-009 | 2027-09-30 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出 SC-500 消防系统由瑞达消防供货；第二跳：证书清单给出 CCCF 编号。"
+    },
+    {
+      "id": "HS-04",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 的标准 PCS 供应商，其 IEC 62619 证书编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "星海电气有限公司",
+      "first_hop_query": "SC-500 的标准 PCS 是哪家供应商供货？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "XH-IEC-62619-2026-021"
+      ],
+      "required_all": [
+        "XH-IEC-62619-2026-021"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 3,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 23,
+          "anchor": "| IEC 62619 工业电池安全认证 | XH-IEC-62619-2026-021 | 2027-08-31 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出星海电气；第二跳：证书清单给出 IEC 62619 编号。"
+    },
+    {
+      "id": "HS-05",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 液冷板的主供应商，其 ISO 14001 证书编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "瀚川精密热管理有限公司",
+      "first_hop_query": "SC-500 液冷板的主供应商是哪家？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "HC-EMS-2028-017"
+      ],
+      "required_all": [
+        "HC-EMS-2028-017"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 1,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 11,
+          "anchor": "| ISO 14001 环境管理体系 | HC-EMS-2028-017 | 2028-06-30 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出瀚川精密；第二跳：证书清单给出 ISO 14001 编号。"
+    },
+    {
+      "id": "HS-06",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 消防系统的供应商，其 ISO 9001 证书编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "瑞达消防科技有限公司",
+      "first_hop_query": "SC-500 消防系统的供应商是哪家？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "RD-QMS-2026-015"
+      ],
+      "required_all": [
+        "RD-QMS-2026-015"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 5,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 35,
+          "anchor": "| ISO 9001 质量管理体系 | RD-QMS-2026-015 | 2027-06-30 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出瑞达消防；第二跳：证书清单给出 ISO 9001 编号。"
+    },
+    {
+      "id": "HS-07",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 液冷板的主供应商，其 IATF 16949 证书编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "瀚川精密热管理有限公司",
+      "first_hop_query": "SC-500 液冷板的主供应商是哪家？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "HC-IATF-2026-088"
+      ],
+      "required_all": [
+        "HC-IATF-2026-088"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 1,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 11,
+          "anchor": "| IATF 16949 汽车质量管理体系 | HC-IATF-2026-088 | 2026-12-31 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出瀚川精密；第二跳：证书清单给出 IATF 16949 编号。"
+    },
+    {
+      "id": "HS-08",
+      "type": "sequential_dependency",
+      "domain": "common",
+      "difficulty": "L3",
+      "question": "SC-500 消防系统的供应商，其消防产品型式检验报告编号是多少？",
+      "requires_sequential_dependency": true,
+      "expected_intermediate": "瑞达消防科技有限公司",
+      "first_hop_query": "SC-500 消防系统的供应商是哪家？",
+      "target_document": "03b_supplier_certificates.md",
+      "reference_answer": [
+        "RD-TEST-2025-061"
+      ],
+      "required_all": [
+        "RD-TEST-2025-061"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 4,
+          "chunk_id": 5,
+          "filename": "03b_supplier_certificates.md",
+          "start_line": 35,
+          "anchor": "| 消防产品型式检验报告 | RD-TEST-2025-061 | 2027-12-31 |"
+        }
+      ],
+      "notes": "第一跳：供应商目录给出瑞达消防；第二跳：证书清单给出型式检验报告编号。"
+    },
+    {
+      "id": "HM-01",
+      "type": "multi_fact_parallel",
+      "domain": "product",
+      "difficulty": "L3",
+      "question": "SC-500 的标准 PCS、BMS、EMS 型号分别是什么？其 PCS 供应商和主合同号是什么？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "PCS-100",
+        "BMS-500",
+        "EMS-PRO-2",
+        "星海电气有限公司",
+        "XH-2026-014"
+      ],
+      "required_all": [
+        "PCS-100",
+        "BMS-500",
+        "EMS-PRO-2",
+        "星海电气有限公司",
+        "XH-2026-014"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 1,
+          "chunk_id": 1,
+          "filename": "01_product_compatibility.md",
+          "start_line": 11,
+          "anchor": "| SC-500 | 100 kW | 215 kWh | PCS-100 | BMS-500 | EMS-PRO-2 | 587 Ah |"
+        },
+        {
+          "doc_id": 3,
+          "chunk_id": 3,
+          "filename": "03a_supplier_directory.md",
+          "start_line": 19,
+          "anchor": "| SC-500 PCS 模块 | 星海电气有限公司 | SUP-XH-002 | XH-2026-014 |"
+        }
+      ],
+      "notes": "跨兼容矩阵和供应商目录，需完整回答五个要点。"
+    },
+    {
+      "id": "HM-02",
+      "type": "multi_fact_parallel",
+      "domain": "product",
+      "difficulty": "L3",
+      "question": "SC-400 的额定功率、额定容量、电芯备件编码和热箱测试结果分别是什么？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "125 kW",
+        "261 kWh",
+        "SP-CELL-587",
+        "170 ℃/60 min，不起火、不爆炸"
+      ],
+      "required_all": [
+        "125 kW",
+        "261 kWh",
+        "SP-CELL-587",
+        "170 ℃",
+        "60 min",
+        "不起火、不爆炸"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 1,
+          "chunk_id": 1,
+          "filename": "01_product_compatibility.md",
+          "start_line": 11,
+          "anchor": "| SC-400 | 125 kW | 261 kWh | PCS-125 | BMS-400 | EMS-PRO-2 | 587 Ah |"
+        },
+        {
+          "doc_id": 2,
+          "chunk_id": 1,
+          "filename": "02_spare_parts_catalog.md",
+          "start_line": 13,
+          "anchor": "| SP-CELL-587 | 587 Ah | 3.20 V | 11.2 kg | ≥12000 次 @25℃ | SC-300、SC-500 | 量产 |"
+        },
+        {
+          "doc_id": 1,
+          "chunk_id": 8,
+          "filename": "01_product_compatibility.md",
+          "start_line": 60,
+          "anchor": "SC-400 的额定功率为 125 kW，额定容量为 261 kWh，热箱测试条件为 170 ℃ 恒温 60 min，结果为不起火、不爆炸"
+        }
+      ],
+      "notes": "跨兼容矩阵和备件目录，需完整回答四个要点。"
+    },
+    {
+      "id": "HM-03",
+      "type": "multi_fact_parallel",
+      "domain": "aftersale",
+      "difficulty": "L3",
+      "question": "SC-500 标准电芯备件与长循环电芯备件的循环寿命分别是多少？相差多少次？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "≥12000 次",
+        "≥15000 次",
+        "3000 次"
+      ],
+      "required_all": [
+        "≥12000 次",
+        "≥15000 次",
+        "3000 次"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 2,
+          "chunk_id": 1,
+          "filename": "02_spare_parts_catalog.md",
+          "start_line": 13,
+          "anchor": "| SP-CELL-587 | 587 Ah | 3.20 V | 11.2 kg | ≥12000 次 @25℃ | SC-300、SC-500 | 量产 |"
+        }
+      ],
+      "notes": "同表取两个值并计算差值。"
+    },
+    {
+      "id": "HM-04",
+      "type": "multi_fact_parallel",
+      "domain": "regulation",
+      "difficulty": "L3",
+      "question": "《员工手册》V3.2 的月加班上限、《差旅报销管理办法》V2.1 的一线城市住宿标准、《信息安全管理规定》V4.0 的密码更换周期分别是多少？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "36 小时",
+        "350 元/天",
+        "90 天"
+      ],
+      "required_all": [
+        "36 小时",
+        "350 元/天",
+        "90 天"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 5,
+          "chunk_id": 2,
+          "filename": "04a_policy_current.md",
+          "start_line": 16,
+          "anchor": "**每月累计加班不得超过 36 小时**"
+        }
+      ],
+      "notes": "同一当前制度文件内三个制度值，需完整回答。"
+    },
+    {
+      "id": "HM-05",
+      "type": "multi_fact_parallel",
+      "domain": "product",
+      "difficulty": "L4",
+      "question": "SC-500 标准 BMS 与长循环 BMS 的备件编码、均衡方式和最大均衡电流分别是什么？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "SP-BMS-500",
+        "主动",
+        "2.0 A",
+        "SP-BMS-500L",
+        "主动",
+        "2.0 A"
+      ],
+      "required_all": [
+        "SP-BMS-500",
+        "主动",
+        "2.0 A",
+        "SP-BMS-500L"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 1,
+          "chunk_id": 5,
+          "filename": "01_product_compatibility.md",
+          "start_line": 39,
+          "anchor": "| BMS-500 | SC-500 | 主动 | 2.0 A | 标准 |"
+        },
+        {
+          "doc_id": 2,
+          "chunk_id": 5,
+          "filename": "02_spare_parts_catalog.md",
+          "start_line": 39,
+          "anchor": "| SP-BMS-500 | BMS-500 | SC-500 | 主动 | 量产 |"
+        }
+      ],
+      "notes": "跨兼容矩阵和备件目录，需区分标准/长循环两套编码。"
+    },
+    {
+      "id": "HM-06",
+      "type": "multi_fact_parallel",
+      "domain": "finance",
+      "difficulty": "L3",
+      "question": "2024 年历史财务表中，毛利率最高的产品板块及其收入是多少？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "电池矿产资源",
+        "8,880,000 千元",
+        "31.20%"
+      ],
+      "required_all": [
+        "电池矿产资源",
+        "8,880,000",
+        "31.20%"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 14,
+          "chunk_id": 3,
+          "filename": "12_finance_tables_archive.md",
+          "start_line": 16,
+          "anchor": "| 电池矿产资源 | 8,120,000 | 8,880,000 | 30.10% | 31.20% |"
+        }
+      ],
+      "notes": "需在历史财务表中比较 2024 毛利率并取对应收入。"
+    },
+    {
+      "id": "HM-07",
+      "type": "multi_fact_parallel",
+      "domain": "regulation",
+      "difficulty": "L4",
+      "question": "《员工手册》当前版本月加班上限比上一版本降低多少小时？《差旅报销管理办法》当前版本一线城市住宿标准比上一版本提高多少元/天？《信息安全管理规定》当前版本密码周期比上一版本缩短多少天？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "4 小时",
+        "50 元/天",
+        "90 天"
+      ],
+      "required_all": [
+        "4 小时",
+        "50 元/天",
+        "90 天"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 5,
+          "chunk_id": 2,
+          "filename": "04a_policy_current.md",
+          "start_line": 16,
+          "anchor": "**每月累计加班不得超过 36 小时**"
+        },
+        {
+          "doc_id": 11,
+          "chunk_id": 1,
+          "filename": "09_policy_archive_old_versions.md",
+          "start_line": 8,
+          "anchor": "| V3.1 | 2025-07-01 | 40 小时 | 5 天 | 已废止 |"
+        },
+        {
+          "doc_id": 11,
+          "chunk_id": 3,
+          "filename": "09_policy_archive_old_versions.md",
+          "start_line": 16,
+          "anchor": "| V2.0 | 2025-01-01 | 300 元/天 | 250 元/天 | 已废止 |"
+        },
+        {
+          "doc_id": 11,
+          "chunk_id": 5,
+          "filename": "09_policy_archive_old_versions.md",
+          "start_line": 23,
+          "anchor": "| V3.9 | 2025-01-01 | 180 天 | 审批使用 | 已废止 |"
+        }
+      ],
+      "notes": "三组制度版本比较，需同时取当前值与旧值并计算差值。"
+    },
+    {
+      "id": "HC-01",
+      "type": "single_hop",
+      "domain": "product",
+      "difficulty": "L1",
+      "question": "SC-500 的额定容量是多少？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "215 kWh"
+      ],
+      "required_all": [
+        "215 kWh"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 1,
+          "chunk_id": 1,
+          "filename": "01_product_compatibility.md",
+          "start_line": 11,
+          "anchor": "| SC-500 | 100 kW | 215 kWh | PCS-100 | BMS-500 | EMS-PRO-2 | 587 Ah |"
+        }
+      ],
+      "notes": "单跳控制题。"
+    },
+    {
+      "id": "HC-02",
+      "type": "single_hop",
+      "domain": "product",
+      "difficulty": "L1",
+      "question": "SC-400 的热箱测试条件是什么？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "170 ℃ 恒温 60 min"
+      ],
+      "required_all": [
+        "170 ℃",
+        "60 min"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 1,
+          "chunk_id": 8,
+          "filename": "01_product_compatibility.md",
+          "start_line": 60,
+          "anchor": "热箱测试条件为 170 ℃ 恒温 60 min"
+        }
+      ],
+      "notes": "单跳控制题。"
+    },
+    {
+      "id": "HC-03",
+      "type": "single_hop",
+      "domain": "regulation",
+      "difficulty": "L1",
+      "question": "《员工手册》V3.2 第 5.2 条中，累计工作满 10 年不满 20 年的年休假是多少天？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "10 天"
+      ],
+      "required_all": [
+        "10 天"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 5,
+          "chunk_id": 2,
+          "filename": "04a_policy_current.md",
+          "start_line": 16,
+          "anchor": "满 10 年不满 20 年的，10 天"
+        }
+      ],
+      "notes": "单跳控制题。"
+    },
+    {
+      "id": "HC-04",
+      "type": "single_hop",
+      "domain": "product",
+      "difficulty": "L1",
+      "question": "SC-500 的标准 BMS 型号是什么？",
+      "requires_sequential_dependency": false,
+      "expected_intermediate": null,
+      "first_hop_query": null,
+      "target_document": null,
+      "reference_answer": [
+        "BMS-500"
+      ],
+      "required_all": [
+        "BMS-500"
+      ],
+      "gold_chunks": [
+        {
+          "doc_id": 1,
+          "chunk_id": 1,
+          "filename": "01_product_compatibility.md",
+          "start_line": 11,
+          "anchor": "| SC-500 | 100 kW | 215 kWh | PCS-100 | BMS-500 | EMS-PRO-2 | 587 Ah |"
+        }
+      ],
+      "notes": "单跳控制题。"
+    }
+  ]
+}
