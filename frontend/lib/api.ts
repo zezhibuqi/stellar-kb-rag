@@ -443,6 +443,8 @@ export interface ChatSource {
   start_line: number | null;
   /** 增强模式：该来源支撑的子问题编号；标准模式为 null */
   sub_question_id?: number | null;
+  /** 增强模式：全局证据由原问题直接检索，独立于子问题检索 */
+  evidence_scope?: "sub_question" | "global";
 }
 
 /** 原文档全文响应。 */

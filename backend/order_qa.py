@@ -95,12 +95,18 @@ def build_route_prompt(question: str, history: list | None) -> str:
     )
 
 
-def route_question(question: str, history: list | None = None) -> dict:
+def route_question(
+    question: str,
+    history: list | None = None,
+    *,
+    provider=None,
+) -> dict:
     """意图路由：LLM JSON 输出，失败重试一次，仍失败回退 knowledge。"""
     prompt = build_route_prompt(question, history)
+    provider = provider or llm.get_active_provider()
     for attempt in range(2):
         try:
-            data = llm.invoke_json(prompt)
+            data = llm.invoke_json(prompt, provider=provider)
             intent = data.get("intent")
             if intent not in ("order", "knowledge", "mixed"):
                 raise ValueError(f"非法 intent: {intent}")

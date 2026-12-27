@@ -10,7 +10,7 @@ from orders_seed import build_orders
 
 def _mock_route(monkeypatch, data, calls=None):
     """把 llm.invoke_json 换成本地替身：data 为异常时抛出，否则原样返回（可记录提示词）。"""
-    def fake_invoke_json(prompt):
+    def fake_invoke_json(prompt, **kwargs):
         """记录提示词并按预置数据返回/抛出。"""
         if calls is not None:
             calls.append(prompt)

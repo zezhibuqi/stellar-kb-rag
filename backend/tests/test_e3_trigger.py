@@ -41,7 +41,10 @@ def _plan(*, pending: bool = True) -> dict:
 def _run(monkeypatch, plan, *, first_coverage="sufficient", **kwargs):
     """用真实 run_enhanced 控制流消费替身子答案，记录第二批处理的编号。"""
     calls: list[list[int]] = []
-    monkeypatch.setattr(orchestrator, "plan_question", lambda q, history=None: plan)
+    kwargs.setdefault("routing_policy", orchestrator.ROUTING_LEGACY_PARALLEL)
+    monkeypatch.setattr(
+        orchestrator, "plan_question", lambda q, history=None, **k: plan
+    )
 
     def fake_answer(sub_plan, *args, **call_kwargs):
         ids = [item["id"] for item in sub_plan["sub_questions"]]
@@ -196,7 +199,10 @@ def test_arithmetic_switch_reaches_runtime_synthesis_prompt(monkeypatch):
     monkeypatch.setattr(orchestrator.llm, "stream", fake_stream)
     list(
         orchestrator.run_enhanced(
-            "差值是多少？", "admin", allow_derived_arithmetic=True
+            "差值是多少？",
+            "admin",
+            allow_derived_arithmetic=True,
+            routing_policy=orchestrator.ROUTING_LEGACY_PARALLEL,
         )
     )
     assert "基本算术并给出结果" in captured["prompt"]

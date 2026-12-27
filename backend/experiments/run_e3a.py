@@ -183,6 +183,9 @@ def _fixed_plan_context(plan: dict, fixtures: list[dict]):
         history=None,
         state=None,
         timeout=None,
+        provider=None,
+        validate_entities=True,
+        audit_coverage=True,
     ):
         items = sub_plan.get("sub_questions") or []
         first_round = all(
@@ -200,6 +203,9 @@ def _fixed_plan_context(plan: dict, fixtures: list[dict]):
             history,
             state,
             timeout,
+            provider=provider,
+            validate_entities=validate_entities,
+            audit_coverage=audit_coverage,
         )
 
     orchestrator.plan_question = lambda question, history=None: copy.deepcopy(normalized)
@@ -277,6 +283,7 @@ def run_case(
                     enable_chain_pool=config["enable_chain_pool"],
                     enable_gap_pool=config["enable_gap_pool"],
                     allow_derived_arithmetic=False,
+                    routing_policy=orchestrator.ROUTING_LEGACY_PARALLEL,
                 ):
                     events.append(json.loads(raw))
             except Exception as exc:  # noqa: BLE001

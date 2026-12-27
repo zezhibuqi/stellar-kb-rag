@@ -34,8 +34,6 @@ export default function SourceCard({ sources }: { sources: ChatSource[] }) {
 
   // 增强模式的来源带 sub_question_id：按子问题分组展示；
   // 标准模式（无该字段）保持原来的平铺列表。
-  // 增强模式的来源带 sub_question_id：按子问题分组展示；
-  // 标准模式（无该字段）保持原来的平铺列表。
   const hasSubQuestions = sources.some(
     (source) => source.sub_question_id != null
   );
@@ -77,7 +75,9 @@ export default function SourceCard({ sources }: { sources: ChatSource[] }) {
                   type="secondary"
                   style={{ fontSize: 12.5, display: "block", margin: "6px 0 2px" }}
                 >
-                  子问题 {source.sub_question_id ?? "—"}
+                  {source.sub_question_id == null
+                    ? "原问题综合证据"
+                    : `子问题 ${source.sub_question_id}`}
                 </Typography.Text>
               );
               const isDatabase = source.source_type === "database";

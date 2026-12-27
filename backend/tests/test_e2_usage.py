@@ -116,7 +116,9 @@ def test_answer_question_forwards_usage_to_generation_path(monkeypatch):
     captured: dict = {}
     sink: dict = {}
     monkeypatch.setattr(
-        rag.order_qa, "route_question", lambda question, history=None: {"intent": "knowledge"}
+        rag.order_qa,
+        "route_question",
+        lambda question, history=None, **kwargs: {"intent": "knowledge"},
     )
     monkeypatch.setattr(
         rag,
@@ -136,7 +138,7 @@ def test_answer_question_forwards_usage_to_generation_path(monkeypatch):
     )
 
     def fake_prefixed(
-        prefix, prompt, sources, stream, temperature=None, usage=None
+        prefix, prompt, sources, stream, temperature=None, usage=None, provider=None
     ):
         captured["usage"] = usage
         return {"answer": "回答", "sources": sources, "usage": usage}

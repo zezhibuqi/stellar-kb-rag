@@ -56,7 +56,7 @@ def _mock_pipeline(monkeypatch):
     monkeypatch.setattr(
         order_qa,
         "route_question",
-        lambda question, history=None: {
+        lambda question, history=None, **kwargs: {
             "intent": "knowledge",
             "filters": {},
             "aggregation": None,

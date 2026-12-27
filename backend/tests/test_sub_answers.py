@@ -80,23 +80,219 @@ def test_answer_sub_questions_runs_and_normalizes(monkeypatch):
         """替身：记录提示词并返回固定的子答案 JSON。"""
         prompts.append(prompt)
         return {
-            "answer": "1688 万元",
+            "answer": "SC-300 extra 1688 万元",
             "coverage": "sufficient",
             "evidence_ids": [1],
             "key_entities": ["SC-300", "extra", "third"],
         }
 
     monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    evidence_a = _knowledge_item(1, 1, 2)
+    evidence_a["text"] = "SC-300 extra third"
+    evidence_b = _knowledge_item(2, 3, 4)
+    evidence_b["text"] = "SC-300 extra third"
     results = orchestrator.answer_sub_questions(
         {"sub_questions": [_sub(1, "a"), _sub(2, "b")]},
         "问题",
-        _search_by_query({"a": [_knowledge_item(1, 1, 2)], "b": [_knowledge_item(2, 3, 4)]}),
+        _search_by_query({"a": [evidence_a], "b": [evidence_b]}),
         lambda *a: {},
     )
     assert len(prompts) == 2
     assert all(item["coverage"] == "sufficient" for item in results)
     assert all(item["error"] is None for item in results)
+    assert results[0]["model_key_entities"] == ["SC-300", "extra"]
     assert results[0]["key_entities"] == ["SC-300", "extra"], "关键实体最多保留两个"
+
+
+def test_answer_sub_questions_prompt_includes_global_evidence(monkeypatch):
+    """全局证据与子问题证据去重合并后，一并进入子答案提示词和结果。"""
+    local = _knowledge_item(1, 1, 2)
+    local["text"] = "局部证据：营业收入 1688"
+    global_item = _knowledge_item(2, 10, 12, "global.md")
+    global_item["text"] = "全局证据：毛利率 23.10%"
+    prompts: list[str] = []
+
+    def fake_invoke_json(prompt, **kwargs):
+        prompts.append(prompt)
+        return {"answer": "1688", "coverage": "sufficient", "evidence_ids": [1]}
+
+    monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    results = orchestrator.answer_sub_questions(
+        {"sub_questions": [_sub(1, "营业收入")]},
+        "原问题",
+        _search([local]),
+        lambda *a: {},
+        global_evidence=[global_item],
+    )
+
+    assert "局部证据：营业收入 1688" in prompts[0]
+    assert "全局证据：毛利率 23.10%" in prompts[0]
+    scopes = {
+        item["doc_id"]: item["evidence_scope"] for item in results[0]["evidence"]
+    }
+    assert scopes == {1: "sub_question", 2: "global"}
+
+
+def test_supported_positive_answer_is_not_treated_as_missing(monkeypatch):
+    """模型自报 missing，但正文给出且证据支持明确数值时，系统降为 partial 并留痕。"""
+    evidence = _knowledge_item(1, 1, 2)
+    evidence["text"] = "营业收入为 1688 万元；毛利率未披露。"
+
+    def fake_invoke_json(prompt, **kwargs):
+        return {
+            "answer": "营业收入为 1688 万元；毛利率证据未提供。",
+            "coverage": "missing",
+            "evidence_ids": [1],
+        }
+
+    monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    result = orchestrator.answer_sub_questions(
+        {"sub_questions": [_sub(1, "营业收入和毛利率")]},
+        "原问题",
+        _search([evidence]),
+        lambda *a: {},
+    )[0]
+
+    assert result["model_coverage"] == "missing"
+    assert result["coverage"] == "partial"
+    assert result["coverage_source"] == "evidence_check"
+    assert result["coverage_audit"]["supported_anchors"] == ["1688"]
+
+
+def test_refusal_mentioning_year_is_still_missing(monkeypatch):
+    """拒答句里出现年份不能冒充已支持的正向数值，missing 必须保持。"""
+    evidence = _knowledge_item(1, 1, 2)
+    evidence["text"] = "2025 年年度报告。"
+
+    def fake_invoke_json(prompt, **kwargs):
+        return {
+            "answer": "2025 年的该项数据未提供，因此无法回答。",
+            "coverage": "missing",
+            "evidence_ids": [1],
+        }
+
+    monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    result = orchestrator.answer_sub_questions(
+        {"sub_questions": [_sub(1, "某项数据")]},
+        "原问题",
+        _search([evidence]),
+        lambda *a: {},
+    )[0]
+
+    assert result["model_coverage"] == "missing"
+    assert result["coverage"] == "missing"
+    assert result["coverage_source"] == "model"
+    assert result["coverage_audit"]["supported_anchors"] == []
+
+
+def test_invalid_model_coverage_never_defaults_to_sufficient(monkeypatch):
+    """coverage 枚举非法时，有正文也只能保守记为 partial，不能自动判充分。"""
+    evidence = _knowledge_item(1, 1, 2)
+    evidence["text"] = "营业收入 1688 万元。"
+
+    def fake_invoke_json(prompt, **kwargs):
+        return {
+            "answer": "营业收入 1688 万元。",
+            "coverage": "看起来没问题",
+            "evidence_ids": [1],
+            "key_entities": [],
+        }
+
+    monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    result = orchestrator.answer_sub_questions(
+        {"sub_questions": [_sub(1, "营业收入")]},
+        "原问题",
+        _search([evidence]),
+        lambda *a: {},
+    )[0]
+
+    assert result["model_coverage"] == "partial"
+    assert result["coverage"] == "partial"
+    assert result["coverage_source"] == "model"
+
+
+def test_invalid_evidence_ids_are_removed_and_audited(monkeypatch):
+    """子答案只能引用本轮实际提供的证据编号，越界/非正编号不得进入 trace。"""
+    evidence = _knowledge_item(1, 1, 2)
+
+    def fake_invoke_json(prompt, **kwargs):
+        return {
+            "answer": "A",
+            "coverage": "sufficient",
+            "evidence_ids": [0, 1, 99],
+            "key_entities": [],
+        }
+
+    monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    result = orchestrator.answer_sub_questions(
+        {"sub_questions": [_sub(1, "a")]},
+        "原问题",
+        _search([evidence]),
+        lambda *a: {},
+    )[0]
+
+    assert result["evidence_ids"] == [1]
+    assert result["citation_audit"] == {
+        "model": [0, 1, 99],
+        "valid": [1],
+        "invalid": [0, 99],
+    }
+
+
+def test_answer_sub_question_keeps_only_validated_new_key_entities(monkeypatch):
+    """真实子答案结果保留模型原值，但下游只用落证且为新实体的中间结果。"""
+    evidence = _knowledge_item(1, 1, 2)
+    evidence["text"] = "SC-500 配套电芯型号为 SC-300。"
+
+    def fake_invoke_json(prompt, **kwargs):
+        return {
+            "answer": "SC-500 配套电芯型号为 SC-300。",
+            "coverage": "sufficient",
+            "evidence_ids": [1],
+            "key_entities": ["SC-500", "SC-300"],
+        }
+
+    monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    result = orchestrator.answer_sub_questions(
+        {"sub_questions": [_sub(1, "SC-500 配套电芯型号")]},
+        "为 SC-500 供电的电芯是什么？",
+        _search([evidence]),
+        lambda *a: {},
+    )[0]
+
+    assert result["model_key_entities"] == ["SC-500", "SC-300"]
+    assert result["key_entities"] == ["SC-300"]
+    assert result["entity_validation"]["rejected"] == [
+        {"entity": "SC-500", "reason": "entity_not_new"}
+    ]
+
+
+def test_legacy_sub_answer_mode_preserves_model_coverage_and_entities(monkeypatch):
+    """历史实验模式必须跳过新审计与实体过滤，原样保留模型结果。"""
+    evidence = _knowledge_item(1, 1, 2)
+    evidence["text"] = "营业收入 1688 万元。"
+
+    def fake_invoke_json(prompt, **kwargs):
+        return {
+            "answer": "营业收入 1688 万元。",
+            "coverage": "missing",
+            "evidence_ids": [1],
+            "key_entities": ["模型中未落证的实体"],
+        }
+
+    monkeypatch.setattr(orchestrator.llm, "invoke_json", fake_invoke_json)
+    result = orchestrator.answer_sub_questions(
+        {"sub_questions": [_sub(1, "营业收入")]},
+        "原问题",
+        _search([evidence]),
+        lambda *a: {},
+        validate_entities=False,
+        audit_coverage=False,
+    )[0]
+
+    assert result["coverage"] == "missing"
+    assert result["coverage_source"] == "model"
+    assert result["key_entities"] == ["模型中未落证的实体"]
 
 
 def test_answer_sub_questions_isolates_failure(monkeypatch):
@@ -205,36 +401,60 @@ def test_failed_sub_answer_still_records_elapsed(monkeypatch):
 
 
 def test_batch_timeout_marks_unfinished_sub_questions(monkeypatch):
-    """编排器用整轮剩余预算收紧本批等待上限时的行为。"""
+    """超时后调用方应立即拿到缺失结果，不能等慢模型线程自然结束。"""
+    import threading
     import time as _time
 
+    release = threading.Event()
+    started = threading.Event()
+
     def slow(*args, **kwargs):
-        """替身：睡 0.5s，用于触发批次等待超时分支。"""
-        _time.sleep(0.5)
+        """替身：一直阻塞到测试显式释放，模拟慢上游。"""
+        started.set()
+        release.wait(timeout=1.0)
         return {"answer": "A", "coverage": "sufficient"}
 
     monkeypatch.setattr(orchestrator.llm, "invoke_json", slow)
-    results = orchestrator.answer_sub_questions(
-        {"sub_questions": [_sub(1, "a")]},
-        "问题",
-        _search([_knowledge_item(1, 1, 2)]),
-        lambda *a: {},
-        timeout=0.05,
-    )
+    began = _time.monotonic()
+    try:
+        results = orchestrator.answer_sub_questions(
+            {"sub_questions": [_sub(1, "a")]},
+            "问题",
+            _search([_knowledge_item(1, 1, 2)]),
+            lambda *a: {},
+            timeout=0.05,
+        )
+        elapsed = _time.monotonic() - began
+    finally:
+        release.set()
+    assert started.is_set()
+    assert elapsed < 0.4, "批次超时不能退化为等待 ThreadPoolExecutor 全部结束"
     assert results[0]["error"] == "子问题作答超时"
 
 
 def _round_one_result(key_entities):
     """构造第一轮已完成的子问题结果（链式问题的依赖方）。"""
+    evidence_text = " ".join(key_entities) or "无关键实体"
     return {
         "id": 1,
         "query": "SC-500 配套 电芯 型号",
         "source": "knowledge",
-        "answer": "SC-300",
+        "answer": evidence_text,
         "coverage": "sufficient",
         "evidence_ids": [],
         "key_entities": key_entities,
-        "evidence": [],
+        "evidence": [
+            {
+                "doc_id": 1,
+                "chunk_id": 0,
+                "parent_start_line": 1,
+                "parent_end_line": 2,
+                "filename": "fixture.md",
+                "domain": "common",
+                "text": evidence_text,
+                "evidence_scope": "sub_question",
+            }
+        ],
         "order": None,
         "error": None,
     }
@@ -264,13 +484,100 @@ def test_round_two_fills_placeholder_from_key_entities():
     assert plan["unresolved_pending"] == []
 
 
-def test_round_two_uses_intent_terms_when_entity_missing():
-    """拿不到中间实体时，用该子问题去掉占位符的意图词检索（不是整条原问题）。"""
+def test_round_two_marks_pending_unresolved_when_entity_missing():
+    """拿不到经校验的中间实体时，不再伪造链式查询，显式记为未解析。"""
     pending = _pending()
     plan = orchestrator.build_round_two_plan(
         [_round_one_result([])], [], pending=pending, limit=8
     )
+    assert plan["sub_questions"] == []
+    assert plan["unresolved_reasons"] == {"2": "entity_missing"}
+    assert plan["unresolved_pending"][0]["unresolved_reason"] == "entity_missing"
+
+
+def test_round_two_rejects_entity_when_dependency_not_sufficient():
+    """依赖子问题只到 partial/missing 时，其中的实体不能驱动链式第二跳。"""
+    dependency = _round_one_result(["SC-300"])
+    dependency["coverage"] = "partial"
+
+    plan = orchestrator.build_round_two_plan(
+        [dependency], [], pending=_pending(), limit=8
+    )
+
+    assert plan["sub_questions"] == []
+    assert plan["unresolved_reasons"] == {"2": "dependency_not_sufficient"}
+    assert dependency["entity_validation"]["accepted"] == []
+
+
+def test_round_two_rejects_original_entity_as_intermediate():
+    """首跳问题里已经出现过的实体不是新中间结果，不能再次填进第二跳。"""
+    dependency = _round_one_result(["SC-500", "SC-300"])
+    plan = orchestrator.build_round_two_plan(
+        [dependency], [], pending=_pending(), limit=8
+    )
+
+    assert len(plan["sub_questions"]) == 1
+    assert plan["sub_questions"][0]["query"].startswith("SC-300 ")
+    assert dependency["entity_validation"]["accepted"] == ["SC-300"]
+    assert dependency["entity_validation"]["rejected"] == [
+        {"entity": "SC-500", "reason": "entity_not_new"}
+    ]
+
+
+def test_identifier_entity_boundary_does_not_match_query_prefix():
+    """候选 SC-300 不能被首跳查询里的另一个型号 SC-3000 误判为旧实体。"""
+    dependency = _round_one_result(["SC-300"])
+    dependency["query"] = "SC-3000 配套电芯 型号"
+    plan = orchestrator.build_round_two_plan(
+        [dependency], [], pending=_pending(), limit=8
+    )
+
+    assert len(plan["sub_questions"]) == 1
+    assert dependency["entity_validation"]["accepted"] == ["SC-300"]
+
+
+def test_round_two_keeps_same_intent_for_distinct_dependencies():
+    """两个依赖分别解析出不同实体时，同构的证书查询必须各执行一次。"""
+    first = _round_one_result(["甲公司"])
+    second = _round_one_result(["乙公司"])
+    second["id"] = 2
+
+    def pending(qid: int, dependency: int) -> dict:
+        return {
+            "id": qid,
+            "query": f"{{{dependency}}} ISO 9001 证书编号",
+            "source": "knowledge",
+            "filters": {},
+            "aggregation": None,
+            "depends_on": dependency,
+        }
+
+    plan = orchestrator.build_round_two_plan(
+        [first, second],
+        [],
+        pending=[pending(3, 1), pending(4, 2)],
+        limit=8,
+        question="两款产品各自供应商的认证证书编号是什么？",
+    )
+
+    assert [
+        (item["follow_up_of"], item["query"]) for item in plan["sub_questions"]
+    ] == [
+        (1, "甲公司 ISO 9001 证书编号"),
+        (2, "乙公司 ISO 9001 证书编号"),
+    ]
     assert plan["unresolved_pending"] == []
+
+
+def test_legacy_round_two_uses_intent_terms_when_entity_missing():
+    """显式历史模式仍用去掉占位符的意图词检索，供旧实验复现。"""
+    plan = orchestrator.build_round_two_plan(
+        [_round_one_result([])],
+        [],
+        pending=_pending(),
+        limit=8,
+        validate_entities=False,
+    )
     assert (
         plan["sub_questions"][0]["query"]
         == "单体质量能量密度 25℃ 循环寿命"
@@ -285,6 +592,7 @@ def test_round_two_fallback_keeps_original_question_as_alt_query():
         pending=_pending(),
         limit=8,
         question="财务总监在年报里是以什么身份作出声明的？",
+        validate_entities=False,
     )
     assert plan["unresolved_pending"] == []
     assert plan["sub_questions"][0]["query"] == "单体质量能量密度 25℃ 循环寿命"
@@ -312,6 +620,23 @@ def test_round_two_adds_stripped_query_variant():
         question="原问题",
     )
     assert plan["sub_questions"][0]["stripped_query"] == "单体质量能量密度 25℃ 循环寿命"
+
+
+def test_round_two_reuses_original_evidence_without_second_alt_query():
+    """原问题全局证据已取得时，第二跳不得把同一原问题再排成一次检索。"""
+    plan = orchestrator.build_round_two_plan(
+        [_round_one_result(["SC-300"])],
+        [],
+        pending=_pending(),
+        limit=8,
+        question="原问题",
+        reuse_original_evidence=True,
+    )
+
+    item = plan["sub_questions"][0]
+    assert item["query"].startswith("SC-300 ")
+    assert item.get("alt_query") is None
+    assert item.get("stripped_query") == "单体质量能量密度 25℃ 循环寿命"
 
 
 def test_collect_evidence_searches_all_query_variants():
@@ -356,7 +681,6 @@ def test_collect_evidence_merges_alt_query_without_duplicates():
 def test_round_two_skips_entity_query_already_covered_by_pending():
     """链式第二跳已经用该实体查过时，缺口补充不再用同一个实体重复检索。"""
     result = _round_one_result(["SC-300"])
-    result["coverage"] = "partial"
     plan = orchestrator.build_round_two_plan(
         [result], [1], pending=_pending(), limit=8
     )
@@ -424,9 +748,9 @@ def test_chain_budget_scales_with_sub_question_count(monkeypatch):
 
 
 def test_pending_intent_duplicates_are_skipped():
-    """意图相同的重复待定子问题只保留第一个，不再白占链式池额度。"""
+    """同一依赖下的同意图重复待定项只保留第一个，不再白占链式池额度。"""
     first = _pending()[0]
-    second = dict(first, id=3, depends_on=2)
+    second = dict(first, id=3, depends_on=1)
     dependency = _round_one_result(["SC-300"])
     other = _round_one_result(["SC-400"])
     other["id"] = 2

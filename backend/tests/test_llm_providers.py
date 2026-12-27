@@ -201,6 +201,48 @@ def test_stream_uses_active_provider_model(monkeypatch, xiaomi_key):
     assert calls[0]["stream"] is True
 
 
+def test_explicit_provider_overrides_runtime_active_for_every_call_kind(
+    monkeypatch, xiaomi_key
+):
+    """请求已固定的提供方必须覆盖后续 DB 切换，invoke/JSON/stream 都一致。"""
+    provider = llm.PROVIDERS["xiaomi-mimov2.6-flash"]
+    calls: list[dict] = []
+
+    def create(**kwargs):
+        calls.append(kwargs)
+        if kwargs.get("stream"):
+            chunk = SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        delta=SimpleNamespace(content="token"), finish_reason=None
+                    )
+                ]
+            )
+            return iter([chunk])
+        return SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(content='{"ok": true}')
+                )
+            ]
+        )
+
+    fake = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))
+    )
+    monkeypatch.setattr(llm, "get_client", lambda selected=None: fake)
+    monkeypatch.setattr(
+        llm,
+        "get_active_provider",
+        lambda: pytest.fail("显式提供方存在时不得重新读取当前模型"),
+    )
+
+    assert llm.invoke("hi", provider=provider) == '{"ok": true}'
+    assert llm.invoke_json("hi", provider=provider) == {"ok": True}
+    assert list(llm.stream("hi", provider=provider)) == ["token"]
+    assert [call["model"] for call in calls] == [provider.model] * 3
+
+
 # ── token 用量采集（trace 用，设计文档 7.8）──────────────────────────────
 
 
