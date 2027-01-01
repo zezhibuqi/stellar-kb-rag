@@ -1,0 +1,50 @@
+{
+  "version": "combined-e2-v1-reviewed",
+  "reviewer": "assistant-single-reviewer-v1",
+  "questions": 124,
+  "records": 248,
+  "standard": {
+    "n": 124,
+    "distribution": {
+      "4": 37,
+      "3": 64,
+      "2": 8,
+      "1": 2,
+      "0": 13
+    },
+    "full4": 37,
+    "avg_grade": 2.887,
+    "avg_ms": 2801.7
+  },
+  "enhanced": {
+    "n": 124,
+    "distribution": {
+      "4": 48,
+      "3": 61,
+      "2": 6,
+      "1": 1,
+      "0": 8
+    },
+    "full4": 48,
+    "avg_grade": 3.129,
+    "avg_ms": 4273.3
+  },
+  "paired": {
+    "enhanced_wins": 13,
+    "standard_wins": 0,
+    "ties": 111,
+    "full4_enhanced_only": 11,
+    "full4_standard_only": 0
+  },
+  "routing": {
+    "effectively_standard_routed": 113,
+    "explicit_dependency_triggered": 11
+  },
+  "explicit_dependency_subset": {
+    "enhanced_full4": 11,
+    "standard_full4": 7,
+    "enhanced_avg_ms": 11364.0,
+    "standard_avg_ms": 3404.8
+  },
+  "overrides": 2
+}

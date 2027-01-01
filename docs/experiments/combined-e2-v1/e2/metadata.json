@@ -1,0 +1,23 @@
+{
+  "experiment": "combined-e2-v1 E2",
+  "code_commit": "7ed767c22da77fac7e1819ae7a277b773ed58535",
+  "record_commit": "d8184b4d81075ef571f9c332a307cec2e7edb069",
+  "corpus": {
+    "documents": 34,
+    "chunks": 963,
+    "collection": "combined_e2_v1"
+  },
+  "questions": 124,
+  "protocol": "single repeat paired accuracy pilot",
+  "review": "assistant single review; not an independent second human annotator",
+  "model": "not recorded in original JSONL; repository default at run time was deepseek-flash (not asserted as run metadata)",
+  "temperature": "not recorded",
+  "usage": "not recorded in original JSONL",
+  "known_limitations": [
+    "single repeat",
+    "assistant single reviewer only",
+    "11 true dependency cases",
+    "113 enhanced-condition requests effectively used standard routing",
+    "not comparable with original E2 manual results due corpus and review differences"
+  ]
+}

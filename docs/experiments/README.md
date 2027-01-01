@@ -12,6 +12,8 @@ E1-P 是看完 E1 结果后构造的 post-hoc 探针，**不并入 E1 主表**�
 `hard-multihop-v1` 是 pilot1+pilot2 合并后的高难度子集，**用于第二次 E3/E2**，
 不是主库，也不并入当前 E1/E2/E3 主表。
 
+`combined-e2-v1` 是独立 34 docs / 963 chunks 的新增强路由 E2 pilot；其自动初判与助手单复核结果单独归档，不与旧 E2 主库人工结果混表。
+
 ## 数据
 
 - 主集：`docs/experiments/datasets/qa_v2_clean.json`（100）
