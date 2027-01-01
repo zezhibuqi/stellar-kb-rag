@@ -19,6 +19,7 @@ os.environ["JWT_SECRET_KEY"] = "test-secret-key-0123456789abcdef0123456789abcdef
 os.environ["CHROMA_PERSIST_DIR"] = os.path.join(_TEST_DIR, "chroma_placeholder")
 
 import chroma_store  # noqa: E402
+import agent_tools  # noqa: E402
 from config import Config  # noqa: E402
 import models  # noqa: E402
 from models import close_connection, init_db  # noqa: E402
@@ -31,6 +32,16 @@ from tasks import wait_idle  # noqa: E402
 models.generate_password_hash = functools.partial(
     _werkzeug_generate_password_hash, method="pbkdf2:sha256:600"
 )
+
+
+@pytest.fixture(autouse=True)
+def stub_external_reranker(monkeypatch):
+    """测试默认不失调用真实 Reranker；保留文档顺序，个别测试仍可覆盖本替身。"""
+    monkeypatch.setattr(
+        agent_tools,
+        "rerank_top_n",
+        lambda documents, query, top_n=5: list(documents)[:top_n],
+    )
 
 
 @pytest.fixture(autouse=True)

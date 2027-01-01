@@ -1039,6 +1039,26 @@ def test_total_budget_exhausted_skips_round_two(monkeypatch):
         orchestrator, "plan_question", lambda q, history=None, **k: plan
     )
     monkeypatch.setattr(orchestrator, "answer_sub_questions", answer)
+    monkeypatch.setattr(
+        orchestrator.agent_tools,
+        "build_knowledge_search",
+        lambda *args, **kwargs: lambda query: {
+            "status": "ok",
+            "items": [
+                {
+                    "doc_id": 9,
+                    "chunk_id": 0,
+                    "parent_start_line": 1,
+                    "parent_end_line": 2,
+                    "filename": "global.md",
+                    "domain": "product",
+                    "text": "原问题全局证据",
+                    "evidence_scope": "global",
+                }
+            ],
+            "retrieval": {"injected": 1},
+        },
+    )
     monkeypatch.setattr(orchestrator.llm, "stream", lambda *a, **k: iter(["答"]))
 
     trace: dict = {}
