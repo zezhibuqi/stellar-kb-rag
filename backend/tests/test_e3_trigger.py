@@ -56,6 +56,18 @@ def _run(monkeypatch, plan, *, first_coverage="sufficient", **kwargs):
             result["coverage"] = first_coverage if item["id"] == 1 else "sufficient"
             if item["id"] == 1:
                 result["key_entities"] = ["SC-300"]
+            result["evidence"] = [
+                {
+                    "doc_id": 1,
+                    "chunk_id": 0,
+                    "parent_start_line": 1,
+                    "parent_end_line": 2,
+                    "filename": "fixture.md",
+                    "domain": "product",
+                    "text": "SC-300 循环寿命证据",
+                    "evidence_scope": "sub_question",
+                }
+            ]
             results.append(result)
         return results
 
